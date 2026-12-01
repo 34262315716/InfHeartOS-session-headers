@@ -1,78 +1,79 @@
-# InfHeartOS
+# InfHeartOS session headers (community patch)
 
-[简体中文](READMECN.md) · English
+This is **not** an official InfHeartOS repository. It is a small, self-contained
+patch against the add-on source distributed in the official build
+(`InfHeartOS 1.0.14`, Blender 5.x), published under the same GPL-3.0 license so
+the maintainers and other users can review and test it.
 
-**An AI creation workspace inside Blender.** Start with your scene, models or references; generate images, videos and static models, refine a result, then continue working with it in the same project.
+Official product and downloads:
+https://infheart.tripo3d.ai/ (global) / https://infheart.tripo3d.com/ (China)
 
-InfHeartOS combines scene-aware references, local image tools, generation history, action cards and the Genesis scene assistant. Its viewport interface uses SlimGUI/Dear ImGui. This is an independent add-on, not an official Blender product.
+## What it solves
 
-![InfHeartOS workspace](assets/documentation/InfHeartOS-0.2.1-workspace.png)
+OpenCode Go rejects requests without the `x-opencode-session` header and
+expects one stable value per conversation. InfHeartOS had no way to send a
+custom header, so an OpenCode provider could not be used at all.
 
-Workspace reference, captured in Blender 5.2.2 / Metal with an isolated offline profile.
+## What changed (573 lines, 5 files)
 
-## Requirements and status
+| File | Change |
+| --- | --- |
+| `src/studio/agent/llm/headers.py` | New: header normalisation, session-id shaping, placeholder resolution, merge rules |
+| `src/studio/agent/llm/openai_client.py` | `_post_stream`, `stream_chat`, `stream_responses` accept `extra_headers` |
+| `src/studio/agent/config.py` | `ModelOption.extra_headers`; provider defaults, model overrides |
+| `src/studio/agent/runtime/agent_loop.py` | Chat and context-summary requests resolve headers from the session |
+| `src/studio/model_services/requests.py` | Auxiliary requests resolve headers on a stable per-purpose id |
 
-This branch prepares the **1.0.6 release candidate**. It is a test build, not a claim that every feature has passed on every platform. Its accompanying test report identifies the exact commit, ZIP checksum and environments actually tested.
+## Configuration
 
-| Item | This distribution |
-|---|---|
-| Blender | 5.0, 5.1, 5.2 and 5.3; use a current patch release within these versions |
-| Windows | x64; verify your GPU/backend against the candidate's test report |
-| macOS | macOS 11 or newer, Apple Silicon; the bundled native wheels require this OS version |
-| Other platforms | Linux, Intel Mac and Windows ARM are not included |
-| GPU | Uses Blender's active graphics backend; verify OpenGL/Vulkan on Windows and Metal on Mac separately |
-| Online services | AI generation/assistant features require a configured service and network access; availability, prices and limits depend on that service |
+`~/.blender_ai_studio/agent/agent_config.json`:
 
-Blender compatibility alone does not establish plug-in compatibility. Installing this distribution on an unsupported runtime gives an early explanation instead of a downstream native-module import error.
+```json
+{
+  "providers": {
+    "opencode": {
+      "base_url": "https://opencode.ai/inference/go/v1",
+      "api_key": "...",
+      "extra_headers": {"x-opencode-session": "{session_id}"},
+      "models": [{"id": "grok-code"}]
+    }
+  }
+}
+```
 
-## Workflows
+`{session_id}` becomes a `ses_`-shaped id (26 base62 chars) that is stable for
+one chat session; `{raw_session_id}` passes the add-on id unchanged. When the
+base URL is an OpenCode host and no header is declared, the header is added
+automatically, so an existing provider starts working without editing JSON.
 
-- **Scene to image:** use a camera render, depth image or reference, generate visual alternatives, and edit selected regions.
-- **Reference to static asset:** generate a model, place it in the scene, compare refinement versions and use supported undoable scene operations.
-- **Scene assistance:** Genesis can inspect a scene and perform approved actions using built-in Blender tools. External MCP and computer control are optional advanced capabilities.
-- **Keep working:** reuse local references, action cards, generation history, image/video canvases and creative spaces. Local image adjustments and scene tools do not inherently require an AI request.
+`Content-Type` and `Accept` stay under the transport control; no configuration
+means byte-for-byte the previous request.
 
-Supported models, resolutions and reference limits come from the selected model's current catalog. Do not assume all models support the same options.
+## Verification
 
-## Install a local candidate
+```
+python tests/test_session_headers.py                                        # 10 unit tests
+python tests/test_http_header_e2e.py                                        # real request, loopback SSE server
+blender -b --factory-startup --python tests/blender_config_check.py         # config expansion inside Blender
+```
 
-1. Keep a copy of your current add-on ZIP, preferences and important projects. Test a candidate in a separate Blender configuration and on a copy of a project.
-2. Read the candidate's changes, known issues and test instructions. Install the **add-on ZIP itself**, not the outer folder of reports or a repository source archive.
-3. In Blender open **Edit → Preferences → Add-ons → Install from Disk**, select `InfHeartOS-<version>-rc<iteration>-<commit>.zip`, then enable InfHeartOS.
-4. Restart Blender after replacing native dependencies. Open the InfHeartOS panel or press **Alt+`** in the 3D View.
+Measured 2026-12-01, Blender 5.1.2 / Python 3.13.9 / Windows x64:
 
-The installable ZIP contains one `InfHeartOS/` directory. Existing data retains its historical `BlenderAIStudio` locations for upgrade compatibility; renaming or deleting these folders is not required.
+```
+E2E headers: {"accept": "text/event-stream", "authorization": "Bearer test-key",
+              "x-opencode-session": "ses_Mej5uApNk4L9TZBIV3Rb1bG9Rz", "x-team": "studio"}
+E2E_OK 2 chunks
+BLENDER_CHECK_OK ses_hm0vsVseYzFSnxv3W7owZiM4Ty
+```
 
-## First image: a short route
+## Repository layout
 
-1. Use a saved copy of a simple scene with a camera and visible object, or choose a local reference image.
-2. Open InfHeartOS and its runtime/component center. Configure the required model service/account or a supported provider Key. Optional MCP and computer-control components are not prerequisites for built-in scene tools.
-3. Choose a durable, writable output/cache location outside the operating system's temporary directory. The interface uses automatic display scaling; choose a custom scale in settings if needed.
-4. Open image generation, select a model available to your account, choose the render/reference and describe one change. Review the input, model settings and displayed cost before explicitly submitting. Service time and cost vary.
-5. Inspect the result, open the image editor for a local adjustment or an AI region edit, then save/export the result. Find it again in generation history and save the Blender project separately.
+* `README.upstream.md` - the README shipped with the official build.
+* `SESSION-HEADERS.md` - design note and limits of this patch.
+* `main` - vendor source (commit `baseline: InfHeartOS 1.0.14 vendor source`)
+  plus one feature commit, so `git diff` shows exactly the patch.
 
-Start with one generation. Unknown submission status should be reconciled with history before retrying a billable request. Cancellation does not itself promise a provider refund.
+## License
 
-## Data and support
-
-Generation and assistant requests may send selected references, prompts or tool results to the configured provider. Review permissions and charges; the default Agent permission mode asks before non-observation actions. Workspace binding is not an operating-system sandbox for shell, Python or external tools.
-
-The **error report** entry in add-on preferences lets you choose optional content, inspect a frozen preview, export it locally without logging in, or explicitly upload it to the displayed service. Prompts/history and full logs/console are excluded by default. Known credential and user-path patterns are redacted; inspect optional free-form content yourself. Uploads run in the background. A local stop cannot retract data already received by a server.
-
-When reporting a problem, include the candidate filename, Blender patch version, OS/GPU/backend, reproduction steps and expected/actual behavior. Keep account credentials out of messages. Preserve your tested candidate ZIP; a new candidate may contain different code even when the add-on version is unchanged.
-
-## Known boundaries
-
-- Blender 5.1: leave camera view before capturing a local reference in Material or Rendered shading.
-- Model refinement currently requires editable static objects. It does not preserve arbitrary rigs, animations, shape keys or every modifier. Inspect topology, scale and textures before production use.
-- Scheduled Agent work depends on Blender running. Interrupted conversations are not a promise of unattended completion after Blender exits.
-- Saved project data, generated media and account/cloud history have different lifetimes. Keep independent backups of important outputs.
-- Candidate test reports distinguish pure tests, actual Blender tests and live-service tests. Untested providers, operating systems or GPU combinations are not implied to pass.
-
-## Development and credits
-
-See the repository's `PROJECT_CONTEXT.md`, `tests/README.md` and `tools/build_release_candidate.py` for architecture, validation and local candidate packaging. The standard legacy ZIP remains supported; an Extensions manifest is not required for this installation route.
-
-Project code is distributed under [GPL-3.0](LICENSE). Bundled dependencies and assets retain their own terms; see [third-party notices](THIRD_PARTY_NOTICES.md), including any permission evidence still required before public redistribution. Earlier image examples remain in the repository under `docs/image-generation-examples.md`.
-
-Inspired by [nano-banana-render](https://github.com/Kovname/nano-banana-render). Thanks to Blender and the upstream projects listed in the third-party notices.
+GPL-3.0, as the upstream add-on. Third-party notices are kept in
+`THIRD_PARTY_NOTICES.md`; fonts and icons keep their own licenses.
