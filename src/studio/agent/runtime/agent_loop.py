@@ -34,6 +34,7 @@ from .squad_collaboration import consume_feedback, report_service_busy, request_
 from .usage_observation import RequestObservation
 from ..usage import ContextSnapshot, RequestUsage
 from .. import project_context
+from ..llm.headers import resolve_extra_headers
 from .activity_records import activity_run_id
 from ..language import reply_language_prompt
 from ..attachments import AttachmentRecord
@@ -1190,6 +1191,7 @@ def _summarize_head(
         "read_timeout": float(config.request_option("read_timeout", 300)),
         "cancel": cancel,
         "trace_dir": trace_dir,
+        "extra_headers": resolve_extra_headers(model, session_id),
     }
     accumulator = StreamAccumulator()
     try:
@@ -2391,6 +2393,7 @@ def _stream_round(
         "connect_timeout": float(config.request_option("connect_timeout", 10)),
         "read_timeout": float(config.request_option("read_timeout", 300)),
         "trace_dir": trace_dir, "materializer": materializer,
+        "extra_headers": resolve_extra_headers(model, session.id),
     }
 
     session.usage.context = replace(context_snapshot(session, config, model, reasoning_level,

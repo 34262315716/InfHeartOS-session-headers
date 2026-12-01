@@ -31,6 +31,7 @@ from uuid import uuid4
 
 from ..agent import llm
 from ..agent.llm import openai_client
+from ..agent.llm.headers import resolve_extra_headers
 from ..agent.llm.stream_parser import stream_error_busy
 
 if TYPE_CHECKING:
@@ -571,7 +572,9 @@ def request_text(*, model: ModelOption, messages: list[dict], purpose: str,
                 reasoning_level="auto" if extra_body and any(key in extra_body for key in ("reasoning", "thinking", "reasoning_effort")) else None), cancel=network_cancel,
             trace_dir=None, connect_timeout=min(30., max(.001, connect_timeout), remaining),
             read_timeout=min(300., max(.001, read_timeout), remaining), materializer=materializer,
-            transport=transport or _single_attempt_transport)
+            transport=transport or _single_attempt_transport,
+            extra_headers=resolve_extra_headers(model, owner_id,
+                fallback_session_id="aux:" + str(purpose or "request")))
         if observer is not None:
             observer.start()
         stream = (llm.stream_responses(input_items=messages, request_reasoning_summary=False, **options)

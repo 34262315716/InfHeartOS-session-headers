@@ -21,9 +21,11 @@ import uuid
 from collections import OrderedDict
 from datetime import datetime, timezone
 from pathlib import Path
-from typing import Any, BinaryIO, Callable, Iterable, Iterator, Protocol, Sequence, TextIO
+from typing import Any, BinaryIO, Callable, Iterable, Iterator, Mapping, Protocol, Sequence, TextIO
 
 import requests
+
+from .headers import merge_headers
 
 
 class LLMError(Exception):
@@ -1101,6 +1103,7 @@ def _post_stream(
     trace_dir: Path | None = None,
     session_factory: Callable | None = None,
     disable_retries: bool = False,
+    extra_headers: Mapping[str, str] | None = None,
 ) -> Iterator[dict]:
     from ....network import get_session
 
@@ -1113,11 +1116,11 @@ def _post_stream(
     )
     outcome = "closed"
     failure: BaseException | None = None
-    headers = {
+    headers = merge_headers({
         "Authorization": f"Bearer {api_key}",
         "Content-Type": "application/json",
         "Accept": "text/event-stream",
-    }
+    }, extra_headers)
     try:
         with (session_factory or get_session)() as session:
             if disable_retries:
@@ -1198,6 +1201,7 @@ def stream_chat(
     trace_dir: Path | None = None,
     materializer: AttachmentMaterializer | None = None,
     transport: Callable | None = None,
+    extra_headers: Mapping[str, str] | None = None,
 ) -> Iterator[dict]:
     if not base_url:
         raise LLMError("Model base_url is empty. Update the provider in add-on preferences.")
@@ -1229,6 +1233,7 @@ def stream_chat(
         read_timeout=read_timeout,
         cancel=cancel,
         trace_dir=trace_dir,
+        extra_headers=extra_headers,
     )
 
 
@@ -1247,6 +1252,7 @@ def stream_responses(
     trace_dir: Path | None = None,
     materializer: AttachmentMaterializer | None = None,
     transport: Callable | None = None,
+    extra_headers: Mapping[str, str] | None = None,
 ) -> Iterator[dict]:
     """调用 Responses API；默认申请最详细可用的 reasoning summary。"""
     if not base_url:
@@ -1271,6 +1277,7 @@ def stream_responses(
         read_timeout=read_timeout,
         cancel=cancel,
         trace_dir=trace_dir,
+        extra_headers=extra_headers,
     )
 
 

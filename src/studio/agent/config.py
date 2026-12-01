@@ -34,6 +34,7 @@ from .model_capabilities import (
     resolve_reasoning_capability,
 )
 from .creation_strategy import CREATION_MODES, normalize_creation_mode
+from .llm.headers import normalize_extra_headers
 from . import new_chat_settings
 from .reply_style import (
     CUSTOM_INSTRUCTIONS_LIMIT,
@@ -234,6 +235,9 @@ class ModelOption:
     reasoning_default: str = "auto"
     reasoning_profile: str = "openai"
     extra_body: dict = field(default_factory=dict)
+    # Request headers a gateway requires, e.g. {"x-opencode-session": "{session_id}"}.
+    # Provider-level entries are defaults; model-level entries override them.
+    extra_headers: dict = field(default_factory=dict)
     # Provider-declared limits are local validation metadata, never extra_body.
     input_limits: dict[str, int] = field(default_factory=dict)
     # Context window in tokens for compaction planning; 0 = unknown, use the
@@ -299,6 +303,7 @@ def _expand_providers(providers: dict) -> list[ModelOption]:
         api_key = str(provider.get("api_key", "")).strip()
         provider_api_mode = str(provider.get("api_mode", "")).strip()
         provider_image_transport = provider.get("image_transport", "")
+        provider_headers = normalize_extra_headers(provider.get("extra_headers"))
         for model in provider.get("models", ()):
             if not isinstance(model, dict):
                 continue
@@ -344,6 +349,8 @@ def _expand_providers(providers: dict) -> list[ModelOption]:
                     reasoning_default=capability.default,
                     reasoning_profile=capability.profile,
                     extra_body=extra if isinstance(extra, dict) else {},
+                    extra_headers={**provider_headers,
+                                   **normalize_extra_headers(model.get("extra_headers"))},
                     input_limits={key: value for key, value in
                         (model.get("input_limits", provider.get("input_limits", {})) or {}).items()
                         if key in {"max_images", "max_files", "max_total_bytes", "max_file_bytes"}
