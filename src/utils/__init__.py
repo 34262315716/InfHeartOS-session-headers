@@ -1,0 +1,533 @@
+import bpy
+import functools
+import hashlib
+import OpenImageIO as oiio
+import os
+import sys
+import time
+import uuid
+import tempfile
+import traceback
+from functools import cache
+from pathlib import Path
+from typing import TYPE_CHECKING, Sequence
+
+from .pkg_installer import PkgInstaller
+from .image_processor import ImageProcessor, PreparedUpload, guess_image_mime_type
+from .clipboard import ClipboardContent, read_clipboard, save_clipboard_image
+from .. import logger
+from ... import __package__ as base_name
+
+if TYPE_CHECKING:
+    from ..preferences import BlenderAIStudioPref
+
+__all__ = [
+    "PkgInstaller",
+    "get_custom_icon",
+    "get_text_generic_keymap",
+    "get_text_window",
+    "get_pref",
+    "save_image_to_temp_folder",
+    "png_name_suffix",
+    "load_image",
+    "time_diff_to_str",
+    "get_addon_version",
+    "get_addon_version_str",
+    "calc_appropriate_aspect_ratio",
+    "refresh_image_preview",
+    "get_temp_folder",
+    "debug_time",
+    "check_folder_writable_permission",
+    "check_cache_folder_writable_permission",
+    "image_file_to_base64",
+    "ImageProcessor",
+    "PreparedUpload",
+    "guess_image_mime_type",
+    "ClipboardContent",
+    "read_clipboard",
+    "save_clipboard_image",
+    "get_edit_main_image",
+    "split_png_loose_parts",
+    "split_png_loose_parts_with_meta",
+    "split_png_loose_parts_batch",
+]
+
+def get_custom_icon(name="None"):
+    """
+    获取自定义图标
+    load icon
+    :param name:
+    :return: int icon_id
+    """
+    from ..icons import get_icon
+    return get_icon(name.lower())
+
+
+def get_addon_version():
+    from ...__init__ import bl_info
+
+    return bl_info.get("version", (0, 0, 0))
+
+
+def get_addon_version_str():
+    return ".".join(map(str, get_addon_version()))
+
+
+def str_version_to_int(version_str):
+    return tuple(map(int, version_str.split(".")))
+
+
+def get_pref() -> "BlenderAIStudioPref":
+    return bpy.context.preferences.addons[base_name].preferences
+
+
+def mark_preferences_changed() -> None:
+    """Call after writing an add-on preference from Python that should survive a restart.
+
+    Blender marks the preferences changed only for edits made through its UI; without this, the auto-save at quit
+    skips a value set from Python and the next session starts with the old one."""
+    bpy.context.preferences.is_dirty = True
+
+
+def get_keymap(context, keymap_name):
+    kc = context.window_manager.keyconfigs
+    keymaps = kc.user.keymaps
+    keymap = keymaps.get(keymap_name)
+    if keymap is None:
+        um = kc.user.keymaps.get(keymap_name)
+        keymap = keymaps.new(keymap_name, space_type=um.space_type, region_type=um.region_type)
+    return keymap
+
+
+def get_text_generic_keymap(context) -> bpy.types.KeyMapItem | None:
+    return get_keymap(context, 'Text Generic')
+
+
+def get_text_window(context: bpy.types.Context, text: bpy.types.Text) -> bpy.types.Window:
+    window = get_text_editor_window(context)
+    if not window:
+        bpy.ops.wm.window_new()
+        window = bpy.context.window_manager.windows[-1]
+    area = window.screen.areas[-1]
+    area.type = "TEXT_EDITOR"
+    area.spaces[0].text = text
+
+
+def get_text_editor_window(context: bpy.types.Context):
+    windows = context.window_manager.windows.values()
+    for window in windows:
+        areas = window.screen.areas.values()
+        area = areas[0]
+        if len(areas) == 1 and area.type == "TEXT_EDITOR":
+            return window
+    return None
+
+
+def check_image_is_render_result(image) -> bool:
+    """检查图片是否为渲染图"""
+    not_pixels = len(image.pixels) == 0
+    have_render_slots = len(image.render_slots) > 0
+    return not_pixels and have_render_slots
+
+
+def save_image_to_temp_folder(image, temp_folder) -> str | None:
+    try:
+        filepath_raw = image.filepath_raw
+        file_format = image.file_format
+        image_path = os.path.join(temp_folder, png_name_suffix(image.name, f"_{uuid.uuid4().hex[:8]}"))
+        try:
+            image.file_format = 'PNG'
+            try:
+                if check_image_is_render_result(image):
+                    image.save_render(image_path)
+                else:
+                    # Exporting an input must not mark the user's edited image
+                    # as saved or replace its original backing file.
+                    image.save(filepath=image_path, save_copy=True)
+            except Exception as e:
+                logger.warning("Unable to save image copy, trying render export: %s", e)
+                image.save_render(image_path)
+        finally:
+            image.filepath_raw = filepath_raw
+            image.file_format = file_format
+        if os.path.isfile(image_path) and os.path.getsize(image_path) > 0:
+            return str(image_path)
+        return None
+    except Exception:
+        logger.exception("Unable to export image to a temporary file")
+        return None
+
+
+def png_name_suffix(name, suffix=None):
+    """设置png图片的后缀"""
+    # print("png_name_suffix", name, suffix)
+    aa = ["jpg", "jpeg", "png", "bmp", "tif", "tiff", "tga", "exr", "hdr"]
+    name = ".".join([i for i in name.split(".") if i.lower() not in aa])
+    if not suffix:
+        suffix = ""
+    return name + suffix + ".png"
+
+
+def load_image(image_path):
+    for i in bpy.data.images:
+        if i.filepath == image_path:
+            return i
+    return bpy.data.images.load(image_path, check_existing=False)
+
+
+def time_diff_to_str(time_diff=None, start=None, end=None):
+    """
+    将时间差转换为字符串
+    """
+    if time_diff is not None:
+        if isinstance(time_diff, (int, float)):
+            total_seconds = int(time_diff)
+        else:
+            total_seconds = int(time_diff.total_seconds())
+    elif start is not None and end is not None:
+        total_seconds = int((end - start).total_seconds())
+    else:
+        return "0s"
+
+    hours = total_seconds // 3600
+    minutes = (total_seconds % 3600) // 60
+    seconds = total_seconds % 60
+
+    # 构建结果字符串
+    result = []
+    if hours > 0:
+        result.append(f"{hours}h")
+    if minutes > 0:
+        result.append(f"{minutes}m")
+    if seconds > 0 or not result:
+        result.append(f"{seconds}s")
+    return "".join(result)
+
+
+def get_image_size(filepath: str) -> tuple[float, float] | None:
+    img_buf = oiio.ImageBuf(filepath)
+    if not img_buf.initialized:
+        return None
+
+    spec = img_buf.spec()
+    return spec.width, spec.height
+
+
+def split_png_loose_parts(
+    input_path: str,
+    output_dir: str | None = None,
+    alpha_threshold: int = 1,
+    min_area: int = 1,
+    connectivity: int = 8,
+) -> list[str]:
+    from .image_processor import ImageProcessor
+
+    return ImageProcessor.split_png_loose_parts(
+        input_path=input_path,
+        output_dir=output_dir,
+        alpha_threshold=alpha_threshold,
+        min_area=min_area,
+        connectivity=connectivity,
+    )
+
+
+def split_png_loose_parts_with_meta(
+    input_path: str,
+    output_dir: str | None = None,
+    alpha_threshold: int = 1,
+    min_area: int = 1,
+    connectivity: int = 8,
+) -> list[dict]:
+    from .image_processor import ImageProcessor
+
+    return ImageProcessor.split_png_loose_parts_with_meta(
+        input_path=input_path,
+        output_dir=output_dir,
+        alpha_threshold=alpha_threshold,
+        min_area=min_area,
+        connectivity=connectivity,
+    )
+
+
+def split_png_loose_parts_batch(
+    input_paths: Sequence[str],
+    output_dir: str | None = None,
+    alpha_threshold: int = 1,
+    min_area: int = 1,
+    connectivity: int = 8,
+) -> dict[str, list[str]]:
+    from .image_processor import ImageProcessor
+
+    return ImageProcessor.split_png_loose_parts_batch(
+        input_paths=input_paths,
+        output_dir=output_dir,
+        alpha_threshold=alpha_threshold,
+        min_area=min_area,
+        connectivity=connectivity,
+    )
+
+
+def calc_appropriate_aspect_ratio(width: int, height: int) -> str:
+    aspect_ratio_presets = {
+        "1:1": 1 / 1,
+        "2:3": 2 / 3,
+        "3:2": 3 / 2,
+        "3:4": 3 / 4,
+        "4:3": 4 / 3,
+        "5:4": 5 / 4,
+        "4:5": 4 / 5,
+        "9:16": 9 / 16,
+        "16:9": 16 / 9,
+        "21:9": 21 / 9,
+    }
+    return min(aspect_ratio_presets, key=lambda k: abs(aspect_ratio_presets[k] - width / height))
+
+
+def calc_appropriate_resolution(w: float, h: float) -> str:
+    # 定义参考分辨率及对应标签
+    references = [(512, "512"), (1024, "1K"), (2048, "2K"), (4096, "4K"),]
+
+    max_side = max(w, h)
+
+    # 如果长边超出最大参考值，直接返回最大标签
+    if max_side >= references[-1][0]:
+        return references[-1][1]
+
+    # 找到绝对差值最小的参考值
+    closest = min(references, key=lambda ref: abs(max_side - ref[0]))
+    return closest[1]
+
+
+def refresh_image_preview(image: bpy.types.Image):
+    if image:
+        if image.preview:
+            image.preview.reload()
+        else:
+            image.preview_ensure()
+
+
+def debug_time(func, print_time=True):
+    """向后兼容的计时装饰器 — 内部委托给 profiler。
+    保留原有签名以兼容已有调用方。当 Profiler 未启用时，
+    回退到简单的 time.perf_counter 计时并输出到 logger.debug。
+    """
+
+    @functools.wraps(func)
+    def wrapper(*args, **kwargs):
+        if not print_time:
+            return func(*args, **kwargs)
+        # 尝试使用 profiler
+        try:
+            from ..studio.profiler import Profiler, profile_scope
+            p = Profiler.get()
+            if p.enabled:
+                label = f"{func.__module__}.{func.__qualname__}"
+                with profile_scope(label):
+                    return func(*args, **kwargs)
+        except Exception:
+            pass
+        # 回退到简单计时
+        st = time.perf_counter()
+        result = func(*args, **kwargs)
+        et = time.perf_counter()
+        logger.debug(f"dt {func.__module__} {func.__name__} {(et - st) * 1000:.2f}ms")
+        return result
+
+    return wrapper
+
+
+@cache
+def check_folder_writable_permission(folder_path) -> bool:
+    """
+    不执行写入操作，仅通过权限检查判断文件夹是否可写
+
+    Args:
+        folder_path (str): 要检查的文件夹路径
+
+    Returns:
+        bool: True表示有写入权限，False表示无写入权限
+    """
+    # 1. 检查文件夹是否存在
+    if not os.path.exists(folder_path):
+        print(f"错误：文件夹 '{folder_path}' 不存在")
+        return False
+    # 2. 检查路径是否为文件夹
+    if not os.path.isdir(folder_path):
+        print(f"错误：'{folder_path}' 不是一个有效的文件夹")
+        return False
+
+    temp_filename = f"_permission_check_{uuid.uuid4()}_{os.getpid()}.tmp"
+    temp_filepath = os.path.join(folder_path, temp_filename)
+
+    # 核心：尝试以写入模式打开文件(真正的权限验证)
+    file_handle = None
+    try:
+        # 打开模式：w=写入(不存在则创建，存在则清空)，b=二进制(跨平台兼容)
+        # exclusive creation (O_EXCL) 确保文件不存在才创建，避免覆盖
+        if sys.platform.startswith('win'):
+            # Windows 下的独占创建
+            file_handle = open(temp_filepath, 'wb')
+        else:
+            # Linux/macOS 下的独占创建(避免竞态)
+            file_handle = os.fdopen(os.open(temp_filepath, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600), 'wb')
+
+        # 能打开说明有权限，立即关闭+删除(不残留文件)
+        file_handle.close()
+        os.remove(temp_filepath)
+        return True
+    except PermissionError:
+        # 捕获权限不足(核心异常，关闭权限后会触发这个)
+        print(f"❌ 文件夹 '{folder_path}' 无写入权限(PermissionError)")
+        return False
+    except FileExistsError:
+        # 极端情况：临时文件名冲突，重试无意义，返回False(概率极低)
+        print(f"⚠️ 临时文件 '{temp_filepath}' 已存在，跳过检查")
+        return False
+    except Exception as e:
+        # 其他错误(如磁盘满、路径不可访问等)
+        print(f"❌ 检查失败：{type(e).__name__} - {e}")
+        return False
+    finally:
+        # 兜底：确保文件句柄关闭，避免资源泄漏
+        if file_handle and not file_handle.closed:
+            file_handle.close()
+        # 兜底：确保临时文件被删除，不残留垃圾
+        if os.path.exists(temp_filepath):
+            try:
+                os.remove(temp_filepath)
+            except Exception as e:
+                print(f"remove error {e}")
+
+
+def check_cache_folder_writable_permission():
+    """
+    检查缓存文件夹是否有写入权限
+    如果无权限则抛出PermissionError错误
+    # 不能使用bpy.app.translations? 需要 with bpy.context.temp_override()
+    """
+    folder = get_pref().output_cache_dir
+    if not check_folder_writable_permission(folder):
+        # 不可写入反回错误
+        with bpy.context.temp_override():
+            error_text = bpy.app.translations.pgettext("Folder cannot be written to", "*")
+            text = f"{error_text}:'{folder}'"
+            raise PermissionError(text)
+
+
+def get_temp_folder(suffix=None, prefix=None):
+    file_name = os.path.basename(bpy.data.filepath)[:-6] if bpy.data.is_saved else ''  # 'Untitled.blend' -> 'Untitled'
+    time_str = time.strftime("%Y_%m_%d_%H_%M_%S", time.localtime())
+    folder = get_pref().output_cache_dir
+    check_cache_folder_writable_permission()
+    temp_folder = tempfile.mkdtemp(prefix=f"{file_name}_{time_str}_{prefix}_", suffix=suffix, dir=folder)
+    return temp_folder
+
+
+def calculate_md5(file_path, chunk_size=8192):
+    """
+    计算文件的 MD5 哈希值。
+    这是计算的核心函数，采用分块读取以支持大文件。
+    """
+    hash_md5 = hashlib.md5()
+    with open(file_path, "rb") as f:
+        for chunk in iter(lambda: f.read(chunk_size), b""):
+            hash_md5.update(chunk)
+    return hash_md5.hexdigest()  # 返回16进制字符串
+
+
+def calculate_sha256(file_path, chunk_size=1024 * 1024):
+    """Calculate a SHA-256 digest without loading the file into memory."""
+    digest = hashlib.sha256()
+    with open(file_path, "rb") as file_handle:
+        for chunk in iter(lambda: file_handle.read(chunk_size), b""):
+            digest.update(chunk)
+    return digest.hexdigest()
+
+
+def start_blender(step=1):
+    """Create a new Blender thread through subprocess
+
+    offset
+
+    -p, --window-geometry <sx> <sy> <w> <h>
+        Open with lower left corner at <sx>, <sy> and width and height as <w>, <h>.
+    https://docs.blender.org/manual/en/4.3/advanced/command_line/arguments.html#window-options
+    """
+    import subprocess
+    bpy.ops.wm.save_userpref()
+
+    args = [bpy.app.binary_path, ]
+
+    window = bpy.context.window
+    offset = step * 20
+
+    args.append("-p")
+    args.extend((
+        str(window.x + offset),
+        str(window.y - offset),
+        str(window.width),
+        str(window.height),
+    ))
+
+    subprocess.Popen(args)
+
+
+def image_file_to_base64(image_file_path):
+    """图片文件转为 Gemini ``inline_data`` 结构(MIME 按扩展名推断)。"""
+    return ImageProcessor.image_to_base64(image_file_path, output_format="gemini")
+
+
+def get_edit_main_image(context):
+    """从上下文获取编辑的主图片
+    在编辑页面活动图像可能是遮罩图片
+    """
+
+    def get_image(image):
+        ai = image.blender_ai_studio_property
+        if ai.is_mask_image:
+            if ai.origin_image:
+                return ai.origin_image
+            return None
+        else:
+            return image
+
+    if i := getattr(getattr(context, "space_data", None), "image", None):
+        return get_image(i)
+    return None
+
+
+def read_text_file_to_string(text_file: str) -> str:
+    encodings = ["utf-8", "gbk", "gb2312", "gb18030", "utf-16", "utf-32"]
+    path = Path(text_file)
+    if not path.exists() or not path.is_file():
+        return ""
+    for encoding in encodings:
+        try:
+            return path.read_text(encoding)
+        except UnicodeDecodeError:
+            continue
+        except PermissionError:
+            return ""
+    return ""
+
+
+modules = [
+    "render",
+    "image_processor",
+]
+
+reg, unreg = bpy.utils.register_submodule_factory(__package__, modules)
+
+
+def register():
+    from . import board_mode
+
+    reg()
+    board_mode.register()
+
+
+def unregister():
+    from . import board_mode
+
+    board_mode.unregister()
+    unreg()

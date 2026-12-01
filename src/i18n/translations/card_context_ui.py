@@ -1,0 +1,25 @@
+"""Labels for the shared hand, behavior offers and explicit destinations."""
+
+MESSAGES = (
+    ("Card pool", "卡池"),
+    ("Card results", "卡牌结果"),
+    ("My deck", "我的牌组"),
+    ("Context offers", "情境建议"),
+    ("Show hand", "展开手牌"),
+    ("Hide hand", "收起手牌"),
+    ("Choose a deck", "切换牌组"),
+    ("Choose where to fill", "选择填入位置"),
+    ("Image prompt", "图像提示词"),
+    ("Video prompt", "视频提示词"),
+    ("Model prompt", "模型提示词"),
+    ("Complete this action", "补齐操作条件"),
+    ("Use current selection", "使用当前选择"),
+    ("Open saved model", "打开原模型"),
+    ("Load settings", "载入配置"),
+    ("Drop into context offers", "请投放到情境建议区"),
+    ("Use assets with cards", "为这批素材选择能力"),
+    ("Drop assets here", "将素材放在这里"),
+    ("Release to see suitable actions", "松手后查看适用的行动"),
+    ("Locate", "定位"),
+    ("Undo", "撤销"),
+)

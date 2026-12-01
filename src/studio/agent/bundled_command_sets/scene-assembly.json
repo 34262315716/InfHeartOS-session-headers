@@ -1,0 +1,68 @@
+{
+  "schema": 1,
+  "kind": "command_set",
+  "id": "scene-assembly",
+  "name": "Scene Assembly",
+  "description": "Safe, reversible scene construction commands.",
+  "translations": {
+    "zh_HANS": {
+      "name": "场景组装",
+      "description": "安全、可逆的场景构建指令。"
+    },
+    "ja_JP": {
+      "name": "シーン組み立て",
+      "description": "安全で元に戻せるシーン構築コマンド。"
+    },
+    "ko_KR": {
+      "name": "장면 조립",
+      "description": "안전하고 되돌릴 수 있는 장면 구성 명령입니다."
+    }
+  },
+  "commands": [
+    {
+      "id": "blockout",
+      "name": "Create blockout",
+      "prompt": "Create a reversible blockout for the approved plan and report created objects.",
+      "icon": "generation/model",
+      "skill_ref": "addon-development",
+      "translations": {
+        "zh_HANS": {
+          "name": "创建白盒",
+          "prompt": "为描述的场景创建可逆白盒，并验证比例和位置。"
+        },
+        "ja_JP": {
+          "name": "ブロックアウトを作成",
+          "description": "承認済み計画に沿って可逆的なブロックアウトを作成します。",
+          "prompt": "承認済み計画に沿って元に戻せるブロックアウトを作成し、作成したオブジェクトを報告してください。"
+        },
+        "ko_KR": {
+          "name": "블록아웃 제작",
+          "description": "승인된 계획에 따라 되돌릴 수 있는 블록아웃을 제작합니다.",
+          "prompt": "승인된 계획에 따라 되돌릴 수 있는 블록아웃을 만들고 생성한 오브젝트를 보고해 주세요."
+        }
+      }
+    },
+    {
+      "id": "arrange-assets",
+      "name": "Arrange assets",
+      "prompt": "Arrange the requested assets while preserving unrelated scene content.",
+      "icon": "generation/model",
+      "translations": {
+        "zh_HANS": {
+          "name": "整理资产",
+          "prompt": "整理所需资产，同时保留无关的场景内容。"
+        },
+        "ja_JP": {
+          "name": "アセットを配置",
+          "description": "関係のないシーン内容を保ちながら指定アセットを配置します。",
+          "prompt": "無関係なシーン内容を保持しながら、指定されたアセットを配置してください。"
+        },
+        "ko_KR": {
+          "name": "에셋 배치",
+          "description": "관련 없는 장면 내용은 보존하며 요청된 에셋을 배치합니다.",
+          "prompt": "관련 없는 장면 내용은 보존하면서 요청된 에셋을 배치해 주세요."
+        }
+      }
+    }
+  ]
+}

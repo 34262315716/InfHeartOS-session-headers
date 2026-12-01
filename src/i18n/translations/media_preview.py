@@ -1,0 +1,26 @@
+"""Short media detail titles, separate from filenames and metadata."""
+
+MESSAGES = (
+    ("Image preview", "图像预览"),
+    ("Video preview", "视频预览"),
+    ("Reference video", "引用视频"),
+    ("Add the current video frame as an image reference", "将当前视频画面作为图像加入对话引用"),
+    ("Add the original video to the conversation references", "将原始视频加入对话引用"),
+    ("Audio preview", "音频预览"),
+    ("Model preview", "模型预览"),
+    ("File preview", "文件预览"),
+    ("Select region", "选取局部"),
+    ("Select preview region", "选取预览局部"),
+    ("Select a region from the model preview image", "从模型的预览图中选取局部"),
+    ("Open the original project to locate this reference", "打开原工程后即可定位此引用"),
+    ("The preview could not be prepared. Reopen this resource to retry.", "预览准备失败，请重新打开此资源后重试。"),
+    ("Local selection is unavailable because the workspace is closing", "工作区正在关闭，暂时无法选取局部"),
+    ("Close the image editor before selecting a local reference", "请先关闭图像编辑器，再选取局部"),
+    ("Finish dragging the resource before selecting a local reference", "请先结束资源拖拽，再选取局部"),
+    ("The conversation changed; reopen the resource and try again", "会话已切换，请重新打开资源后重试"),
+    ("This model has no preview image to select from", "此模型没有可供选取的预览图"),
+    ("The source file is unavailable; restore it before selecting a local reference", "源文件不可用，请恢复文件后再选取局部"),
+    ("The frozen reference image is unavailable", "此引用的快照图像不可用"),
+    ("Automatic focus discovery is available in the original project; select a region here", "自动发现焦点需要打开原工程；此处可手动选取局部"),
+    ("Use the resource preview to reference this image in the current draft", "可在资源预览中将此图像引用到当前草稿"),
+)

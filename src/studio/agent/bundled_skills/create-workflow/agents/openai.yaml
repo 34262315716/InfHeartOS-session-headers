@@ -1,0 +1,4 @@
+interface:
+  display_name: "Create Workflow"
+  short_description: "Build an executable staged workflow"
+  default_prompt: "Use $create-workflow to turn this goal into an executable staged workflow."

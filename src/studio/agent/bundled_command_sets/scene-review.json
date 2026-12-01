@@ -1,0 +1,127 @@
+{
+  "schema": 1,
+  "kind": "command_set",
+  "id": "scene-review",
+  "name": "Scene Review",
+  "description": "Evidence-first scene, render, and delivery checks.",
+  "icon": "commands/health_check",
+  "translations": {
+    "zh_HANS": {
+      "name": "场景审查",
+      "description": "以证据为先的场景、渲染和交付检查指令。"
+    },
+    "ja_JP": {
+      "name": "シーンレビュー",
+      "description": "シーン、レンダー、納品を証拠に基づいて確認するコマンド。"
+    },
+    "ko_KR": {
+      "name": "장면 검토",
+      "description": "장면, 렌더, 납품을 근거 중심으로 점검하는 명령입니다."
+    }
+  },
+  "commands": [
+    {
+      "id": "health-check",
+      "name": "Scene health",
+      "prompt": "Inspect the current scene for structural, transform, naming, dependency, geometry, shading, and performance blockers. Report evidence before offering repairs.",
+      "description": "Run a broad non-destructive scene audit.",
+      "icon": "commands/health_check",
+      "skill_ref": "scene-health-check",
+      "mode": "send",
+      "translations": {
+        "zh_HANS": {
+          "name": "场景健康检查",
+          "prompt": "检查当前场景中的结构、变换、命名、依赖、几何、着色和性能阻塞。先报告证据，再提出修复。",
+          "description": "执行广泛且非破坏性的场景审查。"
+        },
+        "ja_JP": {
+          "name": "シーンの健全性を確認",
+          "description": "幅広い非破壊のシーン監査を行います。",
+          "prompt": "現在のシーンについて、構造、変換、命名、依存関係、ジオメトリ、シェーディング、性能の阻害要因を調べてください。修正を提案する前に根拠を報告してください。"
+        },
+        "ko_KR": {
+          "name": "장면 상태 점검",
+          "description": "장면 전반을 비파괴적으로 점검합니다.",
+          "prompt": "현재 장면의 구조, 변환, 이름, 의존성, 지오메트리, 셰이딩, 성능에서 차단 요인을 점검해 주세요. 수정을 제안하기 전에 근거를 보고해 주세요."
+        }
+      }
+    },
+    {
+      "id": "blocker-scan",
+      "name": "Scan blockers",
+      "prompt": "Find only issues that can block the next production stage or delivery. Rank them by severity, identify affected objects, and recommend the smallest verified correction.",
+      "description": "Focus review on stage-stopping problems.",
+      "icon": "commands/blocker_scan",
+      "skill_ref": "scene-health-check",
+      "mode": "send",
+      "translations": {
+        "zh_HANS": {
+          "name": "扫描阻塞项",
+          "prompt": "仅查找会阻塞下一制作阶段或交付的问题。按严重度排序，标明受影响对象，并建议最小且可验证的修正。",
+          "description": "聚焦会中断流程的问题。"
+        },
+        "ja_JP": {
+          "name": "阻害要因を調査",
+          "description": "次工程または納品を止める問題に絞って確認します。",
+          "prompt": "次の制作段階または納品を阻害する問題だけを見つけてください。重大度順に並べ、影響するオブジェクトを示し、検証済みの最小限の修正を提案してください。"
+        },
+        "ko_KR": {
+          "name": "차단 요인 검색",
+          "description": "단계 진행을 막는 문제에 집중하여 검토합니다.",
+          "prompt": "다음 제작 단계나 납품을 막을 수 있는 문제만 찾아 주세요. 심각도순으로 정렬하고 영향을 받는 오브젝트를 파악하며 검증된 최소한의 수정안을 권고해 주세요."
+        }
+      }
+    },
+    {
+      "id": "delivery-report",
+      "name": "Delivery report",
+      "prompt": "Summarize changed objects, generated and reused assets, checks performed, render or export settings, known limitations, and remaining user decisions.",
+      "description": "Produce an auditable handoff summary.",
+      "icon": "commands/delivery_report",
+      "mode": "send",
+      "translations": {
+        "zh_HANS": {
+          "name": "交付报告",
+          "prompt": "总结已修改对象、生成与复用资产、执行过的检查、渲染或导出设置、已知限制和仍需用户决定的事项。",
+          "description": "生成可追溯的交接摘要。"
+        },
+        "ja_JP": {
+          "name": "納品レポート",
+          "description": "監査可能な引き継ぎ要約を作成します。",
+          "prompt": "変更したオブジェクト、生成・再利用したアセット、実施した確認、レンダーまたは書き出し設定、既知の制限、残っているユーザー判断を要約してください。"
+        },
+        "ko_KR": {
+          "name": "납품 보고서",
+          "description": "근거를 추적할 수 있는 인계 요약을 작성합니다.",
+          "prompt": "변경한 오브젝트, 생성 및 재사용 에셋, 수행한 점검, 렌더 또는 내보내기 설정, 알려진 제한, 남은 사용자 결정을 요약해 주세요."
+        }
+      }
+    },
+    {
+      "id": "render-diagnosis",
+      "name": "Diagnose render",
+      "prompt": "Diagnose the latest preview or render for framing, exposure, noise, missing assets, shader errors, color management, and performance issues. Do not start an expensive render automatically.",
+      "description": "Trace visible render problems to their source.",
+      "icon": "commands/render_diagnosis",
+      "skill_ref": "render-troubleshooting",
+      "mode": "send",
+      "translations": {
+        "zh_HANS": {
+          "name": "诊断渲染",
+          "prompt": "诊断最新预览或渲染中的取景、曝光、噪点、资产缺失、着色错误、色彩管理和性能问题。不要自动启动高成本渲染。",
+          "description": "将可见渲染问题追溯到源头。"
+        },
+        "ja_JP": {
+          "name": "レンダーを診断",
+          "description": "目に見えるレンダー問題の原因を追跡します。",
+          "prompt": "最新のプレビューまたはレンダーについて、フレーミング、露出、ノイズ、アセット欠落、シェーダーエラー、色管理、性能の問題を診断してください。高コストのレンダーを自動で開始しないでください。"
+        },
+        "ko_KR": {
+          "name": "렌더 진단",
+          "description": "눈에 보이는 렌더 문제의 원인을 추적합니다.",
+          "prompt": "최신 미리보기나 렌더의 프레이밍, 노출, 노이즈, 누락 에셋, 셰이더 오류, 색 관리, 성능 문제를 진단해 주세요. 비용이 큰 렌더를 자동으로 시작하지 마세요."
+        }
+      }
+    }
+  ]
+}

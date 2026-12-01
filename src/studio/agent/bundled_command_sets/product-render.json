@@ -1,0 +1,180 @@
+{
+  "schema": 1,
+  "kind": "command_set",
+  "id": "product-render",
+  "name": "Product Rendering",
+  "description": "Controlled commands for preparing, lighting, framing, and reviewing product visuals.",
+  "icon": "commands/define_product_shot",
+  "translations": {
+    "zh_HANS": {
+      "name": "产品渲染",
+      "description": "用于产品准备、灯光、取景和渲染评审的受控指令。"
+    },
+    "ja_JP": {
+      "name": "プロダクトレンダリング",
+      "description": "製品ビジュアルの準備、照明、構図、レビューを制御するコマンド。"
+    },
+    "ko_KR": {
+      "name": "제품 렌더링",
+      "description": "제품 비주얼 준비, 조명, 구도, 검토를 제어하는 명령입니다."
+    }
+  },
+  "commands": [
+    {
+      "id": "define-product-shot",
+      "name": "Define product shot",
+      "prompt": "Define the target product shot from the current model and references: audience, image purpose, mood, required views, aspect ratio, background, visual hierarchy, and acceptance criteria. Do not alter the scene yet.",
+      "description": "Set the visual and delivery target for the shot.",
+      "icon": "commands/define_product_shot",
+      "skill_ref": "product-rendering",
+      "mode": "send",
+      "translations": {
+        "zh_HANS": {
+          "name": "定义产品镜头",
+          "prompt": "根据当前模型和参考定义目标产品镜头：受众、图像用途、氛围、所需视角、宽高比、背景、视觉层级和验收标准。暂不修改场景。",
+          "description": "设定镜头的视觉与交付目标。"
+        },
+        "ja_JP": {
+          "name": "製品ショットを定義",
+          "description": "ショットの視覚目標と納品目標を定めます。",
+          "prompt": "現在のモデルと参考に基づいて、対象となる製品ショットを定義してください。対象者、画像の用途、雰囲気、必要なビュー、アスペクト比、背景、視覚的な優先順位、受け入れ基準を含め、まだシーンは変更しないでください。"
+        },
+        "ko_KR": {
+          "name": "제품 샷 정의",
+          "description": "샷의 시각적 목표와 납품 목표를 설정합니다.",
+          "prompt": "현재 모델과 참고 자료를 바탕으로 목표 제품 샷을 정의해 주세요. 대상, 이미지 용도, 분위기, 필요한 뷰, 종횡비, 배경, 시각적 계층, 검수 기준을 포함하고 아직 장면은 변경하지 마세요."
+        }
+      }
+    },
+    {
+      "id": "prepare-product",
+      "name": "Prepare product",
+      "prompt": "Inspect and prepare the product non-destructively. Verify scale, transforms, normals, visible geometry, material slots, naming, pivot, and contact surface; isolate staging changes in a dedicated collection and preserve the source model.",
+      "description": "Make the model render-ready without damaging the source.",
+      "icon": "commands/prepare_product",
+      "skill_ref": "product-rendering",
+      "mode": "send",
+      "translations": {
+        "zh_HANS": {
+          "name": "准备产品模型",
+          "prompt": "非破坏性检查并准备产品。验证尺度、变换、法线、可见几何、材质槽、命名、轴心和接触面；将布景修改放入专用集合并保留源模型。",
+          "description": "在不损坏源模型的前提下完成渲染准备。"
+        },
+        "ja_JP": {
+          "name": "製品モデルを準備",
+          "description": "元データを損なわずレンダリング可能にします。",
+          "prompt": "製品を非破壊的に確認して準備してください。スケール、変換、法線、表示ジオメトリ、マテリアルスロット、命名、ピボット、接地面を検証し、演出の変更は専用コレクションに分け、元モデルを保持してください。"
+        },
+        "ko_KR": {
+          "name": "제품 모델 준비",
+          "description": "원본을 손상하지 않고 렌더링에 적합하게 만듭니다.",
+          "prompt": "제품을 비파괴적으로 점검하고 준비해 주세요. 크기, 변환, 노멀, 보이는 지오메트리, 재질 슬롯, 이름, 피벗, 접촉면을 확인하고 무대 연출 변경은 전용 컬렉션에 분리하며 원본 모델을 보존해 주세요."
+        }
+      }
+    },
+    {
+      "id": "build-product-material",
+      "name": "Build product material",
+      "prompt": "Build or correct the selected product materials from the references. Preserve approved materials, use physically coherent Principled values, verify texture color spaces and real scale, and preview under neutral lighting before artistic lighting.",
+      "description": "Create physically coherent product surfaces.",
+      "icon": "commands/build_product_material",
+      "skill_ref": "material-authoring",
+      "mode": "send",
+      "translations": {
+        "zh_HANS": {
+          "name": "制作产品材质",
+          "prompt": "根据参考制作或修正选定产品材质。保留已批准材质，使用物理连贯的 Principled 参数，检查纹理色彩空间和真实尺度，并在艺术灯光前先用中性灯光预览。",
+          "description": "创建物理连贯的产品表面。"
+        },
+        "ja_JP": {
+          "name": "製品マテリアルを作成",
+          "description": "物理的に整合した製品表面を作成します。",
+          "prompt": "参考に基づいて選択した製品マテリアルを作成または修正してください。承認済みのマテリアルを保ち、物理的に整合するプリンシプルの設定値を使い、テクスチャの色空間と実寸を検証し、演出照明の前に中立照明でプレビューしてください。"
+        },
+        "ko_KR": {
+          "name": "제품 재질 제작",
+          "description": "물리적으로 일관된 제품 표면을 만듭니다.",
+          "prompt": "참고 자료에 따라 선택한 제품 재질을 제작하거나 수정해 주세요. 승인된 재질을 보존하고 물리적으로 일관된 Principled 값을 사용하며 텍스처 색 공간과 실제 크기를 확인하고 연출 조명 전에 중립 조명으로 미리보기해 주세요."
+        }
+      }
+    },
+    {
+      "id": "setup-studio-light",
+      "name": "Set up studio light",
+      "prompt": "Create a restrained studio lighting setup. Establish the key and highlight shape first, add fill only for contrast control, then add rim or background separation when needed. Keep lights named, grouped, and easy to tune.",
+      "description": "Shape the product with deliberate layered lighting.",
+      "icon": "commands/setup_studio_light",
+      "skill_ref": "product-rendering",
+      "mode": "send",
+      "translations": {
+        "zh_HANS": {
+          "name": "搭建影棚灯光",
+          "prompt": "创建克制的影棚灯光。先建立主光和高光形状，仅在控制反差时添加补光，再按需加入轮廓光或背景分离。保持灯光命名、分组且易于调节。",
+          "description": "用有层次的灯光塑造产品。"
+        },
+        "ja_JP": {
+          "name": "スタジオライトを設定",
+          "description": "意図した層状の光で製品を形作ります。",
+          "prompt": "控えめなスタジオ照明を作成してください。まずキーライトとハイライトの形を定め、コントラスト制御に必要な場合だけ補助光を加え、必要に応じてリムライトや背景との分離を行ってください。ライトに名前を付けてグループ化し、調整しやすくしてください。"
+        },
+        "ko_KR": {
+          "name": "스튜디오 조명 설정",
+          "description": "의도된 여러 겹의 조명으로 제품을 표현합니다.",
+          "prompt": "절제된 스튜디오 조명을 구성해 주세요. 먼저 키 라이트와 하이라이트 형태를 정하고 대비 제어에 필요할 때만 보조광을 추가하며 필요하면 림 라이트나 배경 분리를 사용해 주세요. 조명 이름과 그룹을 정리해 쉽게 조정할 수 있게 해 주세요."
+        }
+      }
+    },
+    {
+      "id": "frame-product-camera",
+      "name": "Frame product camera",
+      "prompt": "Frame the active product camera for the approved view. Choose focal length and distance together, protect proportions and intentional verticals, set clipping and focus explicitly, and verify readability at thumbnail size.",
+      "description": "Compose a controlled product camera.",
+      "icon": "commands/frame_product_camera",
+      "skill_ref": "product-rendering",
+      "mode": "send",
+      "translations": {
+        "zh_HANS": {
+          "name": "构图产品镜头",
+          "prompt": "为已批准视角构图当前产品相机。联合选择焦距和距离，保护产品比例和有意保留的垂直线，明确设置裁剪与焦点，并验证缩略图尺寸下的可读性。",
+          "description": "建立受控的产品相机构图。"
+        },
+        "ja_JP": {
+          "name": "製品撮影用カメラの構図を設定",
+          "description": "制御された製品カメラの構図を作ります。",
+          "prompt": "承認済みのビューに合わせて、アクティブな製品撮影用カメラの構図を設定してください。焦点距離と撮影距離を併せて検討し、プロポーションと意図した垂直線を保ち、クリッピングとフォーカスを明示的に設定し、サムネイルサイズでも読み取れることを確認してください。"
+        },
+        "ko_KR": {
+          "name": "제품 카메라 구도 설정",
+          "description": "의도에 맞게 조절할 수 있는 제품 촬영 구도를 구성합니다.",
+          "prompt": "승인된 뷰에 맞춰 활성 제품 카메라의 구도를 잡아 주세요. 초점 거리와 거리를 함께 선택하고 비율과 의도된 수직선을 보존하며 클리핑과 초점을 명시적으로 설정하고 썸네일 크기에서도 읽히는지 확인해 주세요."
+        }
+      }
+    },
+    {
+      "id": "render-review",
+      "name": "Render and review",
+      "prompt": "Render a low-cost preview at the delivery aspect ratio and review silhouette, proportions, contact shadow, highlight flow, material separation, exposure, background, and noise. Apply a small number of targeted corrections; do not start the final expensive render without approval.",
+      "description": "Iterate through a cheap evidence-based preview.",
+      "icon": "commands/render_review",
+      "skill_ref": "product-rendering",
+      "mode": "send",
+      "translations": {
+        "zh_HANS": {
+          "name": "渲染并评审",
+          "prompt": "按交付宽高比渲染低成本预览，并检查轮廓、比例、接触阴影、高光流向、材质区分、曝光、背景和噪点。只做少量针对性修正；未经批准不要启动高成本最终渲染。",
+          "description": "通过低成本、基于证据的预览迭代。"
+        },
+        "ja_JP": {
+          "name": "レンダリングしてレビュー",
+          "description": "低コストで根拠のあるプレビューを反復します。",
+          "prompt": "納品アスペクト比で低コストのプレビューをレンダリングし、シルエット、プロポーション、接地影、ハイライトの流れ、マテリアルの分離、露出、背景、ノイズを確認してください。対象を絞って少数の修正を行い、承認前に高コストな最終レンダーを開始しないでください。"
+        },
+        "ko_KR": {
+          "name": "렌더링 및 검토",
+          "description": "리소스 부담이 적은 미리보기를 근거로 반복 개선합니다.",
+          "prompt": "납품 종횡비로 저비용 미리보기를 렌더링하고 실루엣, 비율, 접촉 그림자, 하이라이트 흐름, 재질 분리, 노출, 배경, 노이즈를 검토해 주세요. 소수의 집중된 수정만 적용하고 승인 전에 비용이 큰 최종 렌더를 시작하지 마세요."
+        }
+      }
+    }
+  ]
+}

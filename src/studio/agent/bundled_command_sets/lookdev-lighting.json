@@ -1,0 +1,178 @@
+{
+  "schema": 1,
+  "kind": "command_set",
+  "id": "lookdev-lighting",
+  "name": "Lookdev and Lighting",
+  "description": "Material response, lighting, exposure, highlight, and comparison commands.",
+  "icon": "commands/inspect_lookdev",
+  "translations": {
+    "zh_HANS": {
+      "name": "材质与灯光",
+      "description": "用于材质响应、灯光、曝光、高光和对比评审的指令。"
+    },
+    "ja_JP": {
+      "name": "ルック開発とライティング",
+      "description": "マテリアルの反応、照明、露出、ハイライト、比較のコマンド。"
+    },
+    "ko_KR": {
+      "name": "룩뎁 및 조명",
+      "description": "재질 반응, 조명, 노출, 하이라이트, 비교 명령입니다."
+    }
+  },
+  "commands": [
+    {
+      "id": "inspect-lookdev",
+      "name": "Inspect lookdev",
+      "prompt": "Inspect selected assets, materials, texture paths, UVs, color spaces, render engine, world, lights, camera, exposure, and color management. Separate material defects from lighting or geometry defects before editing.",
+      "description": "Diagnose the current visual pipeline before changes.",
+      "icon": "commands/inspect_lookdev",
+      "skill_ref": "material-authoring",
+      "mode": "send",
+      "translations": {
+        "zh_HANS": {
+          "name": "检查材质灯光",
+          "prompt": "检查选定资产、材质、纹理路径、UV、色彩空间、渲染引擎、世界、灯光、相机、曝光和色彩管理。编辑前区分材质缺陷、灯光缺陷和几何缺陷。",
+          "description": "修改前诊断当前视觉管线。"
+        },
+        "ja_JP": {
+          "name": "ルックを確認",
+          "description": "変更前に現在の映像制作パイプラインを診断します。",
+          "prompt": "選択したアセット、マテリアル、テクスチャパス、UV、色空間、レンダーエンジン、ワールド、ライト、カメラ、露出、カラーマネジメントを確認してください。編集前に、マテリアルの不具合を照明やジオメトリの不具合と切り分けてください。"
+        },
+        "ko_KR": {
+          "name": "룩뎁 점검",
+          "description": "변경 전에 현재 시각 제작 파이프라인을 진단합니다.",
+          "prompt": "선택한 에셋, 재질, 텍스처 경로, UV, 색 공간, 렌더 엔진, 월드, 조명, 카메라, 노출, 색 관리를 확인해 주세요. 편집 전에 재질 결함과 조명 또는 지오메트리 결함을 구분해 주세요."
+        }
+      }
+    },
+    {
+      "id": "create-pbr-material",
+      "name": "Create PBR material",
+      "prompt": "Create or refine the requested PBR material with the simplest physically coherent Principled graph. Match real scale, texture color spaces, roughness and reflectance, normal or displacement handling, and export requirements; preserve shared materials unless replacement is confirmed.",
+      "description": "Build a clear, maintainable surface shader.",
+      "icon": "commands/create_pbr_material",
+      "skill_ref": "material-authoring",
+      "mode": "send",
+      "translations": {
+        "zh_HANS": {
+          "name": "创建 PBR 材质",
+          "prompt": "使用最简单且物理连贯的 Principled 节点图创建或优化所需 PBR 材质。匹配真实尺度、纹理色彩空间、粗糙度与反射、法线或置换处理和导出要求；未经确认不替换共享材质。",
+          "description": "构建清晰且易维护的表面着色器。"
+        },
+        "ja_JP": {
+          "name": "PBR マテリアルを作成",
+          "description": "明確で保守しやすいサーフェスシェーダーを作成します。",
+          "prompt": "物理的に整合する最も単純なプリンシプルのノード構成で、必要なPBRマテリアルを作成または調整してください。実寸、テクスチャの色空間、粗さと反射率、法線やディスプレイスメントの処理、書き出し要件を合わせ、置き換えが確認されるまでは共有マテリアルを保ってください。"
+        },
+        "ko_KR": {
+          "name": "PBR 재질 제작",
+          "description": "명확하고 유지보수하기 쉬운 표면 셰이더를 만듭니다.",
+          "prompt": "물리적으로 일관된 가장 단순한 Principled 노드 구성으로 요청한 PBR 재질을 제작하거나 다듬어 주세요. 실제 크기, 텍스처 색 공간, 거칠기와 반사율, 노멀 또는 디스플레이스먼트 처리, 내보내기 요건을 맞추고 교체가 확인될 때까지 공유 재질을 보존해 주세요."
+        }
+      }
+    },
+    {
+      "id": "setup-key-light",
+      "name": "Set up key light",
+      "prompt": "Establish the main lighting direction and key source for the approved mood. Use the fewest lights needed, protect form readability and material response, group and name new lights, and render a cheap preview before adding fill or accents.",
+      "description": "Define the scene's dominant light and visual hierarchy.",
+      "icon": "commands/setup_key_light",
+      "mode": "send",
+      "translations": {
+        "zh_HANS": {
+          "name": "设置主光",
+          "prompt": "为已批准氛围建立主要光照方向和主光源。使用最少必要灯光，保护形体可读性和材质响应，分组并命名新灯光，在添加补光或强调光前先渲染低成本预览。",
+          "description": "定义场景主导光线和视觉层级。"
+        },
+        "ja_JP": {
+          "name": "キーライトを設定",
+          "description": "シーンの主光と視覚的な優先順位を定めます。",
+          "prompt": "承認済みの雰囲気に合わせ、主要な照明方向と主光源を定めてください。必要最小限のライトを使い、形の見やすさとマテリアルの反応を保ち、新しいライトを命名・グループ化し、補助光やアクセントを加える前に低コストのプレビューをレンダリングしてください。"
+        },
+        "ko_KR": {
+          "name": "키 라이트 설정",
+          "description": "장면의 주된 빛과 시각적 계층을 정의합니다.",
+          "prompt": "승인된 분위기에 맞게 주요 조명 방향과 광원을 설정해 주세요. 필요한 최소 조명을 사용하고 형태 가독성과 재질 반응을 보존하며 새 조명의 이름과 그룹을 정하고 보조광이나 강조광을 추가하기 전에 저비용 미리보기를 렌더링해 주세요."
+        }
+      }
+    },
+    {
+      "id": "balance-exposure",
+      "name": "Balance exposure",
+      "prompt": "Balance exposure and contrast using light energy, world strength, camera exposure, and color management in that order. Check highlight clipping, black crush, midtone separation, fog depth, and display transform; do not hide material errors with exposure.",
+      "description": "Create a readable tonal range without clipping.",
+      "icon": "commands/balance_exposure",
+      "skill_ref": "render-troubleshooting",
+      "mode": "send",
+      "translations": {
+        "zh_HANS": {
+          "name": "平衡曝光",
+          "prompt": "依次通过灯光能量、世界强度、相机曝光和色彩管理平衡曝光与反差。检查高光溢出、黑位压死、中间调分离、雾深和显示变换；不要用曝光掩盖材质错误。",
+          "description": "建立不溢出的清晰明暗范围。"
+        },
+        "ja_JP": {
+          "name": "露出を調整",
+          "description": "白飛びや黒つぶれを避け、見分けやすい階調を作ります。",
+          "prompt": "ライトのエネルギー、ワールドの強さ、カメラ露出、カラーマネジメントの順に露出とコントラストを調整してください。白飛び、黒つぶれ、中間調の分離、霧の奥行き、表示変換を確認し、マテリアルの問題を露出で隠さないでください。"
+        },
+        "ko_KR": {
+          "name": "노출 조정",
+          "description": "클리핑 없이 명확하게 구분되는 명암 범위를 만듭니다.",
+          "prompt": "조명 에너지, 월드 강도, 카메라 노출, 색 관리 순서로 노출과 대비를 조정해 주세요. 하이라이트 클리핑, 암부 뭉침, 중간톤 분리, 안개 깊이, 디스플레이 변환을 확인하고 재질 오류를 노출로 감추지 마세요."
+        }
+      }
+    },
+    {
+      "id": "shape-highlights",
+      "name": "Shape highlights",
+      "prompt": "Shape reflections and highlights to describe form. Adjust emitter size, angle, distance, flags, cards, roughness, and camera relationship deliberately; remove random hotspots and verify that key edges remain separated from the background.",
+      "description": "Use controlled reflections to reveal shape.",
+      "icon": "commands/shape_highlights",
+      "mode": "send",
+      "translations": {
+        "zh_HANS": {
+          "name": "塑造高光",
+          "prompt": "塑造反射和高光以描述形体。有意调整发光体尺寸、角度、距离、遮光板、反光板、粗糙度和相机关系；移除随机亮斑，并验证关键边缘与背景分离。",
+          "description": "用受控反射揭示形体。"
+        },
+        "ja_JP": {
+          "name": "ハイライトを調整",
+          "description": "反射を制御して形を表現します。",
+          "prompt": "形状が伝わるよう反射とハイライトを調整してください。発光体の大きさ、角度、距離、遮光板、反射板、粗さ、カメラとの関係を意図的に調整し、不規則な明るい点を取り除き、重要なエッジが背景と分離することを確認してください。"
+        },
+        "ko_KR": {
+          "name": "하이라이트 조정",
+          "description": "반사를 제어해 형태를 드러냅니다.",
+          "prompt": "형태가 드러나도록 반사와 하이라이트를 조정해 주세요. 발광체 크기, 각도, 거리, 차광판, 반사판, 거칠기, 카메라 관계를 의도적으로 조정하고 불규칙한 밝은 점을 제거하며 핵심 엣지가 배경과 분리되는지 확인해 주세요."
+        }
+      }
+    },
+    {
+      "id": "compare-lookdev",
+      "name": "Compare lookdev",
+      "prompt": "Render matched low-cost comparison previews and evaluate the result against the approved reference for value grouping, color relationships, material identity, light direction, depth, focal hierarchy, and remaining uncertainty. Change only the largest supported differences.",
+      "description": "Compare the result under consistent preview conditions.",
+      "icon": "commands/compare_lookdev",
+      "skill_ref": "material-authoring",
+      "mode": "send",
+      "translations": {
+        "zh_HANS": {
+          "name": "对比材质灯光",
+          "prompt": "渲染条件一致的低成本对比预览，并依据已批准参考评估明度分组、色彩关系、材质识别、光照方向、空间深度、焦点层级和剩余不确定性。只修改证据支持的最大差异。",
+          "description": "在一致预览条件下对比结果。"
+        },
+        "ja_JP": {
+          "name": "ルックを比較",
+          "description": "同じプレビュー条件で結果を比較します。",
+          "prompt": "条件を合わせた低コストの比較プレビューをレンダリングし、承認済み参考に対して明度のまとまり、色の関係、素材の識別、光の方向、奥行き、視線の優先順位、残る不確実性を評価してください。根拠がある大きな差だけを変更してください。"
+        },
+        "ko_KR": {
+          "name": "룩뎁 비교",
+          "description": "동일한 미리보기 조건에서 결과를 비교합니다.",
+          "prompt": "조건을 맞춘 저비용 비교 미리보기를 렌더링하고 승인된 참고 자료를 기준으로 명도 그룹, 색 관계, 재질 식별성, 빛 방향, 깊이, 초점 계층, 남은 불확실성을 평가해 주세요. 근거가 있는 가장 큰 차이만 수정해 주세요."
+        }
+      }
+    }
+  ]
+}

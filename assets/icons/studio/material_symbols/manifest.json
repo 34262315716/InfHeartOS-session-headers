@@ -1,0 +1,2339 @@
+{
+  "family": "Material Symbols Rounded",
+  "upstream": "https://github.com/google/material-design-icons",
+  "license": "Apache-2.0",
+  "fill": 1,
+  "weight": 400,
+  "optical_size": 24,
+  "grade": 0,
+  "logical_size": 24,
+  "png_size": 96,
+  "normalization": "Uniform 4x rasterization; official viewBox and optical padding preserved",
+  "icons": [
+    {
+      "name": "add",
+      "family": "Material Symbols Rounded",
+      "source_url": "https://fonts.gstatic.com/s/i/short-term/release/materialsymbolsrounded/add/fill1/24px.svg",
+      "source_file": "sources/add.svg",
+      "source_sha256": "747fe04ec3eb546a96f514a5d2df9e81be53397818b83f05630519ab008bb6e9",
+      "source_viewbox": "0 -960 960 960",
+      "source_alpha_bounds_at_384px": [
+        80,
+        80,
+        304,
+        304
+      ],
+      "png_file": "add.png",
+      "png_sha256": "271e4295ef31f82ad03dbe9b2e75ef86424a7f8151a589500609fdc3d63e3617",
+      "png_alpha_bounds": [
+        17,
+        17,
+        79,
+        79
+      ],
+      "rasterizer": "resvg"
+    },
+    {
+      "name": "add_circle",
+      "family": "Material Symbols Rounded",
+      "source_url": "https://fonts.gstatic.com/s/i/short-term/release/materialsymbolsrounded/add_circle/fill1/24px.svg",
+      "source_file": "sources/add_circle.svg",
+      "source_sha256": "13d41b0c6886d61f71771254ef9474bdcc2eba13b5291b2ce40dcd22ab38e357",
+      "source_viewbox": "0 -960 960 960",
+      "source_alpha_bounds_at_384px": [
+        32,
+        32,
+        352,
+        352
+      ],
+      "png_file": "add_circle.png",
+      "png_sha256": "9987c3569578979afdf70a711827591187e5a484c4a647de59a0fb04e50f336f",
+      "png_alpha_bounds": [
+        5,
+        5,
+        91,
+        91
+      ]
+    },
+    {
+      "name": "add_link",
+      "family": "Material Symbols Rounded",
+      "source_url": "https://fonts.gstatic.com/s/i/short-term/release/materialsymbolsrounded/add_link/fill1/24px.svg",
+      "source_file": "sources/add_link.svg",
+      "source_sha256": "e52d901989456664231e2d972394170809f18989b9e654f78c3f7dd79fd8a1cf",
+      "source_viewbox": "0 -960 960 960",
+      "source_alpha_bounds_at_384px": [
+        32,
+        112,
+        352,
+        320
+      ],
+      "png_file": "add_link.png",
+      "png_sha256": "afdcbc01f663d3e0bc61e160d363cf5f1c91771f7de4ab9d2a3a4d91e3178361",
+      "png_alpha_bounds": [
+        5,
+        25,
+        91,
+        83
+      ]
+    },
+    {
+      "name": "add_photo_alternate",
+      "family": "Material Symbols Rounded",
+      "source_url": "https://fonts.gstatic.com/s/i/short-term/release/materialsymbolsrounded/add_photo_alternate/fill1/24px.svg",
+      "source_file": "sources/add_photo_alternate.svg",
+      "source_sha256": "8da04f35c45c73d97e09c1a736ba148ccb25d1cd6f3ca8f61e5fae840b149bf7",
+      "source_viewbox": "0 -960 960 960",
+      "source_alpha_bounds_at_384px": [
+        48,
+        48,
+        336,
+        336
+      ],
+      "png_file": "add_photo_alternate.png",
+      "png_sha256": "43537959c6fb5756c2ee3f62079af6170afd5bc2a3b7fa1ee9ae4155434aa11c",
+      "png_alpha_bounds": [
+        9,
+        9,
+        87,
+        87
+      ],
+      "rasterizer": "resvg"
+    },
+    {
+      "name": "ads_click",
+      "family": "Material Symbols Rounded",
+      "source_url": "https://fonts.gstatic.com/s/i/short-term/release/materialsymbolsrounded/ads_click/fill1/24px.svg",
+      "source_file": "sources/ads_click.svg",
+      "source_sha256": "72a614b0e62fb6f08008f1fc859986d333c0054a2ad823ba12889d90be012a92",
+      "source_viewbox": "0 -960 960 960",
+      "source_alpha_bounds_at_384px": [
+        32,
+        32,
+        353,
+        353
+      ],
+      "png_file": "ads_click.png",
+      "png_sha256": "dd7cc262a3b4e470b6a131a2e080ea83ea1cb394942f71b53cf7fb345c39cd68",
+      "png_alpha_bounds": [
+        5,
+        5,
+        91,
+        91
+      ],
+      "rasterizer": "resvg"
+    },
+    {
+      "name": "approval",
+      "family": "Material Symbols Rounded",
+      "source_url": "https://fonts.gstatic.com/s/i/short-term/release/materialsymbolsrounded/approval/fill1/24px.svg",
+      "source_file": "sources/approval.svg",
+      "source_sha256": "8782e588dff5fd1bce50b62c63f21827046b1a1a9de22018febd88f5494c1938",
+      "source_viewbox": "0 -960 960 960",
+      "source_alpha_bounds_at_384px": [
+        64,
+        32,
+        320,
+        352
+      ],
+      "png_file": "approval.png",
+      "png_sha256": "d457be6e910c059ca3ed7ab6176bca29a708d6d0eb1252e438d122680084fbaf",
+      "png_alpha_bounds": [
+        13,
+        5,
+        83,
+        91
+      ],
+      "rasterizer": "resvg"
+    },
+    {
+      "name": "arrow_back",
+      "family": "Material Symbols Rounded",
+      "source_url": "https://fonts.gstatic.com/s/i/short-term/release/materialsymbolsrounded/arrow_back/fill1/24px.svg",
+      "source_file": "sources/arrow_back.svg",
+      "source_sha256": "b9b58d54e13e0e3693a10d997c1001ec270c12eaa935f993cee1d8c916236ceb",
+      "source_viewbox": "0 -960 960 960",
+      "source_alpha_bounds_at_384px": [
+        70,
+        70,
+        320,
+        314
+      ],
+      "png_file": "arrow_back.png",
+      "png_sha256": "a54185a2fec5a37d8134026ad5b01d53a81e96d350f1490886f2b7eca5550894",
+      "png_alpha_bounds": [
+        15,
+        15,
+        83,
+        81
+      ]
+    },
+    {
+      "name": "arrow_downward",
+      "family": "Material Symbols Rounded",
+      "source_url": "https://fonts.gstatic.com/s/i/short-term/release/materialsymbolsrounded/arrow_downward/fill1/24px.svg",
+      "source_file": "sources/arrow_downward.svg",
+      "source_sha256": "f434d017632890936ecce60902286240b82682e18cebba6ec7a6aff2f93308ac",
+      "source_viewbox": "0 -960 960 960",
+      "source_alpha_bounds_at_384px": [
+        70,
+        64,
+        314,
+        314
+      ],
+      "png_file": "arrow_downward.png",
+      "png_sha256": "96c3a8c8fcd383e4b60c094be88c33e49eb2edc74bfc2119e9d4095615c08a51",
+      "png_alpha_bounds": [
+        15,
+        13,
+        81,
+        81
+      ],
+      "rasterizer": "sharp-librsvg"
+    },
+    {
+      "name": "arrow_upward",
+      "family": "Material Symbols Rounded",
+      "source_url": "https://fonts.gstatic.com/s/i/short-term/release/materialsymbolsrounded/arrow_upward/fill1/24px.svg",
+      "source_file": "sources/arrow_upward.svg",
+      "source_sha256": "28f6a3032188778a7760394d22a91b0b85aa20395c7da20e091f36b51dc5d8b5",
+      "source_viewbox": "0 -960 960 960",
+      "source_alpha_bounds_at_384px": [
+        70,
+        70,
+        314,
+        320
+      ],
+      "png_file": "arrow_upward.png",
+      "png_sha256": "91c1b23d4e49da68efdc8fbe34ebbbd1f62fc4d5bb9a9483446d2f1b9f824cf5",
+      "png_alpha_bounds": [
+        15,
+        15,
+        81,
+        83
+      ],
+      "rasterizer": "sharp-librsvg"
+    },
+    {
+      "name": "assignment",
+      "family": "Material Symbols Rounded",
+      "source_url": "https://fonts.gstatic.com/s/i/short-term/release/materialsymbolsrounded/assignment/fill1/24px.svg",
+      "source_file": "sources/assignment.svg",
+      "source_sha256": "e4d607051f049b8d37069c7bc3630b16a9271c278effcded79669e8b95cf7262",
+      "source_viewbox": "0 -960 960 960",
+      "source_alpha_bounds_at_384px": [
+        48,
+        16,
+        336,
+        336
+      ],
+      "png_file": "assignment.png",
+      "png_sha256": "3a110b59890658001727df42e00eb82005cc918ca78fea5db365d6a2d5957acd",
+      "png_alpha_bounds": [
+        9,
+        1,
+        87,
+        87
+      ],
+      "rasterizer": "resvg"
+    },
+    {
+      "name": "auto_awesome",
+      "family": "Material Symbols Rounded",
+      "source_url": "https://fonts.gstatic.com/s/i/short-term/release/materialsymbolsrounded/auto_awesome/fill1/24px.svg",
+      "source_file": "sources/auto_awesome.svg",
+      "source_sha256": "325b1c38a5d316749df02052ac98758e0178c2846867c419b61683d4fc700449",
+      "source_viewbox": "0 -960 960 960",
+      "source_alpha_bounds_at_384px": [
+        33,
+        28,
+        357,
+        357
+      ],
+      "png_file": "auto_awesome.png",
+      "png_sha256": "f14c19f758f858fa3519323d958cb82ce3bfe616d06eb1adde6a6d8739d6f76c",
+      "png_alpha_bounds": [
+        6,
+        5,
+        92,
+        92
+      ],
+      "rasterizer": "resvg"
+    },
+    {
+      "name": "auto_fix_high",
+      "family": "Material Symbols Rounded",
+      "source_url": "https://fonts.gstatic.com/s/i/short-term/release/materialsymbolsrounded/auto_fix_high/fill1/24px.svg",
+      "source_file": "sources/auto_fix_high.svg",
+      "source_sha256": "5e9242aaed7e5040af997339062f2f381fcba9909645fbe8caabda3bf34bab15",
+      "source_viewbox": "0 -960 960 960",
+      "source_alpha_bounds_at_384px": [
+        32,
+        21,
+        363,
+        352
+      ],
+      "png_file": "auto_fix_high.png",
+      "png_sha256": "86b4c28982f7e4f5975819bc9e19341400fbf832c01155add229bbc826e9c1bd",
+      "png_alpha_bounds": [
+        5,
+        3,
+        93,
+        91
+      ]
+    },
+    {
+      "name": "blur_on",
+      "family": "Material Symbols Rounded",
+      "source_url": "https://fonts.gstatic.com/s/i/short-term/release/materialsymbolsrounded/blur_on/fill1/24px.svg",
+      "source_file": "sources/blur_on.svg",
+      "source_sha256": "6393c885e63c6054f0856608ec0d27f3b3cf70d39fa4abb117c0ba117bd86374",
+      "source_viewbox": "0 -960 960 960",
+      "png_file": "blur_on.png",
+      "png_sha256": "0a585782beeb078afe2d2c6af1d31422be4a27116863bfd7a8124b7d15534927",
+      "png_alpha_bounds": [
+        10,
+        10,
+        86,
+        86
+      ],
+      "derivation": "Official GitHub symbols/web SVG, rasterized offline by a nonzero scanline fill (cairo unavailable)"
+    },
+    {
+      "name": "bolt",
+      "family": "Material Symbols Rounded",
+      "source_url": "https://fonts.gstatic.com/s/i/short-term/release/materialsymbolsrounded/bolt/fill1/24px.svg",
+      "source_file": "sources/bolt.svg",
+      "source_sha256": "2e468b8ae4f5650a46ecf5405710abbf098ce81db7566a4748b23e1a8dcb6053",
+      "source_viewbox": "0 -960 960 960",
+      "source_alpha_bounds_at_384px": [
+        78,
+        33,
+        303,
+        352
+      ],
+      "png_file": "bolt.png",
+      "png_sha256": "ebc8688e0e7b2fd8ab62f3e3e3e5fda66b1c03a0f269c8bf893bec12f0160505",
+      "png_alpha_bounds": [
+        17,
+        6,
+        78,
+        90
+      ],
+      "rasterizer": "sharp-librsvg"
+    },
+    {
+      "name": "book_2",
+      "family": "Material Symbols Outlined",
+      "source_url": "https://fonts.gstatic.com/s/i/short-term/release/materialsymbolsoutlined/book_2/fill1/24px.svg",
+      "source_file": "sources/book_2.svg",
+      "source_sha256": "3babf734c7025ebf3b0fcf51d2c36b5709abefe0b50953483d3a2d879be99d68",
+      "source_viewbox": "0 -960 960 960",
+      "source_alpha_bounds_at_384px": [
+        64,
+        32,
+        320,
+        352
+      ],
+      "png_file": "book_2.png",
+      "png_sha256": "a8a0bb9d4156bb3217ad7d3ee9eac82eff61303eac123323f996f48afe7c62d5",
+      "png_alpha_bounds": [
+        13,
+        5,
+        83,
+        91
+      ]
+    },
+    {
+      "name": "brush",
+      "family": "Material Symbols Rounded",
+      "source_url": "https://fonts.gstatic.com/s/i/short-term/release/materialsymbolsrounded/brush/fill1/24px.svg",
+      "source_file": "sources/brush.svg",
+      "source_sha256": "50837d8e8d0b00dbd6344fa94a96536e0d751b35f2fa0d5a4b4f8ed4d69495fb",
+      "source_viewbox": "0 -960 960 960",
+      "source_alpha_bounds_at_384px": [
+        32,
+        48,
+        336,
+        336
+      ],
+      "png_file": "brush.png",
+      "png_sha256": "86df5de99f7ac43c3dad79de44f2c55dfbe7ab80f65b6115dae959c022fde47b",
+      "png_alpha_bounds": [
+        6,
+        9,
+        87,
+        87
+      ]
+    },
+    {
+      "name": "campaign",
+      "family": "Material Symbols Outlined",
+      "source_url": "https://fonts.gstatic.com/s/i/short-term/release/materialsymbolsoutlined/campaign/fill1/24px.svg",
+      "source_file": "sources/campaign.svg",
+      "source_sha256": "080732f203156147d4265b596521d98830c2396ec1622241491a87f4e4e26270",
+      "source_viewbox": "0 -960 960 960",
+      "source_alpha_bounds_at_384px": null,
+      "png_file": "campaign.png",
+      "png_sha256": "11182b1e7696559601e326143cbfb5f17944a8aafda87b99408cbc16aeef4b47",
+      "png_alpha_bounds": [
+        8,
+        16,
+        88,
+        80
+      ]
+    },
+    {
+      "name": "chevron_right",
+      "family": "Material Symbols Rounded",
+      "source_url": "https://fonts.gstatic.com/s/i/short-term/release/materialsymbolsrounded/chevron_right/fill1/24px.svg",
+      "source_file": "sources/chevron_right.svg",
+      "source_sha256": "8cb67ac33f0e21e96a13b2274f21d27e96312097fea0c5260bf979ffea396140",
+      "source_viewbox": "0 -960 960 960",
+      "source_alpha_bounds_at_384px": [
+        134,
+        102,
+        240,
+        282
+      ],
+      "png_file": "chevron_right.png",
+      "png_sha256": "1b2ae39e49a42cc967aa6f0e3517a7c9cc1375ce9557bac29d971d07630cbb05",
+      "png_alpha_bounds": [
+        31,
+        23,
+        63,
+        73
+      ],
+      "rasterizer": "resvg"
+    },
+    {
+      "name": "close",
+      "family": "Material Symbols Rounded",
+      "source_url": "https://fonts.gstatic.com/s/i/short-term/release/materialsymbolsrounded/close/fill1/24px.svg",
+      "source_file": "sources/close.svg",
+      "source_sha256": "fabc7e16160e93ed11d6d72b87f5c67092d04abfcc1fc2410fab1abe075cd8fc",
+      "source_viewbox": "0 -960 960 960",
+      "source_alpha_bounds_at_384px": [
+        86,
+        86,
+        298,
+        298
+      ],
+      "png_file": "close.png",
+      "png_sha256": "72d75491ebcf7c2e4a659ccf75ace8008142e4a01c16f0037224ab20f3301ed9",
+      "png_alpha_bounds": [
+        19,
+        19,
+        77,
+        77
+      ]
+    },
+    {
+      "name": "code",
+      "family": "Material Symbols Rounded",
+      "source_url": "https://fonts.gstatic.com/s/i/short-term/release/materialsymbolsrounded/code/fill1/24px.svg",
+      "source_file": "sources/code.svg",
+      "source_sha256": "df0d955362c399d7246a437f817cd83b8da4f5da631a03882687c986ebc71785",
+      "source_viewbox": "0 -960 960 960",
+      "source_alpha_bounds_at_384px": [
+        38,
+        102,
+        346,
+        282
+      ],
+      "png_file": "code.png",
+      "png_sha256": "2d04a9167a05a2631def92f1233580f85eb8225dc36fb2ca65640e7fbe85df03",
+      "png_alpha_bounds": [
+        7,
+        23,
+        89,
+        73
+      ],
+      "rasterizer": "resvg"
+    },
+    {
+      "name": "content_copy",
+      "family": "Material Symbols Rounded",
+      "source_url": "https://fonts.gstatic.com/s/i/short-term/release/materialsymbolsrounded/content_copy/fill1/24px.svg",
+      "source_file": "sources/content_copy.svg",
+      "source_sha256": "890dda607898cbcee0d2de88a50abb3ef20bd67180eed6be01d8469d211f0594",
+      "source_viewbox": "0 -960 960 960",
+      "source_alpha_bounds_at_384px": [
+        48,
+        32,
+        320,
+        352
+      ],
+      "png_file": "content_copy.png",
+      "png_sha256": "b103de31b52df84cc44d143c2ca7f1ede65fa2047152fc95bb0576deb0a1b46b",
+      "png_alpha_bounds": [
+        9,
+        5,
+        83,
+        91
+      ],
+      "rasterizer": "resvg"
+    },
+    {
+      "name": "create_new_folder",
+      "family": "Material Symbols Rounded",
+      "source_url": "https://fonts.gstatic.com/s/i/short-term/release/materialsymbolsrounded/create_new_folder/fill1/24px.svg",
+      "source_file": "sources/create_new_folder.svg",
+      "source_sha256": "307ccd95b05805a6fcf0d5b54a90c5198da1912b1f4880088a90933aeec74fb0",
+      "source_viewbox": "0 -960 960 960",
+      "source_alpha_bounds_at_384px": [
+        32,
+        64,
+        352,
+        320
+      ],
+      "png_file": "create_new_folder.png",
+      "png_sha256": "742c17ffb924de0a75529da6580ea8b11e9544eb92fa84aa138458ecdb3bab7e",
+      "png_alpha_bounds": [
+        5,
+        13,
+        91,
+        83
+      ],
+      "rasterizer": "resvg"
+    },
+    {
+      "name": "crop",
+      "family": "Material Symbols Rounded",
+      "source_url": "https://fonts.gstatic.com/s/i/short-term/release/materialsymbolsrounded/crop/fill1/24px.svg",
+      "source_file": "sources/crop.svg",
+      "source_sha256": "d7b0bd5273ec86cfd76b3b6bd906afbff567ecaca5a14bed95c85438e7ca6afc",
+      "source_viewbox": "0 -960 960 960",
+      "png_file": "crop.png",
+      "png_sha256": "9d1145c5a238d6da4f9bc40173891ccce910db448b7bf947781b6dc5730f6cba",
+      "png_alpha_bounds": [
+        4,
+        4,
+        92,
+        92
+      ],
+      "derivation": "Official GitHub symbols/web SVG, rasterized offline by a nonzero scanline fill (cairo unavailable)"
+    },
+    {
+      "name": "dashboard_customize",
+      "family": "Material Symbols Rounded",
+      "source_url": "https://fonts.gstatic.com/s/i/short-term/release/materialsymbolsrounded/dashboard_customize/fill1/24px.svg",
+      "source_file": "sources/dashboard_customize.svg",
+      "source_sha256": "12ba9d82db7f717d7bbea82d13993480b980c35cde5a9cf12018227fa8864d83",
+      "source_viewbox": "0 -960 960 960",
+      "source_alpha_bounds_at_384px": [
+        48,
+        48,
+        336,
+        336
+      ],
+      "png_file": "dashboard_customize.png",
+      "png_sha256": "84860410be43c654975d63c13bdd8b489affdbd6dc59a52a9b7030f424e18c93",
+      "png_alpha_bounds": [
+        9,
+        9,
+        87,
+        87
+      ]
+    },
+    {
+      "name": "delete",
+      "family": "Material Symbols Rounded",
+      "source_url": "https://fonts.gstatic.com/s/i/short-term/release/materialsymbolsrounded/delete/fill1/24px.svg",
+      "source_file": "sources/delete.svg",
+      "source_sha256": "04770a088232bb7c7898489c0fd0758245bfa84078507209ee3d70887790c7ec",
+      "source_viewbox": "0 -960 960 960",
+      "source_alpha_bounds_at_384px": [
+        64,
+        48,
+        320,
+        336
+      ],
+      "png_file": "delete.png",
+      "png_sha256": "6a5e24cb8cef3829c7bb078a0dbb6b8defc326d1076a3b926762dd7e2cc3d6cf",
+      "png_alpha_bounds": [
+        13,
+        9,
+        83,
+        87
+      ]
+    },
+    {
+      "name": "deployed_code",
+      "family": "Material Symbols Rounded",
+      "source_url": "https://fonts.gstatic.com/s/i/short-term/release/materialsymbolsrounded/deployed_code/fill1/24px.svg",
+      "source_file": "sources/deployed_code.svg",
+      "source_sha256": "b1acc4af806fa1db5412d6e4117c608a45f701a6033d460adb881decfd17dddf",
+      "source_viewbox": "0 -960 960 960",
+      "source_alpha_bounds_at_384px": [
+        48,
+        32,
+        336,
+        352
+      ],
+      "png_file": "deployed_code.png",
+      "png_sha256": "49b28abac2daaa15b40c1dec676d7141b19fbe119463f3aaf322b3410f2b608e",
+      "png_alpha_bounds": [
+        9,
+        5,
+        87,
+        91
+      ],
+      "rasterizer": "resvg"
+    },
+    {
+      "name": "dock_to_right",
+      "family": "Material Symbols Rounded",
+      "source_url": "https://fonts.gstatic.com/s/i/short-term/release/materialsymbolsrounded/dock_to_right/fill1/24px.svg",
+      "source_file": "sources/dock_to_right.svg",
+      "source_sha256": "e84d189fc4f5c6b991e1b6d12bc3b2b9b9c79db044057cd6b1d0f10fca474553",
+      "source_viewbox": "0 -960 960 960",
+      "source_alpha_bounds_at_384px": [
+        48,
+        48,
+        336,
+        336
+      ],
+      "png_file": "dock_to_right.png",
+      "png_sha256": "3aa39e453a00aa98a1d8976f1dadb1d548c9190d5328eb70537001baa5a914d6",
+      "png_alpha_bounds": [
+        9,
+        9,
+        87,
+        87
+      ],
+      "rasterizer": "sharp/librsvg"
+    },
+    {
+      "name": "door_open",
+      "family": "Material Symbols Rounded",
+      "source_url": "https://fonts.gstatic.com/s/i/short-term/release/materialsymbolsrounded/door_open/fill1/24px.svg",
+      "source_file": "sources/door_open.svg",
+      "source_sha256": "dc9ae4c6bd6a1d24ebc8ab8aefad71acbc2dd54bf0242ed37ea73c4ddc08fe1a",
+      "source_viewbox": "0 -960 960 960",
+      "source_alpha_bounds_at_384px": [
+        48,
+        48,
+        336,
+        336
+      ],
+      "png_file": "door_open.png",
+      "png_sha256": "25cc4cab92be29e50122bd9c4ce0526dd0117a20106e034736fa7ea59acaabba",
+      "png_alpha_bounds": [
+        9,
+        9,
+        87,
+        87
+      ]
+    },
+    {
+      "name": "download",
+      "family": "Material Symbols Rounded",
+      "source_url": "https://fonts.gstatic.com/s/i/short-term/release/materialsymbolsrounded/download/fill1/24px.svg",
+      "source_file": "sources/download.svg",
+      "source_sha256": "93215119b09a9d51898b722eaecf71d2fdd0173a2ba36f7c7d59e806476a2bb9",
+      "source_viewbox": "0 -960 960 960",
+      "source_alpha_bounds_at_384px": [
+        64,
+        64,
+        320,
+        320
+      ],
+      "png_file": "download.png",
+      "png_sha256": "1a4752b9b5c1d83d3e66781ff4f771bd46c2f2bc12b37924c8f16df4ed44f2da",
+      "png_alpha_bounds": [
+        13,
+        13,
+        83,
+        83
+      ],
+      "rasterizer": "resvg"
+    },
+    {
+      "name": "drag_indicator",
+      "family": "Material Symbols Rounded",
+      "source_url": "https://fonts.gstatic.com/s/i/short-term/release/materialsymbolsrounded/drag_indicator/fill1/24px.svg",
+      "source_file": "sources/drag_indicator.svg",
+      "source_sha256": "0996dc745ce9b9acdcd5b46d1641b1e1bd28b15af06541ddcbe829ffa83e8b89",
+      "source_viewbox": "0 -960 960 960",
+      "source_alpha_bounds_at_384px": [
+        112,
+        64,
+        272,
+        320
+      ],
+      "png_file": "drag_indicator.png",
+      "png_sha256": "eaf68e04ee4d04f29cd70cae9bb489fcfb64e8a131a23173b138bcfc91c2d147",
+      "png_alpha_bounds": [
+        25,
+        13,
+        71,
+        83
+      ],
+      "rasterizer": "resvg"
+    },
+    {
+      "name": "drive_file_rename",
+      "family": "Material Symbols Outlined",
+      "source_url": "https://fonts.gstatic.com/s/i/short-term/release/materialsymbolsoutlined/drive_file_rename/fill1/24px.svg",
+      "source_file": "sources/drive_file_rename.svg",
+      "source_sha256": "a71416bcb5d734ad3ffb6a40073ddda01402db24f0506bff2c584d2fa6df079f",
+      "source_viewbox": "0 -960 960 960",
+      "source_alpha_bounds_at_384px": [
+        48,
+        48,
+        336,
+        336
+      ],
+      "png_file": "drive_file_rename.png",
+      "png_sha256": "86e3a20f5b4e675bf2849e4aa7ee905642797846ad1c4d8f478972160d3fa829",
+      "png_alpha_bounds": [
+        9,
+        9,
+        87,
+        87
+      ],
+      "rasterizer": "resvg-py 0.5.0"
+    },
+    {
+      "name": "dropper_eye",
+      "family": "Material Symbols Outlined",
+      "source_url": "https://fonts.gstatic.com/s/i/short-term/release/materialsymbolsoutlined/dropper_eye/fill1/24px.svg",
+      "source_file": "sources/dropper_eye.svg",
+      "source_sha256": "c267ef6413e3d396fffaecce4a1da4381a75ca395f50bae9c3aac48ac660d23b",
+      "source_viewbox": "0 -960 960 960",
+      "source_alpha_bounds_at_384px": [
+        48,
+        48,
+        352,
+        368
+      ],
+      "png_file": "dropper_eye.png",
+      "png_sha256": "60e0211bff3743dccc3fe8742e62b6aedeba25dd844c93e8be6ac84d5d23ced5",
+      "png_alpha_bounds": [
+        9,
+        9,
+        90,
+        95
+      ]
+    },
+    {
+      "name": "edit",
+      "family": "Material Symbols Rounded",
+      "source_url": "https://fonts.gstatic.com/s/i/short-term/release/materialsymbolsrounded/edit/fill1/24px.svg",
+      "source_file": "sources/edit.svg",
+      "source_sha256": "0d34fb12d4ab2a21189183a6549c0ed419a35ee7a6c404ce1e76f47975d2339f",
+      "source_viewbox": "0 -960 960 960",
+      "source_alpha_bounds_at_384px": [
+        48,
+        48,
+        336,
+        336
+      ],
+      "png_file": "edit.png",
+      "png_sha256": "6aa430b3f45c05eb62f0a9f602c3805de3971147cee637fed2c820e7545cbeef",
+      "png_alpha_bounds": [
+        9,
+        9,
+        87,
+        87
+      ]
+    },
+    {
+      "name": "exercise",
+      "family": "Material Symbols Outlined",
+      "source_url": "https://fonts.gstatic.com/s/i/short-term/release/materialsymbolsoutlined/exercise/fill1/24px.svg",
+      "source_file": "sources/exercise.svg",
+      "source_sha256": "8fb6c2f6b39dbd600e3fc4bd2a841b67c867c1118fa68d41e9293ba505237e11",
+      "source_viewbox": "0 -960 960 960",
+      "source_alpha_bounds_at_384px": [
+        32,
+        31,
+        352,
+        352
+      ],
+      "png_file": "exercise.png",
+      "png_sha256": "5ebd4e9bc4b7666a22fdc12d69f5a7b6e29fd3e7ac8999a92900b3ccc9970ff1",
+      "png_alpha_bounds": [
+        5,
+        5,
+        91,
+        91
+      ],
+      "rasterizer": "resvg-py 0.5.0"
+    },
+    {
+      "name": "expand_less",
+      "family": "Material Symbols Rounded",
+      "source_url": "https://fonts.gstatic.com/s/i/short-term/release/materialsymbolsrounded/expand_less/fill1/24px.svg",
+      "source_file": "sources/expand_less.svg",
+      "source_sha256": "216fa79a03437b2a6f217c556dbc7dfccd059353300e4140126a44686749b618",
+      "source_viewbox": "0 -960 960 960",
+      "source_alpha_bounds_at_384px": [
+        102,
+        134,
+        282,
+        240
+      ],
+      "png_file": "expand_less.png",
+      "png_sha256": "fb5c8e525fd5d5979f948dd5127a0ceda64aef4069d8e2d62f37286a003f96e8",
+      "png_alpha_bounds": [
+        23,
+        31,
+        73,
+        62
+      ]
+    },
+    {
+      "name": "expand_more",
+      "family": "Material Symbols Rounded",
+      "source_url": "https://fonts.gstatic.com/s/i/short-term/release/materialsymbolsrounded/expand_more/fill1/24px.svg",
+      "source_file": "sources/expand_more.svg",
+      "source_sha256": "21fbcd1fdf647afcf46ead9770730a04d963f4bdcd64620f947b1432c18272cd",
+      "source_viewbox": "0 -960 960 960",
+      "source_alpha_bounds_at_384px": [
+        102,
+        134,
+        282,
+        240
+      ],
+      "png_file": "expand_more.png",
+      "png_sha256": "9fa73399bc00fcb58d64b144dee4d56af2df36334626405e6d649f8d9c58a32c",
+      "png_alpha_bounds": [
+        23,
+        31,
+        73,
+        62
+      ]
+    },
+    {
+      "name": "filter_alt",
+      "family": "Material Symbols Rounded",
+      "source_url": "https://fonts.gstatic.com/s/i/short-term/release/materialsymbolsrounded/filter_alt/fill1/24px.svg",
+      "source_file": "sources/filter_alt.svg",
+      "source_sha256": "d74db1d2cbc297d0eb3af22c9490f2606f022138e5f651ffec3ac4f93de23914",
+      "source_viewbox": "0 -960 960 960",
+      "source_alpha_bounds_at_384px": [
+        63,
+        64,
+        321,
+        320
+      ],
+      "png_file": "filter_alt.png",
+      "png_sha256": "883912caccfd24196ddad227c4dec4caee68931ad3eceabbc46ceb7a05d9a8ff",
+      "png_alpha_bounds": [
+        13,
+        13,
+        83,
+        83
+      ]
+    },
+    {
+      "name": "filter_alt_off",
+      "family": "Material Symbols Rounded",
+      "source_url": "https://fonts.gstatic.com/s/i/short-term/release/materialsymbolsrounded/filter_alt_off/fill1/24px.svg",
+      "source_file": "sources/filter_alt_off.svg",
+      "source_sha256": "9041a4303f74950f6caad232c74be9d4faa7648333c3cd0b574aa388f964efd4",
+      "source_viewbox": "0 -960 960 960",
+      "source_alpha_bounds_at_384px": [
+        29,
+        51,
+        333,
+        355
+      ],
+      "png_file": "filter_alt_off.png",
+      "png_sha256": "d5b8533f47f20fa009b970839e38f21e4bba9f0678ecb4659ebbaecdf12ac6f0",
+      "png_alpha_bounds": [
+        5,
+        10,
+        86,
+        91
+      ]
+    },
+    {
+      "name": "fit_screen",
+      "family": "Material Symbols Rounded",
+      "source_url": "https://fonts.gstatic.com/s/i/short-term/release/materialsymbolsrounded/fit_screen/fill1/24px.svg",
+      "source_file": "sources/fit_screen.svg",
+      "source_sha256": "48b593e575c133a8498ab8ba14529afd0a33b24b427fe5181a2213133002ba64",
+      "source_viewbox": "0 -960 960 960",
+      "source_alpha_bounds_at_384px": [
+        32,
+        64,
+        352,
+        320
+      ],
+      "png_file": "fit_screen.png",
+      "png_sha256": "d1750bbc2164be53d879d9507d20b66a978d1f4e17b1381d3f773b006c9ce23f",
+      "png_alpha_bounds": [
+        5,
+        13,
+        91,
+        83
+      ]
+    },
+    {
+      "name": "flip",
+      "family": "Material Symbols Rounded",
+      "source_url": "https://fonts.gstatic.com/s/i/short-term/release/materialsymbolsrounded/flip/fill1/24px.svg",
+      "source_file": "sources/flip.svg",
+      "source_sha256": "1415d5e8a7245053f97326b04d151f9761f832a9db2216e65b760273073ff96b",
+      "source_viewbox": "0 -960 960 960",
+      "source_alpha_bounds_at_384px": [
+        48,
+        16,
+        336,
+        368
+      ],
+      "png_file": "flip.png",
+      "png_sha256": "60a097c01d9f87e62073c64c884c30443613513957092e5e48a482b32fe96a05",
+      "png_alpha_bounds": [
+        9,
+        1,
+        87,
+        95
+      ]
+    },
+    {
+      "name": "flip_vertical",
+      "family": "Material Symbols Rounded",
+      "source_url": "https://fonts.gstatic.com/s/i/short-term/release/materialsymbolsrounded/flip/fill1/24px.svg",
+      "source_file": "sources/flip_vertical.svg",
+      "source_sha256": "66b389c58862e2d51ccc87de5e61546c74c175de838444070da9cc7913877107",
+      "source_viewbox": "0 -960 960 960",
+      "source_alpha_bounds_at_384px": [
+        16,
+        48,
+        368,
+        336
+      ],
+      "png_file": "flip_vertical.png",
+      "png_sha256": "1bc7ab797f6e93883bfb5e08edf217b10a4aabcfe3977a64133119ed6bea5dcb",
+      "png_alpha_bounds": [
+        1,
+        9,
+        95,
+        87
+      ],
+      "derivation": "Rotate the official flip glyph 90 degrees for vertical mirroring"
+    },
+    {
+      "name": "folder",
+      "family": "Material Symbols Rounded",
+      "source_url": "https://fonts.gstatic.com/s/i/short-term/release/materialsymbolsrounded/folder/fill1/24px.svg",
+      "source_file": "sources/folder.svg",
+      "source_sha256": "f0be5c6ca7a66bd6dc09417a055df2e39ed78735e65c35c390662ad65238a508",
+      "source_viewbox": "0 -960 960 960",
+      "source_alpha_bounds_at_384px": [
+        32,
+        64,
+        352,
+        320
+      ],
+      "png_file": "folder.png",
+      "png_sha256": "3bbcab65a080dae2e752b2c027e597f763bec31901fc045e1379daebcd5365aa",
+      "png_alpha_bounds": [
+        5,
+        13,
+        91,
+        83
+      ]
+    },
+    {
+      "name": "format_color_fill",
+      "family": "Material Symbols Rounded",
+      "source_url": "https://fonts.gstatic.com/s/i/short-term/release/materialsymbolsrounded/format_color_fill/fill1/24px.svg",
+      "source_file": "sources/format_color_fill.svg",
+      "source_sha256": "a26cd49bbba2db6d73098986fb3fd4976e4e8731a1cde626567c72e45ef150d4",
+      "source_viewbox": "0 -960 960 960",
+      "source_alpha_bounds_at_384px": [
+        32,
+        6,
+        352,
+        384
+      ],
+      "png_file": "format_color_fill.png",
+      "png_sha256": "3ce88eef2b5fd308d8c958e50e940be6bfdce3ab20e956fce96a2a811b2d3bec",
+      "png_alpha_bounds": [
+        5,
+        0,
+        91,
+        96
+      ],
+      "rasterizer": "resvg"
+    },
+    {
+      "name": "format_paint",
+      "family": "Material Symbols Rounded",
+      "source_url": "https://fonts.gstatic.com/s/i/short-term/release/materialsymbolsrounded/format_paint/fill1/24px.svg",
+      "source_file": "sources/format_paint.svg",
+      "source_sha256": "94e0b11b0eb511bb08f9661b87309a8f01e985165c670c38e4fc8f7eb8a7ca3e",
+      "source_viewbox": "0 -960 960 960",
+      "source_alpha_bounds_at_384px": [
+        64,
+        48,
+        320,
+        352
+      ],
+      "png_file": "format_paint.png",
+      "png_sha256": "6978e909a2c50366566701f8220717201f111af27d7714f9a77625e669ddbec6",
+      "png_alpha_bounds": [
+        13,
+        9,
+        83,
+        91
+      ]
+    },
+    {
+      "name": "format_size",
+      "family": "Material Symbols Rounded",
+      "source_url": "https://fonts.gstatic.com/s/i/short-term/release/materialsymbolsrounded/format_size/fill1/24px.svg",
+      "source_file": "sources/format_size.svg",
+      "source_sha256": "1a16d8098baca848e7b6a98bbf56d2f1da15f9e918e5b3ced81f2b629d392ef9",
+      "source_viewbox": "0 -960 960 960",
+      "source_alpha_bounds_at_384px": [
+        32,
+        64,
+        352,
+        320
+      ],
+      "png_file": "format_size.png",
+      "png_sha256": "58664f50fbdbeab4f4e0333b73ddfa700ec10e78eb96dc7321977dc70afb6e97",
+      "png_alpha_bounds": [
+        5,
+        13,
+        91,
+        83
+      ],
+      "rasterizer": "resvg"
+    },
+    {
+      "name": "forum",
+      "family": "Material Symbols Rounded",
+      "source_url": "https://fonts.gstatic.com/s/i/short-term/release/materialsymbolsrounded/forum/fill1/24px.svg",
+      "source_file": "sources/forum.svg",
+      "source_sha256": "9d1b64ef67b6843aa32521024f971ae2cc7e859f17ae219237610386d3534856",
+      "source_viewbox": "0 -960 960 960",
+      "source_alpha_bounds_at_384px": [
+        32,
+        32,
+        352,
+        330
+      ],
+      "png_file": "forum.png",
+      "png_sha256": "a786a1c5cb7b2d81547038dbcacb68156124ec440c6dc5f6ea7acceb507c70e4",
+      "png_alpha_bounds": [
+        5,
+        5,
+        91,
+        85
+      ],
+      "rasterizer": "resvg"
+    },
+    {
+      "name": "fullscreen",
+      "family": "Material Symbols Rounded",
+      "source_url": "https://fonts.gstatic.com/s/i/short-term/release/materialsymbolsrounded/fullscreen/fill1/24px.svg",
+      "source_file": "sources/fullscreen.svg",
+      "source_sha256": "eafd8d1b8e373d566ab5c8f57d3b2e7902da3d5bd91b1f6a3248af61a542a460",
+      "source_viewbox": "0 -960 960 960",
+      "source_alpha_bounds_at_384px": [
+        48,
+        48,
+        336,
+        336
+      ],
+      "png_file": "fullscreen.png",
+      "png_sha256": "5cd2c5eb2ad86f16b72d3b3921b38620091ea979ec58184c36fd8a12c5e384db",
+      "png_alpha_bounds": [
+        9,
+        9,
+        87,
+        87
+      ],
+      "rasterizer": "resvg"
+    },
+    {
+      "name": "fullscreen_exit",
+      "family": "Material Symbols Rounded",
+      "source_url": "https://fonts.gstatic.com/s/i/short-term/release/materialsymbolsrounded/fullscreen_exit/fill1/24px.svg",
+      "source_file": "sources/fullscreen_exit.svg",
+      "source_sha256": "fb0c685dcd5ce38390fb3aad94996ed041dd6c5e885a6ea1412456ff760f0c1a",
+      "source_viewbox": "0 -960 960 960",
+      "source_alpha_bounds_at_384px": [
+        48,
+        48,
+        336,
+        336
+      ],
+      "png_file": "fullscreen_exit.png",
+      "png_sha256": "508da013bb1af8e7f63dba47c8a77ae79c2a148cb1dce881ef1b5e6f5340241b",
+      "png_alpha_bounds": [
+        9,
+        9,
+        87,
+        87
+      ],
+      "rasterizer": "resvg"
+    },
+    {
+      "name": "gradient",
+      "family": "Material Symbols Rounded",
+      "source_url": "https://fonts.gstatic.com/s/i/short-term/release/materialsymbolsrounded/gradient/fill1/24px.svg",
+      "source_file": "sources/gradient.svg",
+      "source_sha256": "84c1c65992a2c7c0c736b7572a9aac382e09a7b71ee8a6a9f28490dd7591069e",
+      "source_viewbox": "0 -960 960 960",
+      "source_alpha_bounds_at_384px": [
+        48,
+        48,
+        336,
+        336
+      ],
+      "png_file": "gradient.png",
+      "png_sha256": "cda6167fcbc18c570978934725accd19d757f22faf85db79d6286e30735d4f5f",
+      "png_alpha_bounds": [
+        9,
+        9,
+        87,
+        87
+      ],
+      "rasterizer": "resvg"
+    },
+    {
+      "name": "graphic_eq",
+      "family": "Material Symbols Rounded",
+      "source_url": "https://fonts.gstatic.com/s/i/short-term/release/materialsymbolsrounded/graphic_eq/fill1/24px.svg",
+      "source_file": "sources/graphic_eq.svg",
+      "source_sha256": "0e40ad547e86077d696cfee5e3053a33bf7a95610256d8323d54a5c210261fc4",
+      "source_viewbox": "0 -960 960 960",
+      "source_alpha_bounds_at_384px": [
+        48,
+        32,
+        336,
+        352
+      ],
+      "png_file": "graphic_eq.png",
+      "png_sha256": "1d547c96f0e6211c5e1092c2a3db450f475eed543a658aa4065176c6ed12dfff",
+      "png_alpha_bounds": [
+        9,
+        5,
+        87,
+        91
+      ],
+      "rasterizer": "resvg"
+    },
+    {
+      "name": "grid_view",
+      "family": "Material Symbols Rounded",
+      "source_url": "https://fonts.gstatic.com/s/i/short-term/release/materialsymbolsrounded/grid_view/fill1/24px.svg",
+      "source_file": "sources/grid_view.svg",
+      "source_sha256": "5cae650070ecc2d8df71326d6260b3adc2309fb6aa6445ced19eee92729a1c43",
+      "source_viewbox": "0 -960 960 960",
+      "source_alpha_bounds_at_384px": [
+        48,
+        48,
+        336,
+        336
+      ],
+      "png_file": "grid_view.png",
+      "png_sha256": "10760e5fa284dae0d5583113de6e0328584070c9d2f5e7570b4b2ef998e593e9",
+      "png_alpha_bounds": [
+        9,
+        9,
+        87,
+        87
+      ]
+    },
+    {
+      "name": "groups",
+      "family": "Material Symbols Rounded",
+      "source_url": "https://fonts.gstatic.com/s/i/short-term/release/materialsymbolsrounded/groups/fill1/24px.svg",
+      "source_file": "sources/groups.svg",
+      "source_sha256": "3117aceee1c2dc5ecb2916cbb9af39ad579084fae5d39ef607c385f274057556",
+      "source_viewbox": "0 -960 960 960",
+      "source_alpha_bounds_at_384px": [
+        0,
+        96,
+        384,
+        288
+      ],
+      "png_file": "groups.png",
+      "png_sha256": "add733f88637a4eddb9c365529e8535420b4346443c5da825922bb9dd1363025",
+      "png_alpha_bounds": [
+        0,
+        21,
+        96,
+        75
+      ],
+      "rasterizer": "resvg"
+    },
+    {
+      "name": "height",
+      "family": "Material Symbols Rounded",
+      "source_url": "https://fonts.gstatic.com/s/i/short-term/release/materialsymbolsrounded/height/fill1/24px.svg",
+      "source_file": "sources/height.svg",
+      "source_sha256": "82cf03edf7b86f0f2c83ac154f96468dbdc642a1129316cd569a279db3fed73d",
+      "source_viewbox": "0 -960 960 960",
+      "source_alpha_bounds_at_384px": [
+        134,
+        54,
+        250,
+        330
+      ],
+      "png_file": "height.png",
+      "png_sha256": "cb6e504556a5f24f82d81963f02cd8b1a753417850769a1a651e0c7a75e36502",
+      "png_alpha_bounds": [
+        31,
+        11,
+        65,
+        85
+      ],
+      "rasterizer": "resvg"
+    },
+    {
+      "name": "hub",
+      "family": "Material Symbols Rounded",
+      "source_url": "https://fonts.gstatic.com/s/i/short-term/release/materialsymbolsrounded/hub/fill1/24px.svg",
+      "source_file": "sources/hub.svg",
+      "source_sha256": "6491b6c96b8c33b86c19162349343e45a30a90fca3c04b34b39fbd43b1a606a9",
+      "source_viewbox": "0 -960 960 960",
+      "source_alpha_bounds_at_384px": [
+        0,
+        0,
+        384,
+        368
+      ],
+      "png_file": "hub.png",
+      "png_sha256": "abe0c282f14728ce0bbd779f8e1391d281f118fdcf093df1fdead0cf5ea5d56b",
+      "png_alpha_bounds": [
+        0,
+        0,
+        96,
+        95
+      ]
+    },
+    {
+      "name": "image",
+      "family": "Material Symbols Rounded",
+      "source_url": "https://fonts.gstatic.com/s/i/short-term/release/materialsymbolsrounded/image/fill1/24px.svg",
+      "source_file": "sources/image.svg",
+      "source_sha256": "3f1434df817fcda97b88f85d18baa5b986ca1e991618411f6a32ceed5f6b2f83",
+      "source_viewbox": "0 -960 960 960",
+      "source_alpha_bounds_at_384px": [
+        48,
+        48,
+        336,
+        336
+      ],
+      "png_file": "image.png",
+      "png_sha256": "2e2208165f1e9d1ea8cecc5ab71668fe55963e68a677f3308ccc76faea40d576",
+      "png_alpha_bounds": [
+        9,
+        9,
+        87,
+        87
+      ]
+    },
+    {
+      "name": "ink_eraser",
+      "family": "Material Symbols Rounded",
+      "source_url": "https://fonts.gstatic.com/s/i/short-term/release/materialsymbolsrounded/ink_eraser/fill1/24px.svg",
+      "source_file": "sources/ink_eraser.svg",
+      "source_sha256": "39b6c138815937ef0ef2129e9f2d3ad4e341f37247c9e48acbae57b0d6382dcb",
+      "source_viewbox": "0 -960 960 960",
+      "source_alpha_bounds_at_384px": [
+        32,
+        48,
+        352,
+        320
+      ],
+      "png_file": "ink_eraser.png",
+      "png_sha256": "dbc6e6a769d393a122842e289a8f025ace060c76815468a3da3b05211ef2f7d0",
+      "png_alpha_bounds": [
+        6,
+        9,
+        91,
+        83
+      ]
+    },
+    {
+      "name": "input",
+      "family": "Material Symbols Rounded",
+      "source_url": "https://fonts.gstatic.com/s/i/short-term/release/materialsymbolsrounded/input/fill1/24px.svg",
+      "source_file": "sources/input.svg",
+      "source_sha256": "30bf3c0fea8fa659a75835096eb27112c5d1bfdffd92adfeebde531a724b614f",
+      "source_viewbox": "0 -960 960 960",
+      "source_alpha_bounds_at_384px": [
+        32,
+        64,
+        352,
+        320
+      ],
+      "png_file": "input.png",
+      "png_sha256": "3d4524a40ec0a6438756ea357fb774e73247567c7868827b19e50c4209fe4d05",
+      "png_alpha_bounds": [
+        5,
+        13,
+        91,
+        83
+      ]
+    },
+    {
+      "name": "invert_colors",
+      "family": "Material Symbols Rounded",
+      "source_url": "https://fonts.gstatic.com/s/i/short-term/release/materialsymbolsrounded/invert_colors/fill1/24px.svg",
+      "source_file": "sources/invert_colors.svg",
+      "source_sha256": "4eaa676edf949131fdd264836e4d21abcea765c012bd5c2e1f0bf6c5d7153900",
+      "source_viewbox": "0 -960 960 960",
+      "source_alpha_bounds_at_384px": [
+        64,
+        41,
+        320,
+        336
+      ],
+      "png_file": "invert_colors.png",
+      "png_sha256": "31997a0cb11f97d16a9da67006ee8d9e70ac7352b244624a57d791f91aaa6de3",
+      "png_alpha_bounds": [
+        13,
+        8,
+        83,
+        87
+      ],
+      "rasterizer": "resvg"
+    },
+    {
+      "name": "lasso_select",
+      "family": "Material Symbols Rounded",
+      "source_url": "https://fonts.gstatic.com/s/i/short-term/release/materialsymbolsrounded/lasso_select/fill1/24px.svg",
+      "source_file": "sources/lasso_select.svg",
+      "source_sha256": "dab1e53b64f204115ff08a97563a66f3b731d3de40fc67462d7e310bbf6c66f7",
+      "source_viewbox": "0 -960 960 960",
+      "source_alpha_bounds_at_384px": [
+        32,
+        32,
+        352,
+        352
+      ],
+      "png_file": "lasso_select.png",
+      "png_sha256": "70b60a7775711e54e8fb7a51ed370585f8c8daa002fc309848cda9ee19432a62",
+      "png_alpha_bounds": [
+        5,
+        5,
+        91,
+        90
+      ],
+      "rasterizer": "resvg"
+    },
+    {
+      "name": "layers",
+      "family": "Material Symbols Rounded",
+      "source_url": "https://fonts.gstatic.com/s/i/short-term/release/materialsymbolsrounded/layers/fill1/24px.svg",
+      "source_file": "sources/layers.svg",
+      "source_sha256": "4802444cc5fe2a492b8548277aa0a8cb28b0c319634c792dd790ed29e3461b3f",
+      "source_viewbox": "0 -960 960 960",
+      "source_alpha_bounds_at_384px": [
+        58,
+        40,
+        326,
+        329
+      ],
+      "png_file": "layers.png",
+      "png_sha256": "9f34636e7eb593149fd6796d67578dd23ab7538e7ee0bf1e848a2d5e5afdffdd",
+      "png_alpha_bounds": [
+        12,
+        7,
+        84,
+        85
+      ],
+      "rasterizer": "resvg"
+    },
+    {
+      "name": "library_add",
+      "family": "Material Symbols Rounded",
+      "source_url": "https://fonts.gstatic.com/s/i/short-term/release/materialsymbolsrounded/library_add/fill1/24px.svg",
+      "source_file": "sources/library_add.svg",
+      "source_sha256": "7ccbd0c14fe7a729ba3c165b842f3f36a31e7b13c7a35f4606fda8339243a60f",
+      "source_viewbox": "0 -960 960 960",
+      "source_alpha_bounds_at_384px": [
+        32,
+        32,
+        352,
+        352
+      ],
+      "png_file": "library_add.png",
+      "png_sha256": "b76f07ad122a7dee4dbc328ef9a016715a407930679009a1593ec9756f0839b7",
+      "png_alpha_bounds": [
+        5,
+        5,
+        91,
+        91
+      ],
+      "rasterizer": "resvg"
+    },
+    {
+      "name": "light_mode",
+      "family": "Material Symbols Rounded",
+      "source_url": "https://fonts.gstatic.com/s/i/short-term/release/materialsymbolsrounded/light_mode/fill1/24px.svg",
+      "source_file": "sources/light_mode.svg",
+      "source_sha256": "a65173dd7b59f7bb8948dcc27064412c582aa317465441bac00a62e298752c19",
+      "source_viewbox": "0 -960 960 960",
+      "source_alpha_bounds_at_384px": [
+        16,
+        16,
+        368,
+        368
+      ],
+      "png_file": "light_mode.png",
+      "png_sha256": "0c16d911dcb0c6a62f87901efc995d40dd81b2eeb4d7b69903dc9b6d37cf79cd",
+      "png_alpha_bounds": [
+        1,
+        1,
+        95,
+        95
+      ],
+      "rasterizer": "resvg"
+    },
+    {
+      "name": "link",
+      "family": "Material Symbols Rounded",
+      "source_url": "https://fonts.gstatic.com/s/i/short-term/release/materialsymbolsrounded/link/fill1/24px.svg",
+      "source_file": "sources/link.svg",
+      "source_sha256": "9c56fecf20eadbb91ff1cde7d8bf45030fc598d7c12824cfa67d5fd98d87fa9d",
+      "source_viewbox": "0 -960 960 960",
+      "source_alpha_bounds_at_384px": [
+        32,
+        112,
+        352,
+        272
+      ],
+      "png_file": "link.png",
+      "png_sha256": "10aced4960ac8d2a634b470500c6b98acd6f137d6701057c8efbd230329f2ec6",
+      "png_alpha_bounds": [
+        5,
+        25,
+        91,
+        71
+      ]
+    },
+    {
+      "name": "link_off",
+      "family": "Material Symbols Rounded",
+      "source_url": "https://fonts.gstatic.com/s/i/short-term/release/materialsymbolsrounded/link_off/fill1/24px.svg",
+      "source_file": "sources/link_off.svg",
+      "source_sha256": "6b48b6e1008df751d403a3c0a8a938d0ba6a41dac653d815d100384b6c0381ed",
+      "source_viewbox": "0 -960 960 960",
+      "source_alpha_bounds_at_384px": [
+        29,
+        51,
+        352,
+        355
+      ],
+      "png_file": "link_off.png",
+      "png_sha256": "7f49bd0b1710e6ff0c406485576dc71c226201d41730582aa229bad2cb1f75b8",
+      "png_alpha_bounds": [
+        5,
+        10,
+        91,
+        91
+      ]
+    },
+    {
+      "name": "lock",
+      "family": "Material Symbols Rounded",
+      "source_url": "https://fonts.gstatic.com/s/i/short-term/release/materialsymbolsrounded/lock/fill1/24px.svg",
+      "source_file": "sources/lock.svg",
+      "source_sha256": "decaccce6467522505639538b42a4145c031234559ae46b010bec30521288844",
+      "source_viewbox": "0 -960 960 960",
+      "source_alpha_bounds_at_384px": [
+        64,
+        16,
+        320,
+        352
+      ],
+      "png_file": "lock.png",
+      "png_sha256": "277a72ee4ab0eeef3571cdd2faaa36a783df634dda8318d72d242a4eb0c5541d",
+      "png_alpha_bounds": [
+        13,
+        1,
+        83,
+        91
+      ],
+      "rasterizer": "resvg"
+    },
+    {
+      "name": "menu",
+      "family": "Material Symbols Outlined",
+      "source_url": "https://fonts.gstatic.com/s/i/short-term/release/materialsymbolsoutlined/menu/fill1/24px.svg",
+      "source_file": "sources/menu.svg",
+      "source_sha256": "30f1250c0ee5bfc0c4eaf6d4f2b4c25701b84c55af69929e93a5e751084f224d",
+      "source_viewbox": "0 -960 960 960",
+      "source_alpha_bounds_at_384px": [
+        48,
+        96,
+        336,
+        288
+      ],
+      "png_file": "menu.png",
+      "png_sha256": "27fde72a6881cdecd79724ff49be4e1e54eaeaed36b5edb602804ecc4bde82cf",
+      "png_alpha_bounds": [
+        9,
+        21,
+        87,
+        75
+      ]
+    },
+    {
+      "name": "more_horiz",
+      "family": "Material Symbols Rounded",
+      "source_url": "https://fonts.gstatic.com/s/i/short-term/release/materialsymbolsrounded/more_horiz/fill1/24px.svg",
+      "source_file": "sources/more_horiz.svg",
+      "source_sha256": "498ade89fbbdd4f4ab9b90bb49bae4cc6b2dc0ff0f019b6b051ac641a7bd5872",
+      "source_viewbox": "0 -960 960 960",
+      "source_alpha_bounds_at_384px": [
+        64,
+        160,
+        320,
+        224
+      ],
+      "png_file": "more_horiz.png",
+      "png_sha256": "46b80cf7d08fcf412f4bd800741083f277c368ef04fd8beef901d07d065aad49",
+      "png_alpha_bounds": [
+        13,
+        37,
+        83,
+        59
+      ]
+    },
+    {
+      "name": "movie",
+      "family": "Material Symbols Rounded",
+      "source_url": "https://fonts.gstatic.com/s/i/short-term/release/materialsymbolsrounded/movie/fill1/24px.svg",
+      "source_file": "sources/movie.svg",
+      "source_sha256": "a6240b93abfc51c26a1bb1617720558dfe0f43ccb4270dd6381a75f1023f7b54",
+      "source_viewbox": "0 -960 960 960",
+      "source_alpha_bounds_at_384px": [
+        32,
+        64,
+        352,
+        320
+      ],
+      "png_file": "movie.png",
+      "png_sha256": "fbed9db30cfd540ce0a61d69ae6cffdc2fab9b98267373175a77553d3b02c53a",
+      "png_alpha_bounds": [
+        5,
+        13,
+        91,
+        83
+      ]
+    },
+    {
+      "name": "my_location",
+      "family": "Material Symbols Rounded",
+      "source_url": "https://fonts.gstatic.com/s/i/short-term/release/materialsymbolsrounded/my_location/fill1/24px.svg",
+      "source_file": "sources/my_location.svg",
+      "source_sha256": "0eaf47ff3c2994a9c922f2c935f49ff059733ff2e7f46f5e4a1a701095255fb4",
+      "source_viewbox": "0 -960 960 960",
+      "source_alpha_bounds_at_384px": [
+        16,
+        16,
+        368,
+        368
+      ],
+      "png_file": "my_location.png",
+      "png_sha256": "9fc39da9a77deba0e1e99942cd455e78ffda2b1e6d48bcd30f11b8f64d32a2b1",
+      "png_alpha_bounds": [
+        2,
+        2,
+        94,
+        94
+      ]
+    },
+    {
+      "name": "note_add",
+      "family": "Material Symbols Rounded",
+      "source_url": "https://fonts.gstatic.com/s/i/short-term/release/materialsymbolsrounded/note_add/fill1/24px.svg",
+      "source_file": "sources/note_add.svg",
+      "source_sha256": "25b4592d22be930b7147de675d0a07f484dd101b989b394e6985222a148213a0",
+      "source_viewbox": "0 -960 960 960",
+      "source_alpha_bounds_at_384px": [
+        64,
+        32,
+        320,
+        352
+      ],
+      "png_file": "note_add.png",
+      "png_sha256": "336f57e5fa3dd90b4811e4b57ee4b78edcea607d73d4880594455392baed9b7d",
+      "png_alpha_bounds": [
+        13,
+        5,
+        83,
+        91
+      ],
+      "rasterizer": "resvg"
+    },
+    {
+      "name": "open_in_full",
+      "family": "Material Symbols Rounded",
+      "source_url": "https://fonts.gstatic.com/s/i/short-term/release/materialsymbolsrounded/open_in_full/fill1/24px.svg",
+      "source_file": "sources/open_in_full.svg",
+      "source_sha256": "ca3cd8fa8135711aead65bcdfe25dee26732afacf081868ee68593904087111b",
+      "source_viewbox": "0 -960 960 960",
+      "source_alpha_bounds_at_384px": [
+        48,
+        48,
+        336,
+        336
+      ],
+      "png_file": "open_in_full.png",
+      "png_sha256": "e32a83e3868c66b532261d0c1e0c4cd654820bb08b0c6eb9a966c5302480bfbf",
+      "png_alpha_bounds": [
+        9,
+        9,
+        87,
+        87
+      ],
+      "rasterizer": "resvg"
+    },
+    {
+      "name": "pan_tool_alt",
+      "family": "Material Symbols Rounded",
+      "source_url": "https://fonts.gstatic.com/s/i/short-term/release/materialsymbolsrounded/pan_tool_alt/fill1/24px.svg",
+      "source_file": "sources/pan_tool_alt.svg",
+      "source_sha256": "fb8e978e8c955619a80b1a8d51bdab7ad914e271baea6cebfce9be6575d99b7e",
+      "source_viewbox": "0 -960 960 960",
+      "source_alpha_bounds_at_384px": [
+        18,
+        32,
+        336,
+        336
+      ],
+      "png_file": "pan_tool_alt.png",
+      "png_sha256": "306d7ee785189b3d7c7ee8c7031286c881c85307e9ac14f3fd18b27ac79dd582",
+      "png_alpha_bounds": [
+        2,
+        5,
+        87,
+        87
+      ],
+      "rasterizer": "resvg"
+    },
+    {
+      "name": "perm_media",
+      "family": "Material Symbols Rounded",
+      "source_url": "https://fonts.gstatic.com/s/i/short-term/release/materialsymbolsrounded/perm_media/fill1/24px.svg",
+      "source_file": "sources/perm_media.svg",
+      "source_sha256": "9748ba47a18e9604c615b57c441b2bf13a671f2a20ac48caecfbe2b1101e9a37",
+      "source_viewbox": "0 -960 960 960",
+      "source_alpha_bounds_at_384px": [
+        16,
+        32,
+        368,
+        336
+      ],
+      "png_file": "perm_media.png",
+      "png_sha256": "69c64100ec14aeda2a635b2d37b6178a42a17c060d31545710602d530a389586",
+      "png_alpha_bounds": [
+        1,
+        5,
+        95,
+        87
+      ],
+      "rasterizer": "sharp-librsvg"
+    },
+    {
+      "name": "photo_camera",
+      "family": "Material Symbols Rounded",
+      "source_url": "https://fonts.gstatic.com/s/i/short-term/release/materialsymbolsrounded/photo_camera/fill1/24px.svg",
+      "source_file": "sources/photo_camera.svg",
+      "source_sha256": "0cf0ef91a871a6832f63d7a1e5dd4c544dd6a59c7ff8fa7145502e5fc2934170",
+      "source_viewbox": "0 -960 960 960",
+      "source_alpha_bounds_at_384px": [
+        32,
+        48,
+        352,
+        336
+      ],
+      "png_file": "photo_camera.png",
+      "png_sha256": "b968e42d6f796dde3e20efec7ef0ee02162344ac7489f8cd717732b9b3bdb24f",
+      "png_alpha_bounds": [
+        5,
+        9,
+        91,
+        87
+      ]
+    },
+    {
+      "name": "photo_size_select_large",
+      "family": "Material Symbols Rounded",
+      "source_url": "https://fonts.gstatic.com/s/i/short-term/release/materialsymbolsrounded/photo_size_select_large/fill1/24px.svg",
+      "source_file": "sources/photo_size_select_large.svg",
+      "source_sha256": "55b094453c834a10dfef95672fceafba2503289efd224bf8e8c3e6c8b844feb5",
+      "source_viewbox": "0 -960 960 960",
+      "source_alpha_bounds_at_384px": [
+        48,
+        48,
+        336,
+        336
+      ],
+      "png_file": "photo_size_select_large.png",
+      "png_sha256": "04ea586f44135882073a76c68a4cbe4b034fc41c8225261b7a8dda0d3345eca4",
+      "png_alpha_bounds": [
+        9,
+        9,
+        87,
+        87
+      ],
+      "rasterizer": "resvg"
+    },
+    {
+      "name": "redo",
+      "family": "Material Symbols Rounded",
+      "source_url": "https://fonts.gstatic.com/s/i/short-term/release/materialsymbolsrounded/redo/fill1/24px.svg",
+      "source_file": "sources/redo.svg",
+      "source_sha256": "ff096bea20898aecf61578df7c73f176e2cbed8b6378d9017e7789ad271535cf",
+      "source_viewbox": "0 -960 960 960",
+      "source_alpha_bounds_at_384px": [
+        64,
+        70,
+        314,
+        304
+      ],
+      "png_file": "redo.png",
+      "png_sha256": "2acbe85e95165c1a8d5febb04f5ef08e1d88f89a5fc1d5a0846f1e5b6031d5e6",
+      "png_alpha_bounds": [
+        13,
+        15,
+        81,
+        79
+      ]
+    },
+    {
+      "name": "refresh",
+      "family": "Material Symbols Rounded",
+      "source_url": "https://fonts.gstatic.com/s/i/short-term/release/materialsymbolsrounded/refresh/fill1/24px.svg",
+      "source_file": "sources/refresh.svg",
+      "source_sha256": "9287665cb15b61441487cb2d579ba5630f9b249dbcaa5991e7028aa6f925edf8",
+      "source_viewbox": "0 -960 960 960",
+      "source_alpha_bounds_at_384px": [
+        64,
+        64,
+        320,
+        320
+      ],
+      "png_file": "refresh.png",
+      "png_sha256": "72dfb52306558524cb157bac958f24b3fae354f6ed516c8d29f4105e24dc1964",
+      "png_alpha_bounds": [
+        13,
+        13,
+        83,
+        83
+      ],
+      "rasterizer": "resvg"
+    },
+    {
+      "name": "remove",
+      "family": "Material Symbols Rounded",
+      "source_url": "https://fonts.gstatic.com/s/i/short-term/release/materialsymbolsrounded/remove/fill1/24px.svg",
+      "source_file": "sources/remove.svg",
+      "source_sha256": "b7889d24c4a0bfc7cb97019c90a10f340973c32a71e4d5f7abc01054551605a0",
+      "source_viewbox": "0 -960 960 960",
+      "source_alpha_bounds_at_384px": [
+        80,
+        176,
+        304,
+        208
+      ],
+      "png_file": "remove.png",
+      "png_sha256": "78f96a3f9dbe9d7c82be01c036276605f480fb70057a4033201f01d3c39c9335",
+      "png_alpha_bounds": [
+        17,
+        41,
+        79,
+        55
+      ],
+      "rasterizer": "resvg"
+    },
+    {
+      "name": "restart_alt",
+      "family": "Material Symbols Rounded",
+      "source_url": "https://fonts.gstatic.com/s/i/short-term/release/materialsymbolsrounded/restart_alt/fill1/24px.svg",
+      "source_file": "sources/restart_alt.svg",
+      "source_sha256": "0483e946d948cdbd0c01f316d362a14998ac5d81d029ce8bdca3def36a737080",
+      "source_viewbox": "0 -960 960 960",
+      "source_alpha_bounds_at_384px": [
+        64,
+        46,
+        320,
+        332
+      ],
+      "png_file": "restart_alt.png",
+      "png_sha256": "6771795042a68a70f954de58d3df92648c8329baad6af8d1137ebba7142f8cb2",
+      "png_alpha_bounds": [
+        13,
+        9,
+        83,
+        86
+      ],
+      "rasterizer": "resvg"
+    },
+    {
+      "name": "rotate_left",
+      "family": "Material Symbols Rounded",
+      "source_url": "https://fonts.gstatic.com/s/i/short-term/release/materialsymbolsrounded/rotate_left/fill1/24px.svg",
+      "source_file": "sources/rotate_left.svg",
+      "source_sha256": "b4dbee83a3378a9ebab8cc548bc74b468ccc1c8e96322dac0d8a91fa0c4b631f",
+      "source_viewbox": "0 -960 960 960",
+      "source_alpha_bounds_at_384px": [
+        51,
+        23,
+        336,
+        349
+      ],
+      "png_file": "rotate_left.png",
+      "png_sha256": "99a4ee84fc71db1b0788fbc2f7f650c56016ad960afda2cd196fe6d886d50e95",
+      "png_alpha_bounds": [
+        10,
+        3,
+        86,
+        90
+      ]
+    },
+    {
+      "name": "rotate_right",
+      "family": "Material Symbols Rounded",
+      "source_url": "https://fonts.gstatic.com/s/i/short-term/release/materialsymbolsrounded/rotate_right/fill1/24px.svg",
+      "source_file": "sources/rotate_right.svg",
+      "source_sha256": "3940ffa5345aa5755d0bd3ac2a1b3ad99442b738b9aa86c050a03176124e3f7f",
+      "source_viewbox": "0 -960 960 960",
+      "source_alpha_bounds_at_384px": [
+        48,
+        23,
+        333,
+        349
+      ],
+      "png_file": "rotate_right.png",
+      "png_sha256": "29ade12c65282202876f1644ae444d5ec6e0219a2f603257c85de35238e5160d",
+      "png_alpha_bounds": [
+        10,
+        3,
+        86,
+        90
+      ]
+    },
+    {
+      "name": "save",
+      "family": "Material Symbols Rounded",
+      "source_url": "https://fonts.gstatic.com/s/i/short-term/release/materialsymbolsrounded/save/fill1/24px.svg",
+      "source_file": "sources/save.svg",
+      "source_sha256": "4d52b96e4d879d2cc39c3f0ab2e18e6338c1df923a88304dc78f82f2330ccf0b",
+      "source_viewbox": "0 -960 960 960",
+      "source_alpha_bounds_at_384px": [
+        48,
+        48,
+        336,
+        336
+      ],
+      "png_file": "save.png",
+      "png_sha256": "332c29a935dbf53e5a101db4b2570a6cd2050a86e7e606296ec00e0b234914b6",
+      "png_alpha_bounds": [
+        9,
+        9,
+        87,
+        87
+      ],
+      "rasterizer": "resvg"
+    },
+    {
+      "name": "scatter_plot",
+      "family": "Material Symbols Rounded",
+      "source_url": "https://fonts.gstatic.com/s/i/short-term/release/materialsymbolsrounded/scatter_plot/fill1/24px.svg",
+      "source_file": "sources/scatter_plot.svg",
+      "source_sha256": "51e38a990e4310606bf29b453f017f9f6cfbec112630a5ab725645b41702144b",
+      "source_viewbox": "0 -960 960 960",
+      "source_alpha_bounds_at_384px": [
+        48,
+        32,
+        336,
+        336
+      ],
+      "png_file": "scatter_plot.png",
+      "png_sha256": "3c06f7b127542238f8e6986ef306a1a852a925dd95ed5df10965e88ff0657088",
+      "png_alpha_bounds": [
+        9,
+        5,
+        87,
+        87
+      ],
+      "rasterizer": "resvg"
+    },
+    {
+      "name": "schedule",
+      "family": "Material Symbols Rounded",
+      "source_url": "https://fonts.gstatic.com/s/i/short-term/release/materialsymbolsrounded/schedule/fill1/24px.svg",
+      "source_file": "sources/schedule.svg",
+      "source_sha256": "c51602b2892fe5be0b2f3b2daeb5c84fb8e6cfb5e31b3d90f14d4366201e2435",
+      "source_viewbox": "0 -960 960 960",
+      "source_alpha_bounds_at_384px": [
+        32,
+        32,
+        352,
+        352
+      ],
+      "png_file": "schedule.png",
+      "png_sha256": "badc3f9e11f197966679df512814cf660f5fe5ac07fb1c4cf012351905b5bbbe",
+      "png_alpha_bounds": [
+        5,
+        5,
+        91,
+        91
+      ],
+      "rasterizer": "resvg"
+    },
+    {
+      "name": "search",
+      "family": "Material Symbols Rounded",
+      "source_url": "https://fonts.gstatic.com/s/i/short-term/release/materialsymbolsrounded/search/fill1/24px.svg",
+      "source_file": "sources/search.svg",
+      "source_sha256": "8d12ac6ba27a23ccf0e57794c28481ce9c978efcb2f80ba6d2979ccdf238c993",
+      "source_viewbox": "0 -960 960 960",
+      "source_alpha_bounds_at_384px": [
+        48,
+        48,
+        330,
+        330
+      ],
+      "png_file": "search.png",
+      "png_sha256": "a91ee55750bf57a8ea91b3467a83738bbd51f6ec5802ee26b8c9585bce80dd77",
+      "png_alpha_bounds": [
+        9,
+        9,
+        85,
+        85
+      ]
+    },
+    {
+      "name": "select",
+      "family": "Material Symbols Rounded",
+      "source_url": "https://fonts.gstatic.com/s/i/short-term/release/materialsymbolsrounded/select/fill1/24px.svg",
+      "source_file": "sources/select.svg",
+      "source_sha256": "a26f53e3d4f3d34fd955724e4c170abeda68d40abbb8e057fe00bbd85fbad96a",
+      "source_viewbox": "0 -960 960 960",
+      "source_alpha_bounds_at_384px": [
+        48,
+        48,
+        336,
+        336
+      ],
+      "png_file": "select.png",
+      "png_sha256": "46cea2e833e337d9894301c5f12a73d749d84885c9ea61dbb48130f03eb6eefb",
+      "png_alpha_bounds": [
+        9,
+        9,
+        87,
+        87
+      ],
+      "rasterizer": "resvg"
+    },
+    {
+      "name": "settings",
+      "family": "Material Symbols Rounded",
+      "source_url": "https://fonts.gstatic.com/s/i/short-term/release/materialsymbolsrounded/settings/fill1/24px.svg",
+      "source_file": "sources/settings.svg",
+      "source_sha256": "349d48c9515c5cc92bfd22fc5cab61a6d9b90e680825edfa5f77e15f4b2265ef",
+      "source_viewbox": "0 -960 960 960",
+      "source_alpha_bounds_at_384px": [
+        39,
+        32,
+        345,
+        352
+      ],
+      "png_file": "settings.png",
+      "png_sha256": "1660524a9f02fd0c3a38d89730803a7cae8064fc0c53bab2e7b97dd7e90ccfc4",
+      "png_alpha_bounds": [
+        7,
+        5,
+        89,
+        91
+      ],
+      "rasterizer": "resvg"
+    },
+    {
+      "name": "shapes",
+      "family": "Material Symbols Rounded",
+      "source_url": "https://fonts.gstatic.com/s/i/short-term/release/materialsymbolsrounded/shapes/fill1/24px.svg",
+      "source_file": "sources/shapes.svg",
+      "source_sha256": "669fe86b69ccd0ce376b94b00a8c2a653b7a4cc4746cdc230d70e0a9ded744cc",
+      "source_viewbox": "0 -960 960 960",
+      "source_alpha_bounds_at_384px": [
+        32,
+        32,
+        352,
+        352
+      ],
+      "png_file": "shapes.png",
+      "png_sha256": "9754bbd42295ca51725722df790235336581f0792095ae20e573d34ff3980b17",
+      "png_alpha_bounds": [
+        5,
+        5,
+        91,
+        91
+      ],
+      "rasterizer": "resvg"
+    },
+    {
+      "name": "sort",
+      "family": "Material Symbols Rounded",
+      "source_url": "https://fonts.gstatic.com/s/i/short-term/release/materialsymbolsrounded/sort/fill1/24px.svg",
+      "source_file": "sources/sort.svg",
+      "source_sha256": "a474828d47c4fca8c5ddcc2ff7af37e6c3dc087d130baf95b9d5f0ee1915e13f",
+      "source_viewbox": "0 -960 960 960",
+      "source_alpha_bounds_at_384px": [
+        48,
+        96,
+        336,
+        288
+      ],
+      "png_file": "sort.png",
+      "png_sha256": "dbe90ef74bd4ab825e1dff53f9c21e8efc705da576ccae3f48f9102a75e90e93",
+      "png_alpha_bounds": [
+        9,
+        21,
+        87,
+        75
+      ],
+      "rasterizer": "resvg"
+    },
+    {
+      "name": "system_update_alt",
+      "family": "Material Symbols Rounded",
+      "source_url": "https://fonts.gstatic.com/s/i/short-term/release/materialsymbolsrounded/system_update_alt/fill1/24px.svg",
+      "source_file": "sources/system_update_alt.svg",
+      "source_sha256": "53ce79d959d8930e0708f0c4795836a492f40d7386027bcde23143146bbe6f74",
+      "source_viewbox": "0 -960 960 960",
+      "source_alpha_bounds_at_384px": [
+        32,
+        64,
+        352,
+        320
+      ],
+      "png_file": "system_update_alt.png",
+      "png_sha256": "d953a0e2e9c9ce7920635f0560abdb9e921a4c826f76cbbffb0accc0cc24aa0e",
+      "png_alpha_bounds": [
+        5,
+        13,
+        91,
+        83
+      ],
+      "rasterizer": "resvg"
+    },
+    {
+      "name": "task_alt",
+      "family": "Material Symbols Rounded",
+      "source_url": "https://fonts.gstatic.com/s/i/short-term/release/materialsymbolsrounded/task_alt/fill1/24px.svg",
+      "source_file": "sources/task_alt.svg",
+      "source_sha256": "6ba4c66bffc14b3d12614fc446b4302f94948fe78bec4cff65698706de52e086",
+      "source_viewbox": "0 -960 960 960",
+      "source_alpha_bounds_at_384px": [
+        32,
+        32,
+        352,
+        352
+      ],
+      "png_file": "task_alt.png",
+      "png_sha256": "2b6d61e3c3f775adfcca37fb84b276d36074773bf2180aafb7f3278c20cd5e1c",
+      "png_alpha_bounds": [
+        5,
+        5,
+        91,
+        91
+      ]
+    },
+    {
+      "name": "title",
+      "family": "Material Symbols Rounded",
+      "source_url": "https://fonts.gstatic.com/s/i/short-term/release/materialsymbolsrounded/title/fill1/24px.svg",
+      "source_file": "sources/title.svg",
+      "source_sha256": "fa55a46879d95b25299310c3412e859ced810bb9de32bebb77b7a7e78d8423ff",
+      "source_viewbox": "0 -960 960 960",
+      "png_file": "title.png",
+      "png_sha256": "15301dc2f3aab7138c2f4d6b9d0870f025677d1eb6ace536a5f0a858a009d124",
+      "png_alpha_bounds": [
+        20,
+        16,
+        76,
+        80
+      ],
+      "derivation": "Official GitHub symbols/web SVG, rasterized offline by a nonzero scanline fill (cairo unavailable)"
+    },
+    {
+      "name": "tune",
+      "family": "Material Symbols Rounded",
+      "source_url": "https://fonts.gstatic.com/s/i/short-term/release/materialsymbolsrounded/tune/fill1/24px.svg",
+      "source_file": "sources/tune.svg",
+      "source_sha256": "0ac6c5142a8b3625605295c980a2538d3685eafa4acdc10d3c139d8e1faab849",
+      "source_viewbox": "0 -960 960 960",
+      "source_alpha_bounds_at_384px": [
+        48,
+        48,
+        336,
+        336
+      ],
+      "png_file": "tune.png",
+      "png_sha256": "2001c4b06ff5d2e75605aeaee5eb95b87682652ee22634149697a109117bcd93",
+      "png_alpha_bounds": [
+        9,
+        9,
+        87,
+        87
+      ]
+    },
+    {
+      "name": "undo",
+      "family": "Material Symbols Rounded",
+      "source_url": "https://fonts.gstatic.com/s/i/short-term/release/materialsymbolsrounded/undo/fill1/24px.svg",
+      "source_file": "sources/undo.svg",
+      "source_sha256": "dcd97edcb0f867c19ccff7032e8cebf08a0737898d1d480efdbc6e9468a7ee76",
+      "source_viewbox": "0 -960 960 960",
+      "source_alpha_bounds_at_384px": [
+        70,
+        70,
+        320,
+        304
+      ],
+      "png_file": "undo.png",
+      "png_sha256": "644ce7795cd68879eeecb164c9abb38d1ac1cc3cad75ba8551ee0bdffefe93b4",
+      "png_alpha_bounds": [
+        15,
+        15,
+        83,
+        79
+      ]
+    },
+    {
+      "name": "verified_user",
+      "family": "Material Symbols Rounded",
+      "source_url": "https://fonts.gstatic.com/s/i/short-term/release/materialsymbolsrounded/verified_user/fill1/24px.svg",
+      "source_file": "sources/verified_user.svg",
+      "source_sha256": "208b7207cb2ab00296a8eb1e50b019a02aee4364dd1ff1d5cd94be2c7c336fc8",
+      "source_viewbox": "0 -960 960 960",
+      "source_alpha_bounds_at_384px": [
+        64,
+        34,
+        320,
+        351
+      ],
+      "png_file": "verified_user.png",
+      "png_sha256": "f9e73a151e4b92c758cc0c7f38d5feb30f0e0872fbaad041da9cfbfd5e167658",
+      "png_alpha_bounds": [
+        13,
+        6,
+        83,
+        90
+      ],
+      "rasterizer": "resvg"
+    },
+    {
+      "name": "view_in_ar",
+      "family": "Material Symbols Rounded",
+      "source_url": "https://fonts.gstatic.com/s/i/short-term/release/materialsymbolsrounded/view_in_ar/fill1/24px.svg",
+      "source_file": "sources/view_in_ar.svg",
+      "source_sha256": "368a95c893ce8e5dbd65cf839330fbe58dc32a58205451018affe8924bc45bad",
+      "source_viewbox": "0 -960 960 960",
+      "source_alpha_bounds_at_384px": [
+        32,
+        32,
+        352,
+        352
+      ],
+      "png_file": "view_in_ar.png",
+      "png_sha256": "c16d27e7befc5b1af1ca3e18a9fd17280be54c732b061edd4d4c117c102bf271",
+      "png_alpha_bounds": [
+        5,
+        5,
+        91,
+        91
+      ]
+    },
+    {
+      "name": "vignette",
+      "family": "Material Symbols Rounded",
+      "source_url": "https://fonts.gstatic.com/s/i/short-term/release/materialsymbolsrounded/vignette/fill1/24px.svg",
+      "source_file": "sources/vignette.svg",
+      "source_sha256": "bacd99d3eaf1875823d0a7cbf3c23f76b1aa1bb9e1e660c96606f70b61724d6b",
+      "source_viewbox": "0 -960 960 960",
+      "source_alpha_bounds_at_384px": [
+        32,
+        64,
+        352,
+        320
+      ],
+      "png_file": "vignette.png",
+      "png_sha256": "0c63768745c50f216873181df2f3b615c9b0666a080da4647d071c3f13d0d628",
+      "png_alpha_bounds": [
+        5,
+        13,
+        91,
+        83
+      ],
+      "rasterizer": "resvg"
+    },
+    {
+      "name": "visibility",
+      "family": "Material Symbols Rounded",
+      "source_url": "https://fonts.gstatic.com/s/i/short-term/release/materialsymbolsrounded/visibility/fill1/24px.svg",
+      "source_file": "sources/visibility.svg",
+      "source_sha256": "c898389fb401fe5c58e41c9fcc5c13661994cdfab4ae0052e33d0dbe2dbc8c57",
+      "source_viewbox": "0 -960 960 960",
+      "source_alpha_bounds_at_384px": [
+        20,
+        64,
+        364,
+        304
+      ],
+      "png_file": "visibility.png",
+      "png_sha256": "a0b82bcc42f857b62d0fb015bf346e00fe3e344c7b3ee07ee2cd7db9f5660797",
+      "png_alpha_bounds": [
+        2,
+        13,
+        94,
+        79
+      ],
+      "rasterizer": "resvg"
+    },
+    {
+      "name": "visibility_off",
+      "family": "Material Symbols Rounded",
+      "source_url": "https://fonts.gstatic.com/s/i/short-term/release/materialsymbolsrounded/visibility_off/fill1/24px.svg",
+      "source_file": "sources/visibility_off.svg",
+      "source_sha256": "c24c606a25cde5e39015bd536d40ec06172c18d237b2dec7d7e26f31dbf3750b",
+      "source_viewbox": "0 -960 960 960",
+      "source_alpha_bounds_at_384px": [
+        20,
+        51,
+        364,
+        355
+      ],
+      "png_file": "visibility_off.png",
+      "png_sha256": "9e0e36a0778c94483c5b7f1b996ef5354caea0cfa10d6b390b5cfbc952214335",
+      "png_alpha_bounds": [
+        2,
+        10,
+        94,
+        91
+      ],
+      "rasterizer": "resvg"
+    },
+    {
+      "name": "vrpano",
+      "family": "Material Symbols Rounded",
+      "source_url": "https://fonts.gstatic.com/s/i/short-term/release/materialsymbolsrounded/vrpano/fill1/24px.svg",
+      "source_file": "sources/vrpano.svg",
+      "source_sha256": "00f26e9603953e7899bf159d83b6e3e76b4a4d9b7d808faa15338e56d272ae84",
+      "source_viewbox": "0 -960 960 960",
+      "source_alpha_bounds_at_384px": [
+        32,
+        64,
+        352,
+        320
+      ],
+      "png_file": "vrpano.png",
+      "png_sha256": "3d3599f2e4ecfc64fc1cbaa3dfb715bd84a0cf3a95d6629d278d3c98f28f7d68",
+      "png_alpha_bounds": [
+        5,
+        13,
+        91,
+        83
+      ],
+      "rasterizer": "resvg"
+    },
+    {
+      "name": "warning",
+      "family": "Material Symbols Rounded",
+      "source_url": "https://fonts.gstatic.com/s/i/short-term/release/materialsymbolsrounded/warning/fill1/24px.svg",
+      "source_file": "sources/warning.svg",
+      "source_sha256": "9327f40548fb5eea52467f0f43778e41c8989536d5fe1291b8419ff7e618337b",
+      "source_viewbox": "0 -960 960 960",
+      "source_alpha_bounds_at_384px": [
+        27,
+        48,
+        357,
+        336
+      ],
+      "png_file": "warning.png",
+      "png_sha256": "3cbb7a135cd99642a8a084542a51e9c1943dbc5483aace1f536d50cea544dcf1",
+      "png_alpha_bounds": [
+        4,
+        9,
+        92,
+        87
+      ]
+    },
+    {
+      "name": "width",
+      "family": "Material Symbols Rounded",
+      "source_url": "https://fonts.gstatic.com/s/i/short-term/release/materialsymbolsrounded/width/fill1/24px.svg",
+      "source_file": "sources/width.svg",
+      "source_sha256": "21c7a81fedd5d0f0815396291ccce368f64ea3e51c5812800125bc161bed15d9",
+      "source_viewbox": "0 -960 960 960",
+      "source_alpha_bounds_at_384px": [
+        54,
+        134,
+        330,
+        250
+      ],
+      "png_file": "width.png",
+      "png_sha256": "b78a3fd8c096ec8454bd742a205f3fcaf4f147aad0f36652e3a1a91d65972393",
+      "png_alpha_bounds": [
+        11,
+        31,
+        85,
+        65
+      ],
+      "rasterizer": "resvg"
+    },
+    {
+      "name": "zoom_in",
+      "family": "Material Symbols Rounded",
+      "source_url": "https://fonts.gstatic.com/s/i/short-term/release/materialsymbolsrounded/zoom_in/fill1/24px.svg",
+      "source_file": "sources/zoom_in.svg",
+      "source_sha256": "c8f39cd2264d80cc38c56b414f01b729ef3045b290427a652a86aea6ff5e4afa",
+      "source_viewbox": "0 -960 960 960",
+      "source_alpha_bounds_at_384px": [
+        48,
+        48,
+        330,
+        330
+      ],
+      "png_file": "zoom_in.png",
+      "png_sha256": "11b793d9b310def019382edab2101f6b4ecb8961c574d1e2643a59e8049d2ad9",
+      "png_alpha_bounds": [
+        9,
+        9,
+        85,
+        85
+      ]
+    },
+    {
+      "name": "zoom_out",
+      "family": "Material Symbols Rounded",
+      "source_url": "https://fonts.gstatic.com/s/i/short-term/release/materialsymbolsrounded/zoom_out/fill1/24px.svg",
+      "source_file": "sources/zoom_out.svg",
+      "source_sha256": "42b0a29e45bfed5156e3213285d1bf3e3b4ac570635f398c5065d5ab1c402fff",
+      "source_viewbox": "0 -960 960 960",
+      "source_alpha_bounds_at_384px": [
+        48,
+        48,
+        330,
+        330
+      ],
+      "png_file": "zoom_out.png",
+      "png_sha256": "2aa6f3ba992188e33c83a305aa2350c194227aed4ddb46f910437d249f3d89c7",
+      "png_alpha_bounds": [
+        9,
+        9,
+        85,
+        85
+      ]
+    }
+  ]
+}

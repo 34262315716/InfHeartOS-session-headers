@@ -1,0 +1,20 @@
+"""Asset preparation activity labels."""
+MESSAGES = (
+    ("Preparing source assets", "正在准备源素材"),
+    ("Prepare assets", "准备素材"),
+    ("Prepare assets for scene", "准备投放到场景的素材"),
+    ("Cancel preparation", "取消准备"),
+    ("Asset preparation cancelled", "素材准备已取消"),
+    ("Assets prepared and handed to the destination", "素材已就绪，并已交给目标处理"),
+    ("Assets ready; choose a new destination", "素材已就绪，请重新选择投放位置"),
+    ("Choose placement", "重新放置"),
+    ("Choose a destination; Esc to cancel placement", "请选择投放位置；按 Esc 取消本次放置"),
+    ("The source context changed; drag the asset again", "来源文件或账号已改变，请重新拖入素材"),
+    ("Prepared assets are no longer available; retry preparation", "准备好的素材已不可用，请重试准备"),
+    ("Could not prepare the source assets", "源素材准备失败"),
+    ("The drop destination changed; drag the asset again", "投放目标已改变，请重新拖入素材"),
+    ("The source assets are not ready", "源素材尚未就绪"),
+    ("The destination could not accept the prepared assets", "目标未能接收准备好的素材"),
+    ("Too many assets are being prepared; wait or cancel a preparation", "同时准备的素材过多，请等待或取消一项"),
+    ("Review or dismiss previous asset preparations before starting another", "请先查看或清除之前的素材准备记录"),
+)

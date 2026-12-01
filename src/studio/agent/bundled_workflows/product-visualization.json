@@ -1,0 +1,262 @@
+{
+  "schema": 1,
+  "kind": "workflow",
+  "id": "product-visualization",
+  "name": "Product Visualization",
+  "description": "Plan, prepare, shade, light, frame, preview, and independently review a polished product image.",
+  "goal": "Create a clear, persuasive, technically controlled, and verified product visual from the current model and brief.",
+  "translations": {
+    "zh_HANS": {
+      "name": "产品视觉制作",
+      "description": "规划、准备、着色、打光、取景、预览并独立评审精致产品图像。",
+      "goal": "根据当前模型和需求创建清晰、有说服力、技术受控且经过验证的产品视觉。"
+    },
+    "ja_JP": {
+      "name": "製品ビジュアライゼーション",
+      "description": "完成度の高い製品画像を企画・準備し、シェーディング、照明、構図の設定、プレビューを行ったうえで、独立したレビューを実施します。",
+      "goal": "現在のモデルと要望から、明快で説得力があり、技術的に管理され検証済みの製品ビジュアルを作成します。"
+    },
+    "ko_KR": {
+      "name": "제품 시각화",
+      "description": "정교한 제품 이미지를 기획하고 모델을 준비한 뒤 셰이딩, 조명, 구도 설정 및 미리보기 작업을 거쳐 독립적으로 검토합니다.",
+      "goal": "현재 모델과 요구 사항으로 명확하고 설득력 있으며 기술적으로 제어되고 검증된 제품 비주얼을 만듭니다."
+    }
+  },
+  "default_team_id": "product-visualization-crew",
+  "stages": [
+    {
+      "id": "shot-brief",
+      "name": "Define product shot",
+      "goal": "Inspect the model, scene, brief, and references; define the image purpose, audience, required view, composition, background, mood, output constraints, and acceptance checks.",
+      "translations": {
+        "zh_HANS": {
+          "name": "定义产品镜头",
+          "goal": "检查模型、场景、需求和参考；定义图像用途、受众、所需视角、构图、背景、氛围、输出约束和验收标准。"
+        },
+        "ja_JP": {
+          "name": "製品ショットを定義",
+          "goal": "モデル、シーン、要望、参考を確認し、画像の用途、対象者、必要なビュー、構図、背景、雰囲気、出力制約、受け入れ確認を定めてください。"
+        },
+        "ko_KR": {
+          "name": "제품 샷 정의",
+          "goal": "모델, 장면, 요구 사항, 참고 자료를 확인하고 이미지 용도, 대상, 필요한 뷰, 구도, 배경, 분위기, 출력 제약, 수락 기준을 정해 주세요."
+        }
+      },
+      "required_tags": [
+        "analysis"
+      ],
+      "preferred_tags": [
+        "product-planning"
+      ],
+      "input_types": [
+        "brief",
+        "reference",
+        "model"
+      ],
+      "output_types": [
+        "product-shot-brief",
+        "acceptance-checks"
+      ],
+      "role_count": 1,
+      "required_slots": [
+        "lead"
+      ],
+      "confirmation_required": false,
+      "timeout_seconds": 1800
+    },
+    {
+      "id": "product-prep",
+      "name": "Prepare product",
+      "goal": "Inspect and prepare the product non-destructively: verify scale, transforms, normals, visible geometry, material slots, naming, pivot, contact, and a dedicated staging collection while preserving source data.",
+      "translations": {
+        "zh_HANS": {
+          "name": "准备产品",
+          "goal": "非破坏性检查并准备产品：验证尺度、变换、法线、可见几何、材质槽、命名、轴心、接触和专用布景集合，同时保留源数据。"
+        },
+        "ja_JP": {
+          "name": "製品を準備",
+          "goal": "元データを保持して非破壊的に製品を確認・準備してください。スケール、変換、法線、可視ジオメトリ、マテリアルスロット、命名、ピボット、接地、専用ステージングコレクションを確認してください。"
+        },
+        "ko_KR": {
+          "name": "제품 모델 준비",
+          "goal": "원본 데이터를 보존하면서 비파괴적으로 제품을 점검하고 준비해 주세요. 크기, 변환, 노멀, 보이는 지오메트리, 머티리얼 슬롯, 이름, 피벗, 접지, 전용 스테이징 컬렉션을 확인해 주세요."
+        }
+      },
+      "required_tags": [
+        "product-prep"
+      ],
+      "preferred_tags": [
+        "product-rendering"
+      ],
+      "input_types": [
+        "product-shot-brief",
+        "model"
+      ],
+      "output_types": [
+        "prepared-product"
+      ],
+      "role_count": 1,
+      "required_slots": [
+        "worker"
+      ],
+      "confirmation_required": false,
+      "timeout_seconds": 2400
+    },
+    {
+      "id": "product-lookdev",
+      "name": "Develop product materials",
+      "goal": "Build or correct physically coherent product materials, texture color spaces, real-scale mapping, roughness, reflectance, normals, and separation under neutral lighting before artistic lighting.",
+      "translations": {
+        "zh_HANS": {
+          "name": "开发产品材质",
+          "goal": "在艺术灯光前，先于中性灯光下构建或修正物理连贯的产品材质、纹理色彩空间、真实尺度映射、粗糙度、反射、法线和材质区分。"
+        },
+        "ja_JP": {
+          "name": "製品マテリアルを開発",
+          "goal": "アート照明の前に中立照明下で、物理的に整合する製品マテリアル、テクスチャ色空間、実寸マッピング、粗さ、反射、法線、マテリアルの分離を作成または修正してください。"
+        },
+        "ko_KR": {
+          "name": "제품 재질 개발",
+          "goal": "아트 조명 전에 중립 조명 아래에서 물리적으로 일관된 제품 머티리얼, 텍스처 색 공간, 실제 크기 매핑, 거칠기, 반사, 노멀, 머티리얼 분리를 제작하거나 수정해 주세요."
+        }
+      },
+      "required_tags": [
+        "product-lookdev"
+      ],
+      "preferred_tags": [
+        "materials"
+      ],
+      "input_types": [
+        "prepared-product",
+        "reference"
+      ],
+      "output_types": [
+        "lookdev"
+      ],
+      "role_count": 1,
+      "required_slots": [
+        "specialist"
+      ],
+      "confirmation_required": false,
+      "timeout_seconds": 3000
+    },
+    {
+      "id": "light-and-frame",
+      "name": "Light and frame product",
+      "goal": "Build restrained studio lighting and the approved camera composition. Establish key and highlight shape first, protect product proportions, then add only necessary fill, separation, background, and focus control.",
+      "translations": {
+        "zh_HANS": {
+          "name": "产品打光与取景",
+          "goal": "建立克制影棚灯光和已批准相机构图。先建立主光与高光形状，保护产品比例，再仅添加必要补光、分离、背景和焦点控制。"
+        },
+        "ja_JP": {
+          "name": "製品を照明し構図を決める",
+          "goal": "控えめなスタジオ照明と承認済みのカメラ構図を作成してください。まずキーライトとハイライトの形を定め、製品の比率を守り、必要な補助光、分離、背景、焦点制御だけを追加してください。"
+        },
+        "ko_KR": {
+          "name": "제품 조명 및 구도",
+          "goal": "절제된 스튜디오 조명과 승인된 카메라 구도를 구성해 주세요. 먼저 키 라이트와 하이라이트 형태를 정하고 제품 비율을 보호한 뒤 필요한 보조광, 분리광, 배경, 초점 제어만 추가해 주세요."
+        }
+      },
+      "required_tags": [
+        "product-rendering"
+      ],
+      "preferred_tags": [
+        "camera",
+        "rendering"
+      ],
+      "input_types": [
+        "product-shot-brief",
+        "lookdev"
+      ],
+      "output_types": [
+        "lit-product-shot"
+      ],
+      "role_count": 1,
+      "required_slots": [
+        "worker"
+      ],
+      "confirmation_required": false,
+      "timeout_seconds": 3000
+    },
+    {
+      "id": "product-render",
+      "name": "Render product preview",
+      "goal": "Render a low-cost preview at delivery aspect ratio, evaluate silhouette, proportion, contact shadow, highlight flow, material separation, exposure, background, and noise, then apply only targeted corrections. Do not launch a costly final render without approval.",
+      "translations": {
+        "zh_HANS": {
+          "name": "渲染产品预览",
+          "goal": "按交付宽高比渲染低成本预览，评估轮廓、比例、接触阴影、高光流向、材质区分、曝光、背景和噪点，再只做针对性修正。未经批准不启动高成本最终渲染。"
+        },
+        "ja_JP": {
+          "name": "製品プレビューをレンダー",
+          "goal": "納品の縦横比で低コストのプレビューをレンダーし、輪郭、比率、接地影、ハイライトの流れ、マテリアルの分離、露出、背景、ノイズを評価して対象を絞った修正を行ってください。承認なしに高コストの最終レンダーを開始しないでください。"
+        },
+        "ko_KR": {
+          "name": "제품 미리보기 렌더",
+          "goal": "납품 종횡비로 저비용 미리보기를 렌더링하고 실루엣, 비율, 접촉 그림자, 하이라이트 흐름, 머티리얼 분리, 노출, 배경, 노이즈를 평가한 뒤 집중된 수정만 적용해 주세요. 승인 없이 비용이 큰 최종 렌더를 시작하지 마세요."
+        }
+      },
+      "required_tags": [
+        "product-rendering"
+      ],
+      "preferred_tags": [
+        "rendering"
+      ],
+      "input_types": [
+        "lit-product-shot"
+      ],
+      "output_types": [
+        "product-render",
+        "render-preview"
+      ],
+      "role_count": 1,
+      "required_slots": [
+        "worker"
+      ],
+      "confirmation_required": false,
+      "timeout_seconds": 3600
+    },
+    {
+      "id": "render-review",
+      "name": "Review product visual",
+      "goal": "Independently compare the product preview with the brief and references; verify readability, proportion, framing, materials, highlights, contact, exposure, background, technical settings, and delivery blockers.",
+      "translations": {
+        "zh_HANS": {
+          "name": "评审产品视觉",
+          "goal": "将产品预览与需求和参考独立对比；验证可读性、比例、取景、材质、高光、接触、曝光、背景、技术设置和交付阻塞。"
+        },
+        "ja_JP": {
+          "name": "製品ビジュアルをレビュー",
+          "goal": "製品プレビューを要望と参考に照らして独立して比較し、読みやすさ、比率、フレーミング、マテリアル、ハイライト、接地、露出、背景、技術設定、納品阻害要因を確認してください。"
+        },
+        "ko_KR": {
+          "name": "제품 비주얼 검토",
+          "goal": "제품 미리보기를 요구 사항 및 참고 자료와 독립적으로 비교하고 가독성, 비율, 프레이밍, 머티리얼, 하이라이트, 접촉, 노출, 배경, 기술 설정, 납품 차단 요인을 확인해 주세요."
+        }
+      },
+      "required_tags": [
+        "render-quality"
+      ],
+      "preferred_tags": [
+        "review",
+        "quality"
+      ],
+      "input_types": [
+        "product-render",
+        "render-preview"
+      ],
+      "output_types": [
+        "report",
+        "acceptance-decision"
+      ],
+      "role_count": 1,
+      "required_slots": [
+        "reviewer"
+      ],
+      "review_required": true,
+      "confirmation_required": false,
+      "timeout_seconds": 2400
+    }
+  ]
+}

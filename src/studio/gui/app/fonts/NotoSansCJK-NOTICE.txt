@@ -1,0 +1,20 @@
+Noto Sans JP and Noto Sans KR are distributed under SIL Open Font License 1.1.
+See NotoSansJP-OFL.txt and NotoSansKR-OFL.txt for copyright and license text.
+
+The static TrueType files at weights 500 and 700 are subsets of the official
+Google Fonts delivery, made by tools/build_regional_fonts.py. Each face keeps
+every code point except Han ideographs that InfHeart Sans SC already draws;
+the JP faces also keep all JIS X 0208 kanji. Kept glyph outlines, metrics and
+names are unchanged, and no runtime download is required. Source URLs and the
+upstream and shipped byte sizes and SHA-256 hashes are recorded in
+NotoSansCJK-PROVENANCE.json. Internal family names remain Noto Sans JP/KR; the
+Reserved Font Name "Source" is not used.
+
+FontManager uses JP/KR as primary faces for Japanese/Korean interface locales.
+SC keeps its existing Chinese and English appearance. Missing glyphs fall
+back to the bundled SC, JP and KR faces, so every interface can show Chinese,
+Japanese, Korean and mixed Latin text. Japanese text draws JIS X 0208 kanji in
+Japanese forms; other Han ideographs use the SC forms. Only the current region
+is loaded initially; changing language loads that region once before the next
+frame. The mono font has shared SC, JP, KR and emoji fallbacks across
+interface locales.

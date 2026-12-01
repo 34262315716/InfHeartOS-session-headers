@@ -1,0 +1,303 @@
+{
+  "schema": 1,
+  "kind": "workflow",
+  "id": "scene-replication-production",
+  "name": "Memorable Scene Recreation",
+  "description": "Generate or select a scene image, prepare one reference image per visible element, create Tripo models, match the composition, and review the result.",
+  "goal": "Recreate the user's requested AI memorable scene in Blender with Tripo-first visible assets and verifiable composition matching.",
+  "translations": {
+    "zh_HANS": {
+      "name": "AI 名场面复刻",
+      "description": "生成或选定场景图，为每个可见元素准备独立参考图，创建 Tripo 模型、匹配构图并评审结果。",
+      "goal": "以 Tripo 优先的可见资产和可验证构图匹配，在 Blender 中复刻用户要求的 AI 名场面。"
+    },
+    "ja_JP": {
+      "name": "名場面の再現",
+      "description": "場面画像を生成または選択し、表示要素ごとに1枚の参考画像を準備してTripo モデルを作成し、構図を合わせて結果をレビューします。",
+      "goal": "ユーザーが求める AI 名場面を、Tripo を優先した可視アセットと検証可能な構図一致で Blender に再現します。"
+    },
+    "ko_KR": {
+      "name": "명장면 재현",
+      "description": "장면 이미지를 생성하거나 선택하고 보이는 요소별 참고 이미지를 준비해 Tripo 모델을 제작한 다음 구도를 맞추고 결과를 검토합니다.",
+      "goal": "사용자가 요청한 AI 명장면을 Tripo 우선 가시 에셋과 검증 가능한 구도 일치로 Blender에서 재현합니다."
+    }
+  },
+  "default_team_id": "scene-replication-crew",
+  "stages": [
+    {
+      "id": "recreation-brief",
+      "name": "Interpret recreation brief",
+      "goal": "Turn the user's idea, memory, or supplied reference into a bounded visual contract with must-match relationships, camera assumptions, target output, and generation budget.",
+      "translations": {
+        "zh_HANS": {
+          "name": "解读复刻需求",
+          "goal": "将用户想法、记忆或提供的参考整理为边界明确的视觉契约，写明必须匹配的关系、相机假设、目标输出和生成预算。"
+        },
+        "ja_JP": {
+          "name": "再現要件を解釈",
+          "goal": "アイデア、記憶、提供された参考を、必ず一致させる関係、カメラの前提、目標出力、生成予算を含む範囲の明確な視覚仕様にしてください。"
+        },
+        "ko_KR": {
+          "name": "재현 요구 해석",
+          "goal": "아이디어, 기억, 제공된 참고 자료를 반드시 일치시킬 관계, 카메라 가정, 목표 출력, 생성 예산을 포함한 범위가 명확한 시각 명세로 정리해 주세요."
+        }
+      },
+      "required_tags": [
+        "analysis"
+      ],
+      "preferred_tags": [
+        "scene-planning",
+        "reference-matching"
+      ],
+      "input_types": [
+        "brief",
+        "reference",
+        "attachment"
+      ],
+      "output_types": [
+        "scene-plan",
+        "acceptance-checks"
+      ],
+      "role_count": 1,
+      "required_slots": [
+        "lead"
+      ],
+      "confirmation_required": false,
+      "timeout_seconds": 1800
+    },
+    {
+      "id": "scene-image",
+      "name": "Create scene image",
+      "goal": "Use the supplied reference when adequate; otherwise call generate_image after normal permission approval to create the scene image that becomes the composition target.",
+      "translations": {
+        "zh_HANS": {
+          "name": "创建场景图",
+          "goal": "参考足够时直接使用；否则在正常授权后调用 generate_image，创建作为构图目标的场景图。"
+        },
+        "ja_JP": {
+          "name": "場面画像を作成",
+          "goal": "提供された参考が十分ならそれを使ってください。不十分なら通常の権限承認後に generate_image を呼び出し、構図目標となる場面画像を作成してください。"
+        },
+        "ko_KR": {
+          "name": "장면 이미지 생성",
+          "goal": "제공된 참고 자료가 충분하면 사용해 주세요. 부족하면 일반 권한 승인 후 generate_image를 호출해 구도 목표가 될 장면 이미지를 만들어 주세요."
+        }
+      },
+      "required_tags": [
+        "image-generation"
+      ],
+      "preferred_tags": [
+        "scene-image",
+        "reference-matching"
+      ],
+      "input_types": [
+        "scene-plan",
+        "reference"
+      ],
+      "output_types": [
+        "scene-reference"
+      ],
+      "role_count": 1,
+      "required_slots": [
+        "worker"
+      ],
+      "confirmation_required": false,
+      "timeout_seconds": 3600
+    },
+    {
+      "id": "element-images",
+      "name": "Prepare element images",
+      "goal": "Split the scene image into a prioritized asset catalog and produce one focused image reference per visible element, preserving crop bounds, depth layer, scale cue, and source mapping.",
+      "translations": {
+        "zh_HANS": {
+          "name": "准备元素图",
+          "goal": "将场景图拆分为有优先级的资产目录，为每个可见元素生成一张聚焦图像参考，并保留裁切范围、深度层、尺度参照和来源映射。"
+        },
+        "ja_JP": {
+          "name": "要素画像を準備",
+          "goal": "場面画像を優先順位付きアセット一覧に分け、表示要素ごとの焦点が合った参考画像を作成してください。切り抜き範囲、奥行き層、スケールの手掛かり、出典との対応を保持してください。"
+        },
+        "ko_KR": {
+          "name": "요소 이미지 준비",
+          "goal": "장면 이미지를 우선순위 에셋 목록으로 나누고 보이는 요소마다 초점을 맞춘 참고 이미지를 만들어 주세요. 크롭 경계, 깊이 레이어, 크기 단서, 출처 매핑을 보존해 주세요."
+        }
+      },
+      "required_tags": [
+        "element-decomposition"
+      ],
+      "preferred_tags": [
+        "reference-matching"
+      ],
+      "input_types": [
+        "scene-reference"
+      ],
+      "output_types": [
+        "element-images",
+        "asset-catalog"
+      ],
+      "role_count": 1,
+      "required_slots": [
+        "worker"
+      ],
+      "confirmation_required": false,
+      "timeout_seconds": 3600
+    },
+    {
+      "id": "tripo-assets",
+      "name": "Generate Tripo models",
+      "goal": "Use generate_model with the Tripo image-to-3D model for approved visible elements. Check one representative import first, then continue the bounded batch, retaining task IDs, crop provenance, and failures.",
+      "translations": {
+        "zh_HANS": {
+          "name": "生成 Tripo 模型",
+          "goal": "使用 generate_model 和 Tripo 图生 3D 模型处理已批准的可见元素。先检查一个代表性导入，再继续有边界的批次，并保留任务编号、裁切来源和失败记录。"
+        },
+        "ja_JP": {
+          "name": "Tripo モデルを生成",
+          "goal": "承認済みの表示要素には Tripo の画像から 3D モデルを使う generate_model を実行してください。代表的な 1 件の読み込みを確認してから上限付きバッチを続け、タスク ID、切り抜きの出典、失敗を保持してください。"
+        },
+        "ko_KR": {
+          "name": "Tripo 모델 생성",
+          "goal": "승인된 보이는 요소에 Tripo 이미지-3D 모델을 사용해 generate_model을 실행해 주세요. 대표 항목 하나의 가져오기를 확인한 뒤 제한된 작업 묶음을 계속 진행하고 작업 ID, 크롭 출처, 실패를 보존해 주세요."
+        }
+      },
+      "required_tags": [
+        "asset-generation"
+      ],
+      "preferred_tags": [
+        "tripo",
+        "scene-replication"
+      ],
+      "input_types": [
+        "element-images",
+        "asset-catalog"
+      ],
+      "output_types": [
+        "generated-assets"
+      ],
+      "role_count": 1,
+      "required_slots": [
+        "worker"
+      ],
+      "confirmation_required": false,
+      "timeout_seconds": 10800
+    },
+    {
+      "id": "asset-import",
+      "name": "Import Tripo assets",
+      "goal": "Load only successful Tripo outputs through the native loader, verify model files and object types, reuse existing task-linked assets, and keep source metadata before placement.",
+      "translations": {
+        "zh_HANS": {
+          "name": "导入 Tripo 资产",
+          "goal": "仅通过原生载入器导入成功的 Tripo 输出，验证模型文件和对象类型，复用已有任务资产，并在摆放前保留来源元数据。"
+        },
+        "ja_JP": {
+          "name": "Tripo アセットを読み込む",
+          "goal": "ネイティブ読み込み機能で成功した Tripo 出力だけを読み込み、モデルファイルとオブジェクト種別を確認してください。配置前に既存のタスク連携アセットを再利用し、出典メタデータを保持してください。"
+        },
+        "ko_KR": {
+          "name": "Tripo 에셋 불러오기",
+          "goal": "기본 불러오기 기능으로 성공한 Tripo 결과만 가져오고 모델 파일과 오브젝트 유형을 확인해 주세요. 배치 전에 기존 작업 연결 에셋을 재사용하고 출처 메타데이터를 보존해 주세요."
+        }
+      },
+      "required_tags": [
+        "asset-import"
+      ],
+      "preferred_tags": [
+        "tripo",
+        "scene-assembly"
+      ],
+      "input_types": [
+        "generated-assets"
+      ],
+      "output_types": [
+        "imported-assets"
+      ],
+      "role_count": 1,
+      "required_slots": [
+        "worker"
+      ],
+      "confirmation_required": false,
+      "timeout_seconds": 3600
+    },
+    {
+      "id": "reference-placement",
+      "name": "Match scene composition",
+      "goal": "Create an isolated replica collection, match the reference camera, and place each imported Tripo asset by screen-space position, depth, scale, orientation, contact, overlap, and silhouette. Use primitives only for invisible guides or temporary proxies.",
+      "translations": {
+        "zh_HANS": {
+          "name": "匹配场景构图",
+          "goal": "创建隔离复刻集合，匹配参考相机，并依据屏幕位置、深度、尺度、朝向、接触、遮挡和轮廓摆放每个导入的 Tripo 资产。基本体只可用于不可见引导或临时代理。"
+        },
+        "ja_JP": {
+          "name": "シーン構図を合わせる",
+          "goal": "独立した再現用コレクションを作成し、参考カメラを合わせてから、画面位置、奥行き、スケール、向き、接地、重なり、輪郭で各 Tripo アセットを配置してください。プリミティブは見えないガイドまたは一時的な仮モデルだけに使ってください。"
+        },
+        "ko_KR": {
+          "name": "장면 구도 맞추기",
+          "goal": "독립된 재현 컬렉션을 만들고 참고 카메라를 맞춘 다음 화면 위치, 깊이, 크기, 방향, 접촉, 겹침, 실루엣에 따라 각 Tripo 에셋을 배치해 주세요. 프리미티브는 보이지 않는 가이드나 임시 대체 모델에만 사용해 주세요."
+        }
+      },
+      "required_tags": [
+        "reference-matching"
+      ],
+      "preferred_tags": [
+        "camera-matching",
+        "scene-assembly"
+      ],
+      "input_types": [
+        "scene-reference",
+        "imported-assets"
+      ],
+      "output_types": [
+        "scene"
+      ],
+      "role_count": 1,
+      "required_slots": [
+        "worker"
+      ],
+      "confirmation_required": false,
+      "timeout_seconds": 5400
+    },
+    {
+      "id": "replica-review",
+      "name": "Review recreation",
+      "goal": "Render low-cost comparisons and independently verify screen-space composition, subject hierarchy, contact, lighting, material readability, Tripo coverage, provenance, editability, and remaining deviations.",
+      "translations": {
+        "zh_HANS": {
+          "name": "评审复刻结果",
+          "goal": "渲染低成本对比图，独立验证屏幕构图、主体层级、接触、灯光、材质可读性、Tripo 覆盖率、来源、可编辑性和剩余偏差。"
+        },
+        "ja_JP": {
+          "name": "再現をレビュー",
+          "goal": "低コストの比較画像をレンダーし、画面構図、対象の階層、接地、照明、マテリアルの見やすさ、Tripo の使用範囲、出典、編集可能性、残る差を独立して検証してください。"
+        },
+        "ko_KR": {
+          "name": "재현 검토",
+          "goal": "저비용 비교 이미지를 렌더링하고 화면 구도, 대상 계층, 접촉, 조명, 머티리얼 가독성, Tripo 적용 범위, 출처, 편집 가능성, 남은 차이를 독립적으로 검증해 주세요."
+        }
+      },
+      "required_tags": [
+        "review"
+      ],
+      "preferred_tags": [
+        "visual-validation",
+        "quality"
+      ],
+      "input_types": [
+        "scene",
+        "scene-reference"
+      ],
+      "output_types": [
+        "report",
+        "acceptance-decision"
+      ],
+      "role_count": 1,
+      "required_slots": [
+        "reviewer"
+      ],
+      "review_required": true,
+      "confirmation_required": false,
+      "timeout_seconds": 2400
+    }
+  ]
+}

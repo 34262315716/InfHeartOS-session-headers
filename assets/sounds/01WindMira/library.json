@@ -1,0 +1,50 @@
+{
+  // 注意：請勿缺失或刪除任何一行，否則會報錯
+  // Warning: Do not miss or delete any line of information, otherwise an error will occur
+  // 注意：いずれの行も欠落させないでください。欠落するとエラーが発生します
+  "library": {
+    // 音色库名称
+    // Sound library name
+    // 音色ライブラリ名
+    "name": {
+      "en": "WindMira·Suya",
+      "zh-TW": "疾风之幻·苏浅绫",
+      "zh-CN": "疾風之幻·蘇淺綾",
+      "ja": "疾風の幻·蘇浅綾 "
+    },
+    "version": "1.0.0",
+    "author": "ACGGIT",
+    "license": "CC-BY",
+    "website": "https://acggit.com/",
+    
+    // 缩略图将显示在音色面板
+    // Thumbnail will be displayed in the sound panel
+    // サムネイルは音色パネルに表示されます
+    "thumbnail": "thumbnails.webp",
+    
+    // 短描述显示在音色面板(16个字母或12个汉字)
+    // Short description displayed in the sound panel (max 16 letters or 12 Chinese characters)
+    // 音色パネルに表示される短い説明（英字16文字または漢字12文字以内）
+    "short_description": {
+      "en": "[CN]Soft tone",
+      "zh-TW": "[CN]清冷溫柔(或許)",
+      "zh-CN": "[CN]清冷温柔(或许)",
+      "ja": "[CN]儚き優しい音声"
+    },
+    
+    // 完整長描述（不會顯示在面板，可用於詳細介紹）
+    // Full long description (not displayed on the panel, for detailed introduction)
+    // 完全な長い説明（パネルには表示されません、詳細説明用）
+     "description": {
+      "en": "WindMira·Suya is a fantasy-style voice with soft and distant tone. She looks quiet and ethereal, but hides a lively, playful inner personality. The voice is soft, clear, with a sense of wind and illusion, suitable for dialogue, combat lines and daily interaction.",
+      "zh-TW": "疾風之幻·蘇淺綾，聲線清冷溫柔，外表飄渺安靜，內裡藏著活潑中二的少女靈魂。語音輕柔清澈，帶有風與幻夢的氛圍感，適用於對話、戰鬥台詞與日常互動。",
+      "zh-CN": "疾风之幻·苏浅绫，声线清冷温柔，外表缥缈安静，内里藏着活泼中二的少女灵魂。语音轻柔清澈，带有风与幻梦的氛围感，适用于对话、战斗台词与日常互动。",
+      "ja": "疾風の幻・蘇浅綾は、清らかで優しい声質。外見は儚く大人しいですが、内には元気で中二的な少女の魂を秘めています。風と幻の雰囲気があり、対話・戦闘・日常インタラクションに最適です。"
+    },
+    
+    // 用于语音分类
+    // Used for voice/language classification
+    // 音声分類用
+    "voice_language": "zh-CN"
+  }
+}

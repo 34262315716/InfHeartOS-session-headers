@@ -1,0 +1,124 @@
+{
+  "schema": 1,
+  "kind": "command_set",
+  "id": "planning",
+  "name": "Planning",
+  "description": "Commands for turning an open brief into a verifiable production plan.",
+  "icon": "commands/plan_stages",
+  "translations": {
+    "zh_HANS": {
+      "name": "规划",
+      "description": "将开放式需求转化为可验证制作计划的指令。"
+    },
+    "ja_JP": {
+      "name": "計画",
+      "description": "未整理の要望を検証可能な制作計画に変えるコマンド。"
+    },
+    "ko_KR": {
+      "name": "기획",
+      "description": "구체화되지 않은 요구 사항을 검증 가능한 제작 계획으로 바꾸는 명령입니다."
+    }
+  },
+  "commands": [
+    {
+      "id": "inspect-brief",
+      "name": "Inspect brief",
+      "prompt": "Inspect the current brief, Blender scene, attachments, and generation history. Separate confirmed requirements, assumptions, constraints, and missing decisions before proposing work.",
+      "description": "Read the goal and available evidence before planning.",
+      "icon": "commands/inspect_brief",
+      "mode": "send",
+      "translations": {
+        "zh_HANS": {
+          "name": "检查需求",
+          "prompt": "检查当前需求、Blender 场景、附件和生成历史。在提出工作方案前，区分已确认要求、假设、约束和缺失决策。",
+          "description": "规划前读取目标和现有证据。"
+        },
+        "ja_JP": {
+          "name": "要望を確認",
+          "description": "計画の前に目標と利用可能な根拠を読み取ります。",
+          "prompt": "現在の要望、Blender シーン、添付資料、生成履歴を確認してください。作業を提案する前に、確認済みの要件、仮定、制約、不足している判断事項を分けてください。"
+        },
+        "ko_KR": {
+          "name": "요구 사항 확인",
+          "description": "계획 전에 목표와 이용 가능한 근거를 읽습니다.",
+          "prompt": "현재 요구 사항, Blender 장면, 첨부 파일, 생성 기록을 확인해 주세요. 작업을 제안하기 전에 확인된 요구 사항, 가정, 제약, 누락된 결정을 구분해 주세요."
+        }
+      }
+    },
+    {
+      "id": "define-goal",
+      "name": "Define goal",
+      "prompt": "Turn the user's intent into one concrete production goal with scope, deliverables, visual target, technical constraints, and explicit exclusions.",
+      "description": "Convert an idea into a bounded production target.",
+      "icon": "commands/define_goal",
+      "mode": "send",
+      "translations": {
+        "zh_HANS": {
+          "name": "定义目标",
+          "prompt": "将用户意图整理为一个具体制作目标，明确范围、交付物、视觉目标、技术约束和排除项。",
+          "description": "把想法转化为边界明确的制作目标。"
+        },
+        "ja_JP": {
+          "name": "目標を定義",
+          "description": "アイデアを範囲の明確な制作目標に変えます。",
+          "prompt": "ユーザーの意図を一つの具体的な制作目標にまとめてください。範囲、納品物、視覚的な目標、技術的制約、明確な対象外事項を含めてください。"
+        },
+        "ko_KR": {
+          "name": "목표 정의",
+          "description": "아이디어를 범위가 명확한 제작 목표로 바꿉니다.",
+          "prompt": "사용자 의도를 하나의 구체적인 제작 목표로 정리해 주세요. 범위, 결과물, 시각 목표, 기술 제약, 명시적인 제외 사항을 포함해 주세요."
+        }
+      }
+    },
+    {
+      "id": "write-acceptance",
+      "name": "Write acceptance checks",
+      "prompt": "Write concise, observable acceptance checks for composition, editability, asset completeness, visual quality, performance, and delivery.",
+      "description": "Define how the result will be judged.",
+      "icon": "commands/write_acceptance",
+      "mode": "send",
+      "translations": {
+        "zh_HANS": {
+          "name": "编写验收标准",
+          "prompt": "为构图、可编辑性、资产完整性、视觉质量、性能和交付编写简洁且可观察的验收标准。",
+          "description": "定义结果如何被验收。"
+        },
+        "ja_JP": {
+          "name": "受け入れ基準を作成",
+          "description": "結果の評価方法を定めます。",
+          "prompt": "構図、編集可能性、アセットの完全性、視覚品質、性能、納品について、簡潔で観察可能な受け入れ基準を作成してください。"
+        },
+        "ko_KR": {
+          "name": "검수 기준 작성",
+          "description": "결과를 평가하는 방법을 정의합니다.",
+          "prompt": "구도, 편집 가능성, 에셋 완성도, 시각 품질, 성능 및 납품에 대해 간결하고 확인 가능한 검수 기준을 작성해 주세요."
+        }
+      }
+    },
+    {
+      "id": "plan-stages",
+      "name": "Plan stages",
+      "prompt": "Create an ordered production plan with stage goals, role ownership, required inputs, expected outputs, review gates, generation budget, and recovery points.",
+      "description": "Build a staged plan ready for role assignment.",
+      "icon": "commands/plan_stages",
+      "mode": "send",
+      "translations": {
+        "zh_HANS": {
+          "name": "规划阶段",
+          "prompt": "创建有序制作计划，列出阶段目标、角色负责人、所需输入、预期输出、评审门槛、生成预算和恢复点。",
+          "description": "建立可直接分配角色的阶段计划。"
+        },
+        "ja_JP": {
+          "name": "段階を計画",
+          "description": "役割を割り当てられる段階的な計画を作成します。",
+          "prompt": "順序だった制作計画を作り、各段階の目標、担当役割、必要な入力、期待する出力、レビューの関門、生成予算、復旧地点を示してください。"
+        },
+        "ko_KR": {
+          "name": "단계 계획",
+          "description": "역할 배정이 가능한 단계별 계획을 만듭니다.",
+          "prompt": "순서가 있는 제작 계획을 만들고 단계별 목표, 역할 담당자, 필요한 입력, 예상 출력, 검토 관문, 생성 예산, 복구 지점을 포함해 주세요."
+        }
+      }
+    }
+  ]
+}

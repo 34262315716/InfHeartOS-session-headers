@@ -1,0 +1,66 @@
+{
+  "schema": 1,
+  "kind": "team",
+  "id": "scene-genesis-crew",
+  "name": "Scene Genesis Crew",
+  "description": "A staged 3D scene team for planning, references, Tripo assets, environment assembly, lookdev, and independent review.",
+  "goal": "Turn an idea or reference into a coherent, editable, and verified Blender scene.",
+  "translations": {
+    "zh_HANS": {
+      "name": "场景创作团队",
+      "description": "负责规划、参考、Tripo 资产、环境搭建、材质灯光和独立评审的分阶段 3D 场景团队。",
+      "goal": "将想法或参考转化为连贯、可编辑且经过验证的 Blender 场景。"
+    },
+    "ja_JP": {
+      "name": "シーン創作チーム",
+      "description": "計画、参考、Tripo アセット、環境構築、ルック開発、独立レビューを段階的に行う 3D シーンチームです。",
+      "goal": "アイデアや参考を、一貫性があり編集可能で検証済みの Blender シーンにします。"
+    },
+    "ko_KR": {
+      "name": "장면 창작 팀",
+      "description": "계획, 참고 자료, Tripo 에셋, 환경 구성, 룩뎁, 독립 검토를 단계적으로 수행하는 3D 장면 팀입니다.",
+      "goal": "아이디어나 참고 자료를 일관되고 편집 가능하며 검증된 Blender 장면으로 만듭니다."
+    }
+  },
+  "coordination_mode": "sequential",
+  "members": [
+    {
+      "role_id": "brief-analyst",
+      "slot": "lead",
+      "stage_ids": [
+        "scene-brief"
+      ]
+    },
+    {
+      "role_id": "scene-builder",
+      "slot": "worker",
+      "stage_ids": [
+        "reference-design",
+        "asset-production",
+        "world-assembly"
+      ]
+    },
+    {
+      "role_id": "environment-designer",
+      "slot": "specialist",
+      "stage_ids": [
+        "world-assembly"
+      ]
+    },
+    {
+      "role_id": "lookdev-lighting-artist",
+      "slot": "specialist",
+      "stage_ids": [
+        "scene-lookdev"
+      ]
+    },
+    {
+      "role_id": "quality-reviewer",
+      "slot": "reviewer",
+      "stage_ids": [
+        "scene-review"
+      ]
+    }
+  ],
+  "enabled": true
+}

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Create Command Set"
+  short_description: "Build role command shortcuts"
+  default_prompt: "Use $create-command-set to create a reusable Blender Agent command set."

@@ -1,0 +1,267 @@
+{
+  "schema": 1,
+  "kind": "workflow",
+  "id": "scene-genesis-production",
+  "name": "Idea to 3D Scene",
+  "description": "Plan a scene, prepare references, generate selected Tripo assets, assemble the world, establish lookdev, and run an independent review.",
+  "goal": "Create a coherent, editable, and verified Blender scene from the user's idea or references.",
+  "translations": {
+    "zh_HANS": {
+      "name": "想法到 3D 场景",
+      "description": "规划场景、准备参考、生成选定 Tripo 资产、搭建世界、建立材质灯光并执行独立评审。",
+      "goal": "根据用户想法或参考创建连贯、可编辑且经过验证的 Blender 场景。"
+    },
+    "ja_JP": {
+      "name": "アイデアから 3D シーンへ",
+      "description": "シーンを計画し、参考を準備し、選定した Tripo アセットを生成して世界を組み立て、ルック開発と独立レビューを行います。",
+      "goal": "ユーザーのアイデアや参考から、一貫性があり編集可能で検証済みの Blender シーンを作成します。"
+    },
+    "ko_KR": {
+      "name": "아이디어에서 3D 장면까지",
+      "description": "장면을 계획하고 참고 자료를 준비하며 선택한 Tripo 에셋을 생성해 세계를 구성한 뒤 룩뎁과 독립 검토를 진행합니다.",
+      "goal": "사용자 아이디어나 참고 자료로 일관되고 편집 가능하며 검증된 Blender 장면을 만듭니다."
+    }
+  },
+  "default_team_id": "scene-genesis-crew",
+  "stages": [
+    {
+      "id": "scene-brief",
+      "name": "Define scene goal",
+      "goal": "Inspect the current scene, user brief, attachments, and generation history; produce a bounded scene plan, assumptions, acceptance checks, and generation budget.",
+      "translations": {
+        "zh_HANS": {
+          "name": "定义场景目标",
+          "goal": "检查当前场景、用户需求、附件和生成历史；产出边界明确的场景计划、假设、验收标准和生成预算。"
+        },
+        "ja_JP": {
+          "name": "シーン目標を定義",
+          "goal": "現在のシーン、要望、添付ファイル、生成履歴を確認し、範囲を定めたシーン計画、前提、受け入れ確認、生成予算を作成してください。"
+        },
+        "ko_KR": {
+          "name": "장면 목표 정의",
+          "goal": "현재 장면, 요구 사항, 첨부 자료, 생성 기록을 확인하고 범위가 정해진 장면 계획, 가정, 수락 점검, 생성 예산을 작성해 주세요."
+        }
+      },
+      "required_tags": [
+        "analysis"
+      ],
+      "preferred_tags": [
+        "scene-planning"
+      ],
+      "input_types": [
+        "brief",
+        "reference",
+        "scene"
+      ],
+      "output_types": [
+        "scene-plan",
+        "acceptance-checks"
+      ],
+      "role_count": 1,
+      "required_slots": [
+        "lead"
+      ],
+      "confirmation_required": false,
+      "timeout_seconds": 1800
+    },
+    {
+      "id": "reference-design",
+      "name": "Prepare visual reference",
+      "goal": "Evaluate supplied references and prepare a usable scene reference board that exposes layout, scale, regions, major assets, lighting direction, and visual language. Use normal generation approval if a new image is required.",
+      "translations": {
+        "zh_HANS": {
+          "name": "准备视觉参考",
+          "goal": "评估已有参考，并准备能明确布局、尺度、区域、主要资产、光照方向和视觉语言的可用场景参考；需要新图像时遵循正常生成授权。"
+        },
+        "ja_JP": {
+          "name": "ビジュアルリファレンスを準備",
+          "goal": "提供された参考を評価し、レイアウト、スケール、領域、主要アセット、照明方向、視覚表現が分かるシーン用参考ボードを準備してください。新しい画像が必要な場合は通常の生成承認を得てください。"
+        },
+        "ko_KR": {
+          "name": "시각 참고 자료 준비",
+          "goal": "제공된 참고 자료를 평가하고 배치, 크기, 영역, 주요 에셋, 조명 방향, 시각 언어가 드러나는 장면 참고 보드를 준비해 주세요. 새 이미지가 필요하면 일반 생성 승인 절차를 따르세요."
+        }
+      },
+      "required_tags": [
+        "scene-reference"
+      ],
+      "preferred_tags": [
+        "worldbuilding"
+      ],
+      "input_types": [
+        "scene-plan",
+        "reference"
+      ],
+      "output_types": [
+        "reference-board"
+      ],
+      "role_count": 1,
+      "required_slots": [
+        "specialist"
+      ],
+      "confirmation_required": false,
+      "timeout_seconds": 2400
+    },
+    {
+      "id": "asset-production",
+      "name": "Break down and generate assets",
+      "goal": "Split the approved reference into a prioritized asset catalog, choose reuse, procedural build, or Tripo generation for each element, submit only approved generation jobs, monitor them, and preserve task provenance.",
+      "translations": {
+        "zh_HANS": {
+          "name": "拆分并生成资产",
+          "goal": "将已批准参考拆分为有优先级的资产目录，为每个元素选择复用、程序构建或 Tripo 生成；只提交已批准生成任务，跟踪状态并保留任务来源。"
+        },
+        "ja_JP": {
+          "name": "アセットを分解して生成",
+          "goal": "承認済み参考を優先順位付きアセット一覧に分け、各要素で再利用、プロシージャル作成、Tripo 生成を選んでください。承認済みの生成ジョブだけを送信・監視し、タスクの出典を保持してください。"
+        },
+        "ko_KR": {
+          "name": "에셋 분해 및 생성",
+          "goal": "승인된 참고 자료를 우선순위 에셋 목록으로 나누고 각 요소에 재사용, 절차적 제작, Tripo 생성을 선택해 주세요. 승인된 생성 작업만 제출하고 모니터링하며 작업 출처를 보존해 주세요."
+        }
+      },
+      "required_tags": [
+        "asset-generation"
+      ],
+      "preferred_tags": [
+        "asset-planning",
+        "tripo"
+      ],
+      "input_types": [
+        "scene-plan",
+        "reference-board"
+      ],
+      "output_types": [
+        "asset-catalog",
+        "generated-assets"
+      ],
+      "role_count": 1,
+      "required_slots": [
+        "worker"
+      ],
+      "confirmation_required": false,
+      "timeout_seconds": 7200
+    },
+    {
+      "id": "world-assembly",
+      "name": "Assemble scene",
+      "goal": "Load successful approved assets and build the scene from blockout to editable assembly. Establish terrain, regions, routes, scale, landmarks, source-instance relationships, and terrain-aware placement before local detail.",
+      "translations": {
+        "zh_HANS": {
+          "name": "搭建场景",
+          "goal": "载入已批准且成功的资产，并从白盒推进到可编辑装配。先建立地形、区域、路线、尺度、地标、源资产—实例关系和地形感知放置，再处理局部细节。"
+        },
+        "ja_JP": {
+          "name": "シーンを組み立て",
+          "goal": "承認済みで成功したアセットを読み込み、ブロックアウトから編集可能な構成までシーンを構築してください。細部の前に地形、領域、経路、スケール、ランドマーク、元アセットとインスタンスの関係、地形に沿った配置を整えてください。"
+        },
+        "ko_KR": {
+          "name": "장면 조립",
+          "goal": "승인되어 성공한 에셋을 불러오고 블록아웃부터 편집 가능한 구성까지 장면을 만들어 주세요. 세부 작업 전에 지형, 영역, 경로, 크기, 랜드마크, 원본과 인스턴스 관계, 지형을 고려한 배치를 설정해 주세요."
+        }
+      },
+      "required_tags": [
+        "scene-assembly"
+      ],
+      "preferred_tags": [
+        "environment-design",
+        "worldbuilding"
+      ],
+      "input_types": [
+        "scene-plan",
+        "asset-catalog",
+        "generated-assets"
+      ],
+      "output_types": [
+        "scene"
+      ],
+      "role_count": 2,
+      "required_slots": [
+        "worker",
+        "specialist"
+      ],
+      "confirmation_required": false,
+      "timeout_seconds": 5400
+    },
+    {
+      "id": "scene-lookdev",
+      "name": "Establish scene look",
+      "goal": "Create coherent baseline materials, world lighting, key direction, camera-readable tonal hierarchy, and low-cost overview previews while preserving asset editability and visual consistency.",
+      "translations": {
+        "zh_HANS": {
+          "name": "建立场景视觉",
+          "goal": "创建连贯基础材质、世界灯光、主光方向、镜头可读的明暗层级和低成本总览预览，同时保持资产可编辑性和视觉一致性。"
+        },
+        "ja_JP": {
+          "name": "シーンのルックを整える",
+          "goal": "一貫した基本マテリアル、ワールド照明、キーライト方向、カメラで読み取りやすい明暗階層、低コストの全景プレビューを作り、アセットの編集可能性と視覚的一貫性を保ってください。"
+        },
+        "ko_KR": {
+          "name": "장면 룩 설정",
+          "goal": "일관된 기본 머티리얼, 월드 조명, 키 라이트 방향, 카메라에서 읽기 쉬운 명암 계층, 저비용 전체 미리보기를 만들고 에셋의 편집 가능성과 시각적 일관성을 보존해 주세요."
+        }
+      },
+      "required_tags": [
+        "lookdev-lighting"
+      ],
+      "preferred_tags": [
+        "materials",
+        "lighting"
+      ],
+      "input_types": [
+        "scene"
+      ],
+      "output_types": [
+        "render-preview",
+        "lit-scene"
+      ],
+      "role_count": 1,
+      "required_slots": [
+        "specialist"
+      ],
+      "confirmation_required": false,
+      "timeout_seconds": 3600
+    },
+    {
+      "id": "scene-review",
+      "name": "Review scene",
+      "goal": "Independently verify composition, scale, terrain contact, route continuity, asset completeness, provenance, material and lighting readability, editability, performance, and delivery blockers against the acceptance checks.",
+      "translations": {
+        "zh_HANS": {
+          "name": "评审场景",
+          "goal": "依据验收标准独立验证构图、尺度、地形接触、路线连通、资产完整与来源、材质灯光可读性、可编辑性、性能和交付阻塞。"
+        },
+        "ja_JP": {
+          "name": "シーンをレビュー",
+          "goal": "受け入れ確認に照らして構図、スケール、地形との接触、経路の連続性、アセットの完全性と出典、マテリアルと照明の見やすさ、編集可能性、性能、納品阻害要因を独立して検証してください。"
+        },
+        "ko_KR": {
+          "name": "장면 검토",
+          "goal": "수락 점검 기준으로 구도, 크기, 지형 접촉, 경로 연속성, 에셋 완성도와 출처, 머티리얼과 조명 가독성, 편집 가능성, 성능, 납품 차단 요인을 독립적으로 검증해 주세요."
+        }
+      },
+      "required_tags": [
+        "review"
+      ],
+      "preferred_tags": [
+        "scene-validation",
+        "quality"
+      ],
+      "input_types": [
+        "scene",
+        "render-preview"
+      ],
+      "output_types": [
+        "report",
+        "acceptance-decision"
+      ],
+      "role_count": 1,
+      "required_slots": [
+        "reviewer"
+      ],
+      "review_required": true,
+      "confirmation_required": false,
+      "timeout_seconds": 2400
+    }
+  ]
+}

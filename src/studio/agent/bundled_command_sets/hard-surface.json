@@ -1,0 +1,176 @@
+{
+  "schema": 1,
+  "kind": "command_set",
+  "id": "hard-surface",
+  "name": "Hard-Surface Modeling",
+  "description": "Functional form, topology, UV, and detail commands for props and vehicles.",
+  "icon": "commands/define_hard_surface",
+  "translations": {
+    "zh_HANS": {
+      "name": "硬表面建模",
+      "description": "用于道具和载具功能形体、拓扑、UV 与细节的指令。"
+    },
+    "ja_JP": {
+      "name": "ハードサーフェスモデリング",
+      "description": "小道具や乗り物の機能的形状、トポロジー、UV、ディテールのコマンド。"
+    },
+    "ko_KR": {
+      "name": "하드 서피스 모델링",
+      "description": "소품과 탈것의 기능적 형태, 토폴로지, UV, 디테일 명령입니다."
+    }
+  },
+  "commands": [
+    {
+      "id": "define-hard-surface",
+      "name": "Define hard-surface asset",
+      "prompt": "Translate the brief and references into a hard-surface asset specification covering purpose, real scale, moving parts, assembly logic, manufacturing language, required views, detail hierarchy, material breaks, and delivery target.",
+      "description": "Set functional and visual constraints before modeling.",
+      "icon": "commands/define_hard_surface",
+      "mode": "send",
+      "translations": {
+        "zh_HANS": {
+          "name": "定义硬表面资产",
+          "prompt": "将需求和参考转化为硬表面资产规格，覆盖用途、真实尺度、运动部件、装配逻辑、制造语言、所需视角、细节层级、材质分界和交付目标。",
+          "description": "建模前设定功能与视觉约束。"
+        },
+        "ja_JP": {
+          "name": "ハードサーフェスアセットを定義",
+          "description": "モデリング前に機能と見た目の条件を定めます。",
+          "prompt": "要望と参考をハードサーフェスアセットの仕様にまとめてください。用途、実寸、可動部、組み立ての仕組み、製造上の表現、必要なビュー、細部の階層、マテリアルの切り替わり、納品目標を含めてください。"
+        },
+        "ko_KR": {
+          "name": "하드 서피스 에셋 정의",
+          "description": "모델링 전에 기능 및 시각적 조건을 설정합니다.",
+          "prompt": "요구 사항과 참고 자료를 하드 서피스 에셋 명세로 정리해 주세요. 용도, 실제 크기, 가동 부품, 조립 논리, 제조 표현, 필요한 뷰, 디테일 계층, 재질 구분, 납품 목표를 포함해 주세요."
+        }
+      }
+    },
+    {
+      "id": "model-primary-forms",
+      "name": "Model primary forms",
+      "prompt": "Build the asset's primary and secondary forms at real scale. Establish silhouette, proportion, panel hierarchy, wall thickness, pivots, clearances, symmetry, and functional articulation before adding tertiary detail.",
+      "description": "Create a clean, editable mechanical blockout.",
+      "icon": "commands/model_primary_forms",
+      "mode": "send",
+      "translations": {
+        "zh_HANS": {
+          "name": "制作主要形体",
+          "prompt": "按真实尺度构建资产的主要与次级形体。在添加三级细节前建立轮廓、比例、面板层级、壁厚、轴心、间隙、对称和功能运动。",
+          "description": "创建干净且可编辑的机械白盒。"
+        },
+        "ja_JP": {
+          "name": "主要形状をモデリング",
+          "description": "整然として編集可能な機械のブロックアウトを作成します。",
+          "prompt": "アセットの主要形状と二次形状を実寸で作成してください。三次的な細部を追加する前に、シルエット、プロポーション、パネルの階層、肉厚、ピボット、隙間、対称性、機能的な可動構造を定めてください。"
+        },
+        "ko_KR": {
+          "name": "주요 형태 모델링",
+          "description": "깔끔하고 편집 가능한 기계 블록아웃을 만듭니다.",
+          "prompt": "에셋의 주요 형태와 이차 형태를 실제 크기로 제작해 주세요. 작은 세부 요소를 추가하기 전에 실루엣, 비율, 패널 계층, 벽 두께, 피벗, 간격, 대칭, 기능적 관절 구조를 설정해 주세요."
+        }
+      }
+    },
+    {
+      "id": "add-functional-details",
+      "name": "Add functional details",
+      "prompt": "Add only details supported by function, scale, and reference: seams, fasteners, vents, controls, joints, handles, and wear zones. Use reusable cutters or source components and avoid noise that does not survive the target camera distance.",
+      "description": "Add believable manufacturing and use details.",
+      "icon": "commands/add_functional_details",
+      "mode": "send",
+      "translations": {
+        "zh_HANS": {
+          "name": "添加功能细节",
+          "prompt": "只添加由功能、尺度和参考支持的细节：接缝、紧固件、通风口、控制件、关节、把手和磨损区。使用可复用切割器或源组件，避免在目标镜头距离下不可见的噪声。",
+          "description": "添加可信的制造与使用细节。"
+        },
+        "ja_JP": {
+          "name": "機能的な細部を追加",
+          "description": "製造や使用に即した説得力のある細部を加えます。",
+          "prompt": "機能、スケール、参考に裏付けられた細部だけを追加してください。継ぎ目、留め具、通気口、操作部、接合部、取っ手、摩耗領域を対象とし、再利用可能なカッターや元部品を使い、目標カメラ距離で見えないノイズを避けてください。"
+        },
+        "ko_KR": {
+          "name": "기능적 디테일 추가",
+          "description": "제조와 사용에 맞는 설득력 있는 디테일을 추가합니다.",
+          "prompt": "기능, 크기 및 참고 자료로 뒷받침되는 디테일만 추가해 주세요. 이음새, 고정 부품, 통풍구, 조작부, 접합부, 손잡이 및 마모 영역 등이 해당합니다. 재사용 가능한 커터나 원본 부품을 사용하고 목표 카메라 거리에서 알아볼 수 없는 불필요한 디테일은 피해 주세요."
+        }
+      }
+    },
+    {
+      "id": "check-topology",
+      "name": "Check topology",
+      "prompt": "Inspect topology, shading, modifier order, booleans, bevel consistency, normals, non-manifold geometry, duplicate surfaces, and subdivision behavior. Preserve the editable source stack and isolate only proven defects.",
+      "description": "Verify construction and shading integrity.",
+      "icon": "commands/check_topology",
+      "mode": "send",
+      "translations": {
+        "zh_HANS": {
+          "name": "检查拓扑",
+          "prompt": "检查拓扑、着色、修改器顺序、布尔、倒角一致性、法线、非流形几何、重复表面和细分表现。保留可编辑源堆栈，只隔离证据明确的缺陷。",
+          "description": "验证结构与着色完整性。"
+        },
+        "ja_JP": {
+          "name": "トポロジーを確認",
+          "description": "構造とシェーディングの健全性を検証します。",
+          "prompt": "トポロジー、シェーディング、モディファイアの順序、ブーリアン、ベベルの一貫性、法線、非多様体ジオメトリ、重複面、サブディビジョンの挙動を確認してください。編集可能な元スタックを保ち、根拠がある不具合だけを切り分けてください。"
+        },
+        "ko_KR": {
+          "name": "토폴로지 확인",
+          "description": "구조와 셰이딩의 무결성을 검증합니다.",
+          "prompt": "토폴로지, 셰이딩, 모디파이어 순서, 불리언, 베벨 일관성, 노멀, 비매니폴드 지오메트리, 중복 면, 서브디비전 동작을 확인해 주세요. 편집 가능한 원본 스택을 보존하고 근거가 있는 결함만 분리해 주세요."
+        }
+      }
+    },
+    {
+      "id": "prepare-uv",
+      "name": "Prepare UVs",
+      "prompt": "Prepare UVs and texture sets for the target engine and resolution. Establish texel density, seams, padding, material sets, mirrored or stacked policy, bake cage needs, and validation checks without overwriting approved UV layers.",
+      "description": "Create delivery-ready UV and bake planning.",
+      "icon": "commands/prepare_uv",
+      "skill_ref": "uv-and-texture-baking",
+      "mode": "send",
+      "translations": {
+        "zh_HANS": {
+          "name": "准备 UV",
+          "prompt": "为目标引擎和分辨率准备 UV 与纹理集。建立纹素密度、接缝、边距、材质集、镜像或堆叠策略、烘焙笼需求和验证检查，不覆盖已批准 UV 层。",
+          "description": "建立可交付的 UV 与烘焙规划。"
+        },
+        "ja_JP": {
+          "name": "UV を準備",
+          "description": "納品可能な UV とベイク計画を作成します。",
+          "prompt": "目標エンジンと解像度に合わせて UV とテクスチャセットを準備してください。承認済み UV レイヤーを上書きせず、テクセル密度、シーム、余白、マテリアルセット、ミラー・重ね合わせ方針、ベイクケージの要否、検証項目を定めてください。"
+        },
+        "ko_KR": {
+          "name": "UV 준비",
+          "description": "납품에 적합한 UV 구성 및 베이킹 계획을 수립합니다.",
+          "prompt": "목표 엔진과 해상도에 맞게 UV와 텍스처 세트를 준비해 주세요. 승인된 UV 레이어를 덮어쓰지 말고 텍셀 밀도, 심, 여백, 재질 세트, UV 미러링 또는 중첩 방침, 베이크 케이지 필요성 및 검증 항목을 정해 주세요."
+        }
+      }
+    },
+    {
+      "id": "inspect-detail",
+      "name": "Inspect detail",
+      "prompt": "Review the hard-surface asset from required cameras and neutral lighting. Check silhouette, scale cues, edge language, shading, intersections, floating parts, repeated detail, material boundaries, pivot behavior, and delivery structure.",
+      "description": "Validate the asset at its real viewing distance.",
+      "icon": "commands/inspect_detail",
+      "skill_ref": "scene-health-check",
+      "mode": "send",
+      "translations": {
+        "zh_HANS": {
+          "name": "检查细节",
+          "prompt": "从所需镜头和中性灯光下评审硬表面资产。检查轮廓、尺度线索、边缘语言、着色、穿插、悬浮部件、重复细节、材质边界、轴心行为和交付结构。",
+          "description": "按真实观看距离验证资产。"
+        },
+        "ja_JP": {
+          "name": "細部を確認",
+          "description": "実際の閲覧距離でアセットを検証します。",
+          "prompt": "必要なカメラと中立的な照明でハードサーフェスアセットをレビューしてください。シルエット、スケールの手掛かり、エッジ表現、シェーディング、めり込み、浮いた部品、反復する細部、マテリアル境界、ピボットの挙動、納品構造を確認してください。"
+        },
+        "ko_KR": {
+          "name": "디테일 확인",
+          "description": "에셋을 실제로 보게 될 거리에서 검증합니다.",
+          "prompt": "필요한 카메라와 중립 조명으로 하드 서피스 에셋을 검토해 주세요. 실루엣, 크기 단서, 엣지 표현, 셰이딩, 관통, 떠 있는 부품, 반복 디테일, 재질 경계, 피벗 동작, 납품 구조를 확인해 주세요."
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,95 @@
+"""Role-centered Agent orchestration primitives."""
+
+from .manager import RoleSystem
+from .matcher import RoleCandidate, compose_team, match_stage, score_role
+from .localization import (
+    active_locale,
+    localized,
+    localized_text,
+    normalize_locale,
+    normalize_translations,
+)
+from .models import (
+    BehaviorPolicy,
+    Command,
+    CommandSet,
+    ExperienceEvent,
+    JobCheckpoint,
+    MemoryItem,
+    RoleAssignment,
+    RoleDataError,
+    RoleDefinition,
+    RoleState,
+    StageRequirement,
+    TaskJob,
+    TeamDefinition,
+    TeamMember,
+    TeamPlan,
+    WorkflowPlan,
+)
+from .parser import (
+    parse_content_file,
+    parse_content_payload,
+    parse_role_payload,
+    parse_team_payload,
+    parse_workflow_payload,
+)
+from .registry import RoleDiagnostic, RoleRegistry
+from .runner import RoleJobRunner, StageExecutor, StageResult
+from .store import RoleStateStore
+from .talents import (
+    BUILTIN_TALENTS,
+    TalentDefinition,
+    effective_behavior,
+    role_talent_ids,
+    role_talents,
+    talent_by_id,
+    talent_prompt_lines,
+)
+
+__all__ = [
+    "BehaviorPolicy",
+    "BUILTIN_TALENTS",
+    "active_locale",
+    "Command",
+    "CommandSet",
+    "ExperienceEvent",
+    "JobCheckpoint",
+    "MemoryItem",
+    "RoleAssignment",
+    "RoleCandidate",
+    "RoleDataError",
+    "RoleDefinition",
+    "RoleJobRunner",
+    "RoleDiagnostic",
+    "RoleRegistry",
+    "RoleState",
+    "RoleStateStore",
+    "RoleSystem",
+    "StageRequirement",
+    "TaskJob",
+    "TeamDefinition",
+    "TeamMember",
+    "TeamPlan",
+    "TalentDefinition",
+    "WorkflowPlan",
+    "effective_behavior",
+    "localized",
+    "localized_text",
+    "normalize_locale",
+    "normalize_translations",
+    "role_talent_ids",
+    "role_talents",
+    "compose_team",
+    "match_stage",
+    "parse_content_file",
+    "parse_content_payload",
+    "parse_role_payload",
+    "parse_team_payload",
+    "parse_workflow_payload",
+    "score_role",
+    "talent_by_id",
+    "talent_prompt_lines",
+    "StageExecutor",
+    "StageResult",
+]

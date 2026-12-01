@@ -1,0 +1,54 @@
+{
+  "family": "InfHeart Sans SC",
+  "license": "OFL-1.1",
+  "source": {
+    "repository": "https://github.com/google/fonts",
+    "commit": "a85815a42757630ce188fdad368c2dfc444d4773",
+    "path": "ofl/notosanssc/NotoSansSC[wght].ttf",
+    "url": "https://raw.githubusercontent.com/google/fonts/a85815a42757630ce188fdad368c2dfc444d4773/ofl/notosanssc/NotoSansSC%5Bwght%5D.ttf",
+    "sha256": "a3041811a78c361b1de50f953c805e0244951c21c5bd412f7232ef0d899af0da",
+    "version": "Version 2.004-H2;hotconv 1.0.118;makeotfexe 2.5.65603"
+  },
+  "modification": {
+    "tool": "fonttools 4.60.2",
+    "operation": "instantiateVariableFont with wght 500/700, optimize=True; rename family/full/PostScript/typographic names to InfHeart Sans SC; no subsetting",
+    "recalcBBoxes": false,
+    "recalcTimestamp": false,
+    "reserved_font_name": "Source",
+    "subset": false
+  },
+  "validation": {
+    "ui_cjk_codepoint_count": 1139,
+    "emoji_smoke": {
+      "😀": true,
+      "✅": true,
+      "⚠": true,
+      "❤": true,
+      "🎨": true
+    }
+  },
+  "fonts": [
+    {
+      "file": "InfHeartSansSC-Medium.ttf",
+      "weight": 500,
+      "size_bytes": 10589152,
+      "deflate_bytes": 6346980,
+      "sha256": "245a6c0c3b713b9d49ef6c58707b984a18ff69b5d6395e362c13b2ff77493235",
+      "glyph_count": 31036,
+      "unicode_codepoint_count": 30890,
+      "full_upstream_cmap_preserved": true,
+      "missing_ui_cjk": []
+    },
+    {
+      "file": "InfHeartSansSC-Bold.ttf",
+      "weight": 700,
+      "size_bytes": 10585508,
+      "deflate_bytes": 6382118,
+      "sha256": "93fb32436a4c912fa2644780834a319e5b858bd13fc99dbe87c02a437ebf630f",
+      "glyph_count": 31036,
+      "unicode_codepoint_count": 30890,
+      "full_upstream_cmap_preserved": true,
+      "missing_ui_cjk": []
+    }
+  ]
+}

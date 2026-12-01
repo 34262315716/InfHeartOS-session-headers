@@ -1,0 +1,178 @@
+{
+  "schema": 1,
+  "kind": "command_set",
+  "id": "optimization-delivery",
+  "name": "Optimization and Delivery",
+  "description": "Scene cleanup, consolidation, performance, validation, and export commands.",
+  "icon": "commands/clean_scene",
+  "translations": {
+    "zh_HANS": {
+      "name": "优化与交付",
+      "description": "用于场景清理、整合、性能、验收和导出的指令。"
+    },
+    "ja_JP": {
+      "name": "最適化と納品",
+      "description": "シーン整理、統合、性能、検証、書き出しのコマンド。"
+    },
+    "ko_KR": {
+      "name": "최적화 및 납품",
+      "description": "장면 정리, 통합, 성능, 검증, 내보내기 명령입니다."
+    }
+  },
+  "commands": [
+    {
+      "id": "clean-scene",
+      "name": "Clean scene",
+      "prompt": "Audit the current scene and propose a safe cleanup set for unused temporary objects, duplicate data, broken links, hidden render hazards, naming drift, and stale generation artifacts. Do not delete or purge without explicit approval and evidence.",
+      "description": "Prepare a precise, reversible cleanup plan.",
+      "icon": "commands/clean_scene",
+      "skill_ref": "scene-health-check",
+      "mode": "send",
+      "translations": {
+        "zh_HANS": {
+          "name": "清理场景",
+          "prompt": "审查当前场景，并为未使用临时对象、重复数据、断开链接、隐藏渲染风险、命名漂移和陈旧生成产物提出安全清理集合。未经明确批准和证据，不执行删除或清除。",
+          "description": "准备精确且可逆的清理计划。"
+        },
+        "ja_JP": {
+          "name": "シーンを整理",
+          "description": "正確で元に戻せる整理計画を作成します。",
+          "prompt": "現在のシーンを監査し、未使用の一時オブジェクト、重複データ、切れたリンク、隠れたレンダリング上のリスク、命名の不統一、古い生成物について、安全な整理案を提示してください。明示的な承認と根拠なしに削除やパージを行わないでください。"
+        },
+        "ko_KR": {
+          "name": "장면 정리",
+          "description": "정확하고 되돌릴 수 있는 정리 계획을 만듭니다.",
+          "prompt": "현재 장면을 점검하고 사용하지 않는 임시 오브젝트, 중복 데이터, 끊어진 링크, 숨은 렌더링 위험, 이름 불일치 및 오래된 생성 결과를 안전하게 정리할 방안을 제안해 주세요. 명시적인 승인과 근거 없이 삭제하거나 데이터를 정리하지 마세요."
+        }
+      }
+    },
+    {
+      "id": "consolidate-assets",
+      "name": "Consolidate assets",
+      "prompt": "Organize delivery assets into clear collections and source-instance relationships. Normalize approved naming, identify missing dependencies, preserve generation provenance, consolidate only proven duplicates, and keep linked or shared data intact.",
+      "description": "Create a maintainable delivery structure.",
+      "icon": "commands/consolidate_assets",
+      "mode": "send",
+      "translations": {
+        "zh_HANS": {
+          "name": "整合资产",
+          "prompt": "将交付资产整理为清晰集合和源资产—实例关系。统一已批准命名，识别缺失依赖，保留生成来源，只整合证据明确的重复项，并保持链接或共享数据完整。",
+          "description": "建立易维护的交付结构。"
+        },
+        "ja_JP": {
+          "name": "アセットを統合",
+          "description": "保守しやすい納品構造を作成します。",
+          "prompt": "納品アセットを、わかりやすいコレクションとソース・インスタンス関係に整理してください。承認済みの命名を統一し、不足する依存関係を特定し、生成元情報を保持し、根拠がある重複だけを統合し、リンク済みまたは共有データを保持してください。"
+        },
+        "ko_KR": {
+          "name": "에셋 통합",
+          "description": "유지보수하기 쉬운 납품 구조를 만듭니다.",
+          "prompt": "납품 에셋을 명확한 컬렉션과 원본-인스턴스 관계로 정리해 주세요. 승인된 명명 규칙에 맞추고 누락된 의존성을 찾으며 생성 출처를 보존하세요. 중복임이 확인된 데이터만 통합하고 링크되었거나 공유되는 데이터는 그대로 유지해 주세요."
+        }
+      }
+    },
+    {
+      "id": "optimize-geometry",
+      "name": "Optimize geometry",
+      "prompt": "Measure geometry and object costs, then optimize only where the target requires it. Prefer instancing, visibility control, sensible modifier levels, LOD strategy, and duplicate-data reduction while preserving silhouette, deformation, shading, and editable sources.",
+      "description": "Reduce scene cost without blind decimation.",
+      "icon": "commands/optimize_geometry",
+      "skill_ref": "scene-health-check",
+      "mode": "send",
+      "translations": {
+        "zh_HANS": {
+          "name": "优化几何",
+          "prompt": "测量几何与对象成本，再仅针对目标需求优化。优先使用实例、可见性控制、合理修改器级别、LOD 策略和重复数据削减，同时保留轮廓、变形、着色和可编辑源。",
+          "description": "不盲目减面的情况下降低场景成本。"
+        },
+        "ja_JP": {
+          "name": "ジオメトリを最適化",
+          "description": "根拠のないポリゴン削減を避けてシーン負荷を下げます。",
+          "prompt": "ジオメトリとオブジェクトの負荷を測定し、目標に必要な場合だけ最適化してください。シルエット、変形、シェーディング、編集可能な元データを保ちながら、インスタンス化、表示制御、適切なモディファイアレベル、LOD、重複データ削減を優先してください。"
+        },
+        "ko_KR": {
+          "name": "지오메트리 최적화",
+          "description": "무분별한 폴리곤 감축 없이 장면의 리소스 사용량을 줄입니다.",
+          "prompt": "지오메트리와 오브젝트의 리소스 사용량을 측정한 뒤 목표에 필요한 부분만 최적화해 주세요. 실루엣, 변형, 셰이딩 및 편집 가능한 원본을 보존하면서 인스턴싱, 가시성 제어, 적절한 모디파이어 수준, LOD 전략 및 중복 데이터 축소를 우선해 주세요."
+        }
+      }
+    },
+    {
+      "id": "optimize-textures",
+      "name": "Optimize textures",
+      "prompt": "Audit texture resolution, channel packing, color space, duplicates, missing paths, mip needs, atlas opportunities, UV density, and target format. Propose measured reductions and preserve original source textures before conversion.",
+      "description": "Fit texture memory and format to the delivery target.",
+      "icon": "commands/optimize_textures",
+      "skill_ref": "uv-and-texture-baking",
+      "mode": "send",
+      "translations": {
+        "zh_HANS": {
+          "name": "优化纹理",
+          "prompt": "审查纹理分辨率、通道打包、色彩空间、重复项、缺失路径、MIP 需求、图集机会、UV 密度和目标格式。提出可测量的缩减方案，并在转换前保留源纹理。",
+          "description": "让纹理内存与格式匹配交付目标。"
+        },
+        "ja_JP": {
+          "name": "テクスチャを最適化",
+          "description": "納品目標に合わせてテクスチャのメモリと形式を調整します。",
+          "prompt": "テクスチャ解像度、チャンネルパッキング、色空間、重複、欠落パス、ミップマップ、アトラス化の可能性、UV 密度、目標形式を監査してください。測定に基づく削減案を提示し、変換前の元テクスチャを保持してください。"
+        },
+        "ko_KR": {
+          "name": "텍스처 최적화",
+          "description": "납품 목표에 맞게 텍스처 메모리와 형식을 조정합니다.",
+          "prompt": "텍스처 해상도, 채널 패킹, 색 공간, 중복, 누락된 경로, 밉맵 필요성, 텍스처 아틀라스 활용 가능성, UV 밀도 및 목표 형식을 점검해 주세요. 측정에 근거한 축소안을 제안하고 변환 전에 원본 텍스처를 보존해 주세요."
+        }
+      }
+    },
+    {
+      "id": "validate-delivery",
+      "name": "Validate delivery",
+      "prompt": "Validate the scene against the requested engine or handoff contract: object structure, transforms, scale, normals, materials, textures, animation, frame range, cameras, render settings, dependencies, performance budget, and required files. Report blockers with evidence.",
+      "description": "Run the final technical acceptance pass.",
+      "icon": "commands/validate_delivery",
+      "skill_ref": "scene-health-check",
+      "mode": "send",
+      "translations": {
+        "zh_HANS": {
+          "name": "验证交付",
+          "prompt": "依据所需引擎或交接契约验证场景：对象结构、变换、尺度、法线、材质、纹理、动画、帧范围、相机、渲染设置、依赖、性能预算和必需文件。以证据报告阻塞项。",
+          "description": "执行最终技术验收。"
+        },
+        "ja_JP": {
+          "name": "納品を検証",
+          "description": "技術的な最終受け入れ確認を行います。",
+          "prompt": "指定されたエンジンまたは引き渡し条件に照らして、オブジェクト構造、変換、スケール、法線、マテリアル、テクスチャ、アニメーション、フレーム範囲、カメラ、レンダー設定、依存関係、性能予算、必須ファイルを検証してください。根拠とともに阻害要因を報告してください。"
+        },
+        "ko_KR": {
+          "name": "납품 검증",
+          "description": "최종 기술 검수 절차를 수행합니다.",
+          "prompt": "요청된 엔진이나 인계 규격에 따라 오브젝트 구조, 변환, 크기, 노멀, 재질, 텍스처, 애니메이션, 프레임 범위, 카메라, 렌더 설정, 의존성, 성능 예산, 필수 파일을 검증해 주세요. 근거와 함께 차단 요인을 보고해 주세요."
+        }
+      }
+    },
+    {
+      "id": "export-delivery",
+      "name": "Export delivery",
+      "prompt": "Prepare the approved export without overwriting source data. Confirm the format, destination, selection scope, coordinate system, units, transforms, animation, materials, embedded files, naming, and overwrite policy. Export only after obtaining the required file permissions, then verify the output.",
+      "description": "Create and verify the final approved export.",
+      "icon": "commands/export_delivery",
+      "mode": "send",
+      "translations": {
+        "zh_HANS": {
+          "name": "导出交付",
+          "prompt": "在不覆盖源数据的前提下准备已批准导出。确认格式、目标位置、选择范围、坐标系、单位、变换、动画、材质、嵌入文件、命名和覆盖策略；通过正常文件权限后再导出，并验证生成产物。",
+          "description": "创建并验证最终已批准导出。"
+        },
+        "ja_JP": {
+          "name": "納品物を書き出す",
+          "description": "承認済みの最終書き出しを作成し検証します。",
+          "prompt": "元データを上書きせず、承認済みの書き出しを準備してください。通常のファイルアクセス許可に従って書き出す前に、形式、保存先、選択範囲、座標系、単位、変換、アニメーション、マテリアル、埋め込みファイル、命名、上書き方針を確認し、生成した成果物を検証してください。"
+        },
+        "ko_KR": {
+          "name": "납품 내보내기",
+          "description": "승인된 최종 내보내기를 만들고 검증합니다.",
+          "prompt": "원본 데이터를 덮어쓰지 않고 승인된 내보내기를 준비해 주세요. 형식, 대상 경로, 선택 범위, 좌표계, 단위, 변환, 애니메이션, 재질, 포함 파일, 이름 및 덮어쓰기 정책을 확인하세요. 일반 파일 권한 절차를 거친 뒤에만 내보내고 생성된 결과물을 검증해 주세요."
+        }
+      }
+    }
+  ]
+}

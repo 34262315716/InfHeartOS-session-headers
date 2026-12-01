@@ -1,0 +1,330 @@
+{
+    "schema_version": 1,
+    "mode": "model",
+    "categories": [
+        {
+            "id": "subject",
+            "label": "Subject",
+            "items": [
+                {
+                    "id": "character_model",
+                    "label": "Character Model",
+                    "note": "One full-body character as a standalone asset.",
+                    "example": "Model the specified character as one complete full-body figure with a readable head, torso, limbs, hands, and feet; keep clothing and accessories attached to the body and preserve the character's identity."
+                },
+                {
+                    "id": "creature_model",
+                    "label": "Creature Model",
+                    "note": "An animal or creature with believable anatomy.",
+                    "example": "Build the specified animal or creature as one complete body with species-appropriate anatomy, connected limbs, and readable head features; keep tails, horns, or wings attached and proportionate."
+                },
+                {
+                    "id": "hard_surface_prop",
+                    "label": "Hard-Surface Prop",
+                    "note": "Manufactured objects with crisp, precise forms.",
+                    "example": "Shape the specified manufactured object from precise planar and curved surfaces with crisp edges, clean panel seams, and consistent thickness; keep every part mechanically connected."
+                },
+                {
+                    "id": "organic_prop",
+                    "label": "Organic Prop",
+                    "note": "Natural objects such as plants, rocks, or food.",
+                    "example": "Form the specified natural object with irregular but coherent volumes, soft transitions, and natural surface variation; keep it as one solid object without floating fragments."
+                },
+                {
+                    "id": "weapon_tool",
+                    "label": "Weapons & Tools",
+                    "note": "Handheld items with a clear grip and function.",
+                    "example": "Design the specified handheld item with a clear grip, a readable working end, and believable joints between handle, guard, and head; keep thin blades or shafts thick enough to stay intact."
+                },
+                {
+                    "id": "vehicle_model",
+                    "label": "Vehicle Model",
+                    "note": "Cars, aircraft, or machines with connected parts.",
+                    "example": "Model the specified vehicle with a coherent chassis, attached wheels, wings, or tracks, and readable openings such as windows and intakes; keep all parts connected at believable proportions."
+                },
+                {
+                    "id": "building_asset",
+                    "label": "Building Asset",
+                    "note": "A single building or structure as one object.",
+                    "example": "Build the specified structure as one self-contained building with a solid footprint, consistent wall thickness, and readable doors, windows, and roof; do not add surrounding streets or terrain."
+                },
+                {
+                    "id": "furniture_asset",
+                    "label": "Furniture & Decor",
+                    "note": "Furniture or decor with stable, usable forms.",
+                    "example": "Shape the specified furniture or decor piece with stable supports, believable joinery, and practical dimensions; keep seats, surfaces, and legs aligned so it rests flat on the ground."
+                }
+            ]
+        },
+        {
+            "id": "attributes",
+            "label": "Geometry",
+            "items": [
+                {
+                    "id": "clean_forms",
+                    "label": "Clean Forms",
+                    "note": "Distinct primary, secondary, and detail volumes.",
+                    "example": "Organize the model into clear primary masses, supporting secondary forms, and restrained small details; keep surfaces continuous and avoid lumpy, noisy, or melted geometry."
+                },
+                {
+                    "id": "readable_silhouette",
+                    "label": "Readable Silhouette",
+                    "note": "Recognizable outline from front and side views.",
+                    "example": "Give the model a distinctive outline that reads clearly from the front, side, and three-quarter views; separate limbs, handles, or protrusions from the main body with visible gaps."
+                },
+                {
+                    "id": "balanced_proportions",
+                    "label": "Balanced Proportions",
+                    "note": "Consistent scale between parts.",
+                    "example": "Keep the relative size of every part consistent with the intended design, such as head to body or wheel to chassis; preserve deliberate stylization while correcting accidental distortion."
+                },
+                {
+                    "id": "bevelled_edges",
+                    "label": "Bevelled Edges",
+                    "note": "Softened edges that catch highlights.",
+                    "example": "Add small consistent bevels to hard edges so corners catch highlights and read as real manufactured surfaces; keep the bevel width proportional to the object's size."
+                },
+                {
+                    "id": "surface_detail",
+                    "label": "Surface Detail",
+                    "note": "Fine sculpted detail concentrated on key areas.",
+                    "example": "Concentrate fine sculpted detail such as wrinkles, seams, scales, or engravings on the focal areas; leave broad surfaces calmer so the main forms stay readable."
+                },
+                {
+                    "id": "smooth_surfaces",
+                    "label": "Smooth Surfaces",
+                    "note": "Even curvature without dents or artifacts.",
+                    "example": "Keep curved surfaces smooth with even curvature and gradual transitions; avoid dents, faceting, pinching, or stray bumps unless the material calls for them."
+                },
+                {
+                    "id": "symmetrical_design",
+                    "label": "Symmetric Design",
+                    "note": "Mirrored left and right halves.",
+                    "example": "Keep the left and right halves of the model mirrored along its central axis; reserve asymmetry for intentional details such as a single shoulder pad or a held item."
+                },
+                {
+                    "id": "distinct_parts",
+                    "label": "Distinct Parts",
+                    "note": "Separable components with clear boundaries.",
+                    "example": "Define each component such as clothing layers, armor plates, or mechanical parts with clear boundaries and believable attachment points instead of blending them into one shapeless mass."
+                }
+            ]
+        },
+        {
+            "id": "scene",
+            "label": "Pose & Setup",
+            "items": [
+                {
+                    "id": "a_pose",
+                    "label": "A-Pose",
+                    "note": "Arms angled down, ready for rigging.",
+                    "example": "Place the character in a neutral A-pose with straight legs slightly apart, arms angled about forty-five degrees from the body, and open relaxed hands; keep the face looking forward."
+                },
+                {
+                    "id": "t_pose",
+                    "label": "T-Pose",
+                    "note": "Arms straight out horizontally.",
+                    "example": "Place the character in a T-pose with arms extended horizontally, palms facing down, legs straight, and the head facing forward; keep the body symmetrical and limbs fully separated."
+                },
+                {
+                    "id": "neutral_stance",
+                    "label": "Neutral Stance",
+                    "note": "Relaxed standing pose with clear limbs.",
+                    "example": "Stand the subject in a relaxed, balanced pose with weight evenly distributed and arms slightly away from the body, so the full form stays readable from every side."
+                },
+                {
+                    "id": "action_pose_model",
+                    "label": "Action Pose",
+                    "note": "A dynamic pose that stays physically stable.",
+                    "example": "Pose the subject in the intended dynamic action with a clear line of motion and convincing weight; keep at least one stable contact with the ground and avoid limbs fusing with the body."
+                },
+                {
+                    "id": "flat_base",
+                    "label": "Flat Base",
+                    "note": "Stands upright on a flat bottom.",
+                    "example": "Give the model a flat, level bottom or a simple base so it stands upright on its own; keep the base proportionate and integrated rather than adding scenery around it."
+                },
+                {
+                    "id": "isolated_object",
+                    "label": "Isolated Object",
+                    "note": "Only the subject, no background or ground clutter.",
+                    "example": "Present only the specified subject as a single isolated object, with no background, environment, ground plane, or unrelated extra items around it."
+                },
+                {
+                    "id": "front_facing",
+                    "label": "Front-Facing",
+                    "note": "Faces the front view for clear reference.",
+                    "example": "Orient the subject squarely toward the front view, centered and upright, so its main features are visible head-on and its sides remain readable from orthographic views."
+                },
+                {
+                    "id": "real_world_scale",
+                    "label": "Real-World Scale",
+                    "note": "Dimensions consistent with the real object.",
+                    "example": "Keep the model's overall dimensions and part sizes consistent with the real-world object it represents, such as a door fitting a person or a cup fitting a hand."
+                }
+            ]
+        },
+        {
+            "id": "lighting",
+            "label": "Materials",
+            "items": [
+                {
+                    "id": "pbr_materials",
+                    "label": "PBR Materials",
+                    "note": "Physically based color, roughness, and metalness.",
+                    "example": "Describe surfaces as physically based materials with clean base colors, believable roughness, and metalness only where the material is metal; keep lighting and shadows out of the textures."
+                },
+                {
+                    "id": "hand_painted_texture",
+                    "label": "Hand-Painted Texture",
+                    "note": "Painterly textures with stylized color accents.",
+                    "example": "Use hand-painted textures with soft color gradients, painted edge highlights, and stylized material cues; keep the brushwork consistent across the whole model."
+                },
+                {
+                    "id": "metal_surfaces",
+                    "label": "Metal Surfaces",
+                    "note": "Steel, brass, or iron with varied reflectivity.",
+                    "example": "Render metal parts with a clear metallic base color, varied roughness between polished and brushed areas, and subtle edge highlights; distinguish different metals rather than one uniform chrome."
+                },
+                {
+                    "id": "wood_stone",
+                    "label": "Wood & Stone",
+                    "note": "Natural grain, cracks, and surface variation.",
+                    "example": "Show wood with grain running along its length and stone with natural cracks, chips, and color variation; scale the texture detail to the object's real size."
+                },
+                {
+                    "id": "fabric_leather",
+                    "label": "Fabric & Leather",
+                    "note": "Soft materials with weave, folds, and stitching.",
+                    "example": "Give fabric a visible weave and soft folds, and leather subtle grain, stitching, and worn edges; keep folds consistent with how the material hangs on the form."
+                },
+                {
+                    "id": "plastic_ceramic",
+                    "label": "Plastic & Ceramic",
+                    "note": "Smooth manufactured surfaces with even gloss.",
+                    "example": "Give plastic or ceramic parts smooth, uniform surfaces with consistent gloss, subtle molding seams or glaze variation, and clean color separation between parts."
+                },
+                {
+                    "id": "weathering_wear",
+                    "label": "Weathering & Wear",
+                    "note": "Plausible scratches, dirt, and aging.",
+                    "example": "Add wear where use and exposure would cause it, such as scratched edges, dirt in crevices, and faded paint; keep the weathering restrained so the original materials remain readable."
+                },
+                {
+                    "id": "flat_colors",
+                    "label": "Flat Colors",
+                    "note": "Clean solid colors per part, minimal texture.",
+                    "example": "Color each part with clean solid colors and minimal texture noise, using a limited, coherent palette that separates the main components clearly."
+                }
+            ]
+        },
+        {
+            "id": "style",
+            "label": "Style",
+            "items": [
+                {
+                    "id": "realistic_model",
+                    "label": "Realistic",
+                    "note": "True-to-life forms and materials.",
+                    "example": "Keep forms, proportions, and materials true to life, with realistic anatomy or construction, natural surface detail, and physically believable materials."
+                },
+                {
+                    "id": "stylized_model",
+                    "label": "Stylized",
+                    "note": "Exaggerated shapes with a cohesive art style.",
+                    "example": "Stylize the subject with exaggerated but deliberate shapes, simplified detail, and bold proportions, applying one cohesive art direction across every part."
+                },
+                {
+                    "id": "chibi_model",
+                    "label": "Chibi",
+                    "note": "Cute big-head, small-body proportions.",
+                    "example": "Use chibi proportions with an oversized head, a compact body, short limbs, and simplified hands; keep features rounded and the identity recognizable at a small scale."
+                },
+                {
+                    "id": "cartoon_model",
+                    "label": "Cartoon",
+                    "note": "Rounded, playful shapes with bold colors.",
+                    "example": "Give the model rounded, playful cartoon shapes, smooth surfaces, clear color blocks, and expressive but simple features suited to animation."
+                },
+                {
+                    "id": "low_poly_style",
+                    "label": "Low Poly",
+                    "note": "Faceted forms built from few flat polygons.",
+                    "example": "Build the subject from a small number of flat, clearly visible polygons with faceted shading, simplifying curves into planes while keeping the silhouette recognizable."
+                },
+                {
+                    "id": "voxel_style",
+                    "label": "Voxel",
+                    "note": "Built from uniform cubic blocks.",
+                    "example": "Construct the subject from uniform cubic voxels on a consistent grid, using stepped edges and solid block colors while keeping its main features recognizable."
+                },
+                {
+                    "id": "scifi_model",
+                    "label": "Sci-Fi",
+                    "note": "Futuristic panels, vents, and tech details.",
+                    "example": "Apply a futuristic design language with panel lines, vents, emissive strips, and functional tech details; keep the details consistent with the object's purpose."
+                },
+                {
+                    "id": "fantasy_model",
+                    "label": "Fantasy",
+                    "note": "Ornate, magical, or medieval-inspired design.",
+                    "example": "Apply a fantasy design language with ornate trims, engraved motifs, crafted materials, and subtle magical elements, keeping ornaments attached and in proportion to the base form."
+                }
+            ]
+        },
+        {
+            "id": "composition",
+            "label": "Intended Use",
+            "items": [
+                {
+                    "id": "game_ready",
+                    "label": "Game-Ready",
+                    "note": "Efficient asset for real-time engines.",
+                    "example": "Make the model suitable for real-time use, with efficient forms, details expressed through textures rather than tiny geometry, and a clean silhouette at gameplay distance."
+                },
+                {
+                    "id": "print_ready",
+                    "label": "3D Print Ready",
+                    "note": "Solid, closed shape with no fragile parts.",
+                    "example": "Make the model a solid, closed shape suitable for 3D printing, with a flat base, no floating parts, and thin elements thick enough to print without breaking."
+                },
+                {
+                    "id": "rig_friendly",
+                    "label": "Rig-Friendly",
+                    "note": "Clear joints that deform well when animated.",
+                    "example": "Keep joints such as shoulders, elbows, knees, and fingers clearly defined and free of clutter, with limbs separated from the body so the model deforms cleanly when rigged."
+                },
+                {
+                    "id": "hero_asset",
+                    "label": "Hero Asset",
+                    "note": "High-fidelity centerpiece seen up close.",
+                    "example": "Treat the model as a close-up centerpiece with high-fidelity forms, carefully crafted details, and finished surfaces on every side, including the back and underside."
+                },
+                {
+                    "id": "background_prop",
+                    "label": "Background Prop",
+                    "note": "Simple, readable asset for distant use.",
+                    "example": "Keep the model simple and readable at a distance, with strong primary shapes, minimal fine detail, and colors that sit quietly behind focal assets."
+                },
+                {
+                    "id": "modular_piece",
+                    "label": "Modular Piece",
+                    "note": "Repeatable part that tiles with matching pieces.",
+                    "example": "Design the model as a modular piece with straight, aligned connection edges and consistent dimensions so copies can snap together seamlessly."
+                },
+                {
+                    "id": "collectible_figure",
+                    "label": "Collectible Figure",
+                    "note": "Display figure with a pose and base.",
+                    "example": "Present the subject as a collectible display figure with an appealing pose, crisp sculpted detail, a clean paint finish, and a stable display base."
+                },
+                {
+                    "id": "product_model",
+                    "label": "Product Model",
+                    "note": "Accurate product form for visualization.",
+                    "example": "Model the specified product with accurate proportions, precise surfaces, clean part lines, and true materials so it is suitable for product visualization; do not invent logos or text."
+                }
+            ]
+        }
+    ]
+}

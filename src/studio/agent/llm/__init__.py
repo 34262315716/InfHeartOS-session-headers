@@ -1,0 +1,37 @@
+from .openai_client import (
+    AttachmentMaterializer,
+    AttachmentUnavailableError,
+    InlineAttachmentMaterializer,
+    LLMError,
+    LLMQuotaError,
+    OUTPUT_TOKEN_KEYS,
+    normalize_output_token_limit,
+    build_reasoning_extra_body,
+    preserves_reasoning_content,
+    cancel_active_stream,
+    read_local_data_url,
+    read_local_image_data_url,
+    stream_chat,
+    stream_responses,
+)
+from .stream_parser import ImageGenerationCall, StreamAccumulator, ToolCallDraft
+
+__all__ = [
+    "AttachmentMaterializer",
+    "AttachmentUnavailableError",
+    "InlineAttachmentMaterializer",
+    "LLMError",
+    "LLMQuotaError",
+    "OUTPUT_TOKEN_KEYS",
+    "normalize_output_token_limit",
+    "build_reasoning_extra_body",
+    "preserves_reasoning_content",
+    "cancel_active_stream",
+    "read_local_data_url",
+    "read_local_image_data_url",
+    "stream_chat",
+    "stream_responses",
+    "ImageGenerationCall",
+    "StreamAccumulator",
+    "ToolCallDraft",
+]

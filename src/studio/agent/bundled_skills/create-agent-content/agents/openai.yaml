@@ -1,0 +1,4 @@
+interface:
+  display_name: "Create Agent Content"
+  short_description: "Choose roles, commands, workflows, or teams"
+  default_prompt: "Use $create-agent-content to choose and create reusable Agent content."

@@ -1,0 +1,38 @@
+"""Object rail, in-place sampling and action-result copy shared by the four-language catalogs."""
+MESSAGES = (
+    # Results without a panel or conversation to open are reported in a toast.
+    ("Images saved: {count}", "已保存 {count} 张图像",
+     "{count} 枚の画像を保存しました", "이미지 {count}개를 저장했습니다"),
+    # The object rail's Local recognition button, its help and right-click menu.
+    ("Click or drag over part of the object to add it to the conversation", "点选或框选物体的一部分，加入对话",
+     "オブジェクトの一部をクリックまたはドラッグで選び、会話に追加します",
+     "오브젝트의 일부를 클릭하거나 드래그해 대화에 추가합니다"),
+    ("Right-click: discover, recognition settings, clear markers", "右键：自动发现、识别设置、清除标记",
+     "右クリック：自動検出、認識の設定、マーカーの消去", "우클릭: 자동 발견, 인식 설정, 마커 지우기"),
+    ("AI finds parts you can reference; usage is billed by the provider", "AI 找出可引用的部位，按用量计费",
+     "AI が参照できる部分を見つけます。料金は使用量に応じて発生します",
+     "AI가 참조할 수 있는 부분을 찾습니다. 사용량에 따라 요금이 발생합니다"),
+    ("Recognition settings…", "识别设置…", "認識の設定…", "인식 설정…"),
+    ("Open Settings → Smart recognition", "打开「设置 → 智能识别」",
+     "「設定 → スマート認識」を開きます", "'설정 → 스마트 인식'을 엽니다"),
+    ("Clear {count} markers on this object", "清除这个物体的 {count} 个标记",
+     "このオブジェクトのマーカー {count} 件を消去", "이 오브젝트의 마커 {count}개 지우기"),
+    ("Removes the markers; the toast offers Undo", "移除这些标记，可在随后的提示中撤销",
+     "マーカーを削除します。直後の通知から元に戻せます", "마커를 삭제합니다. 이어서 표시되는 알림에서 되돌릴 수 있습니다"),
+    ("Cleared {count} local markers", "已清除 {count} 个局部标记",
+     "ローカルマーカーを {count} 件消去しました", "로컬 마커 {count}개를 지웠습니다"),
+    # In-place sampling: the hint beside the rail and the pointer label.
+    ("Click a spot or drag to select", "点选一处，或拖动框选",
+     "1 か所をクリック、またはドラッグで範囲選択", "한 곳을 클릭하거나 드래그해 영역 선택"),
+    ("Shift: continuous", "Shift 连续", "Shift で連続", "Shift: 연속"),
+    ("Release to finish the selection", "松开完成框选", "離すと範囲選択が完了します", "놓으면 영역 선택이 끝납니다"),
+    ("Right-click cancels", "右键取消", "右クリックで取り消し", "우클릭으로 취소"),
+    ("Sampled {count}", "已取样 {count} 处", "{count} か所を取得済み", "{count}곳 샘플링함"),
+    ("Keep clicking, Esc finishes", "继续点选，Esc 完成", "続けてクリック、Esc で完了",
+     "계속 클릭하고 Esc로 마칩니다"),
+    ("Added to the conversation", "已加入对话", "会話に追加しました", "대화에 추가했습니다"),
+    ("Recognizing", "识别中", "認識中", "인식 중"),
+    ("Sample this spot", "取样", "ここを取得", "여기 샘플링"),
+    ("Select area", "框选", "範囲選択", "영역 선택"),
+    ("Reference “{label}”", "引用「{label}」", "「{label}」を参照", "'{label}' 참조"),
+)

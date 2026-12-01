@@ -1,0 +1,175 @@
+{
+  "schema": 1,
+  "kind": "command_set",
+  "id": "environment-design",
+  "name": "Environment Design",
+  "description": "Large-scale layout, terrain, route, landmark, and scatter commands.",
+  "icon": "commands/blockout_environment",
+  "translations": {
+    "zh_HANS": {
+      "name": "环境设计",
+      "description": "用于大尺度布局、地形、路线、地标和散布的指令。"
+    },
+    "ja_JP": {
+      "name": "環境デザイン",
+      "description": "大規模な配置、地形、経路、ランドマーク、散布のコマンド。"
+    },
+    "ko_KR": {
+      "name": "환경 디자인",
+      "description": "대규모 배치, 지형, 경로, 랜드마크, 분산 배치 명령입니다."
+    }
+  },
+  "commands": [
+    {
+      "id": "blockout-environment",
+      "name": "Block out environment",
+      "prompt": "Create a reversible environment blockout from the approved plan. Establish world bounds, major regions, height hierarchy, entrances, sightlines, scale references, and overview cameras before adding detail.",
+      "description": "Validate global spatial relationships with cheap proxies.",
+      "icon": "commands/blockout_environment",
+      "mode": "send",
+      "translations": {
+        "zh_HANS": {
+          "name": "环境白盒",
+          "prompt": "根据已批准计划创建可逆环境白盒。在添加细节前建立世界边界、主要区域、高度层级、入口、视线、比例参照和鸟瞰相机。",
+          "description": "用低成本代理验证全局空间关系。"
+        },
+        "ja_JP": {
+          "name": "環境のブロックアウト",
+          "description": "低コストの仮モデルで全体の空間関係を検証します。",
+          "prompt": "承認済みの計画に沿って、元に戻せる環境のブロックアウトを作成してください。細部を追加する前に、世界の範囲、主要領域、高さの階層、入口、視線、スケールの基準、俯瞰カメラを定めてください。"
+        },
+        "ko_KR": {
+          "name": "환경 블록아웃 제작",
+          "description": "간단한 프록시 모델로 전체 공간 관계를 검증합니다.",
+          "prompt": "승인된 계획에 따라 되돌릴 수 있는 환경 블록아웃을 만들어 주세요. 디테일을 추가하기 전에 월드 경계, 주요 영역, 높이의 위계, 입구, 시야, 크기 기준 및 전체를 살펴볼 카메라를 설정해 주세요."
+        }
+      }
+    },
+    {
+      "id": "shape-terrain",
+      "name": "Shape terrain",
+      "prompt": "Build or refine continuous terrain that supports the planned regions, roads, water, and building pads. Preserve editable procedural layers where practical and check slope, drainage, contact, and silhouette from key cameras.",
+      "description": "Create coherent terrain that supports later placement.",
+      "icon": "commands/shape_terrain",
+      "mode": "send",
+      "translations": {
+        "zh_HANS": {
+          "name": "塑造地形",
+          "prompt": "构建或优化连续地形，使其支持规划区域、道路、水体和建筑平台。尽可能保留可编辑程序层，并从关键镜头检查坡度、排水、接触和轮廓。",
+          "description": "创建支持后续放置的连贯地形。"
+        },
+        "ja_JP": {
+          "name": "地形を作成",
+          "description": "後の配置を支える連続した地形を作成します。",
+          "prompt": "計画した領域、道路、水域、建築用地を支える連続した地形を作成または調整してください。可能な範囲で編集可能なプロシージャル層を保ち、主要カメラから傾斜、排水、接触、シルエットを確認してください。"
+        },
+        "ko_KR": {
+          "name": "지형 제작",
+          "description": "이후 배치를 지원하는 연속된 지형을 만듭니다.",
+          "prompt": "계획한 영역, 도로, 수역, 건축 부지를 지원하는 연속된 지형을 제작하거나 다듬어 주세요. 가능한 경우 편집 가능한 절차적 레이어를 보존하고 주요 카메라에서 경사, 배수, 접촉, 실루엣을 확인해 주세요."
+        }
+      }
+    },
+    {
+      "id": "build-routes",
+      "name": "Build routes",
+      "prompt": "Create the planned roads, paths, rivers, or traversal corridors as editable curves or procedural systems. Verify connectivity, widths, grades, clearances, intersections, and entrances before decoration.",
+      "description": "Make circulation readable and technically passable.",
+      "icon": "commands/build_routes",
+      "mode": "send",
+      "translations": {
+        "zh_HANS": {
+          "name": "建立路线",
+          "prompt": "以可编辑曲线或程序系统创建规划道路、小径、河流或通行走廊。在装饰前验证连通性、宽度、坡度、净空、交叉口和入口。",
+          "description": "让流线清晰且在技术上可通行。"
+        },
+        "ja_JP": {
+          "name": "経路を作成",
+          "description": "動線を明確にし、技術的に通行できる状態にします。",
+          "prompt": "計画した道路、小道、河川、通行経路を、編集可能なカーブまたはプロシージャルシステムとして作成してください。装飾の前に、接続、幅、勾配、通行に必要な空間、交差点、入口を検証してください。"
+        },
+        "ko_KR": {
+          "name": "경로 제작",
+          "description": "동선을 명확히 하고 실제로 통행할 수 있게 만듭니다.",
+          "prompt": "계획한 도로, 산책로, 강, 이동 통로를 편집 가능한 커브나 절차적 시스템으로 만들어 주세요. 장식 전에 연결, 너비, 경사도, 여유 공간, 교차로, 입구를 검증해 주세요."
+        }
+      }
+    },
+    {
+      "id": "place-landmarks",
+      "name": "Place landmarks",
+      "prompt": "Place major landmarks and structural assets according to region, visibility, orientation, terrain contact, route access, and camera contribution. Keep sources separate from instances and record placement assumptions.",
+      "description": "Anchor composition and navigation with major assets.",
+      "icon": "commands/place_landmarks",
+      "mode": "send",
+      "translations": {
+        "zh_HANS": {
+          "name": "放置地标",
+          "prompt": "依据区域、可见性、朝向、地形接触、路线可达性和镜头贡献放置主要地标与结构资产。保持源资产与实例分离，并记录放置假设。",
+          "description": "用主要资产锚定构图与导航。"
+        },
+        "ja_JP": {
+          "name": "ランドマークを配置",
+          "description": "主要アセットを構図と移動の目印にします。",
+          "prompt": "領域、可視性、向き、地形との接触、経路からの到達性、カメラへの寄与を考慮して、主要ランドマークと構造物を配置してください。元アセットとインスタンスを分離し、配置に関する仮定を記録してください。"
+        },
+        "ko_KR": {
+          "name": "랜드마크 배치",
+          "description": "주요 에셋으로 구도와 이동의 기준을 만듭니다.",
+          "prompt": "영역, 가시성, 방향, 지형 접촉, 경로 접근성, 카메라 기여도를 고려해 주요 랜드마크와 구조 에셋을 배치해 주세요. 원본과 인스턴스를 분리하고 배치 가정을 기록해 주세요."
+        }
+      }
+    },
+    {
+      "id": "scatter-environment-assets",
+      "name": "Scatter environment assets",
+      "prompt": "Scatter approved repeated assets using deterministic seeds and terrain-aware masks for slope, height, density, spacing, road and water setbacks, and visibility. Prefer instances and keep manual art direction in a separate layer.",
+      "description": "Populate regions without destructive duplication.",
+      "icon": "commands/scatter_environment_assets",
+      "mode": "send",
+      "translations": {
+        "zh_HANS": {
+          "name": "散布环境资产",
+          "prompt": "使用确定性种子和地形感知蒙版散布已批准重复资产，考虑坡度、高度、密度、间距、道路与水体退距以及可见性。优先使用实例，并将手工艺术调整放在独立层。",
+          "description": "不通过破坏性复制填充区域。"
+        },
+        "ja_JP": {
+          "name": "環境アセットを散布",
+          "description": "破壊的な複製をせずに領域を埋めます。",
+          "prompt": "承認済みの反復アセットを、決定的なシードと地形を考慮したマスクで散布してください。傾斜、高さ、密度、間隔、道路や水域からの後退距離、可視性を考慮し、インスタンスを優先して手動の演出調整は別レイヤーに保持してください。"
+        },
+        "ko_KR": {
+          "name": "환경 에셋 분산 배치",
+          "description": "비파괴적인 복제로 영역을 채웁니다.",
+          "prompt": "승인된 반복 에셋을 재현 가능한 시드와 지형을 고려한 마스크로 분산 배치해 주세요. 마스크에는 경사, 높이, 밀도, 간격, 도로 및 수역과의 이격 거리, 가시성을 반영하세요. 인스턴스를 우선 사용하고 수동 아트 디렉션은 별도 레이어에 유지해 주세요."
+        }
+      }
+    },
+    {
+      "id": "audit-environment",
+      "name": "Audit environment",
+      "prompt": "Audit the environment for terrain gaps, floating or buried assets, collisions, blocked routes, scale anomalies, visible repetition, missing regions, excessive object cost, and camera readability. Report evidence and prioritize only the largest issues.",
+      "description": "Check spatial coherence and performance before refinement.",
+      "icon": "commands/audit_environment",
+      "skill_ref": "scene-health-check",
+      "mode": "send",
+      "translations": {
+        "zh_HANS": {
+          "name": "审查环境",
+          "prompt": "审查环境中的地形缺口、悬浮或埋入资产、碰撞、路线阻塞、尺度异常、可见重复、区域缺失、对象成本过高和镜头可读性。报告证据，并只优先处理最大问题。",
+          "description": "细化前检查空间连贯性和性能。"
+        },
+        "ja_JP": {
+          "name": "環境を監査",
+          "description": "細部の調整前に空間の整合性と性能を確認します。",
+          "prompt": "環境を監査し、地形の隙間、浮遊・埋没アセット、衝突、塞がれた経路、スケール異常、目立つ繰り返し、不足領域、過大なオブジェクト負荷、カメラからの見やすさを確認してください。根拠を報告し、大きな問題だけを優先してください。"
+        },
+        "ko_KR": {
+          "name": "환경 점검",
+          "description": "세부 작업 전에 공간 일관성과 성능을 확인합니다.",
+          "prompt": "지형의 틈, 떠 있거나 묻힌 에셋, 충돌, 막힌 경로, 비정상적인 크기, 눈에 띄는 반복, 누락된 영역, 과도한 오브젝트 리소스 사용량, 카메라에서 형태가 명확하게 보이는지를 점검해 주세요. 근거를 보고하고 가장 큰 문제만 우선순위로 지정해 주세요."
+        }
+      }
+    }
+  ]
+}

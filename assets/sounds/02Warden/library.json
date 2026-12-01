@@ -1,0 +1,50 @@
+{
+  // 注意：請勿缺失或刪除任何一行，否則會報錯
+  // Warning: Do not miss or delete any line of information, otherwise an error will occur
+  // 注意：いずれの行も欠落させないでください。欠落するとエラーが発生します
+  "library": {
+    // 音色库名称
+    // Sound library name
+    // 音色ライブラリ名
+    "name": {
+      "en": "Warden",
+      "zh-TW": "守望者·沃登",
+      "zh-CN": "守望者·沃登",
+      "ja": "終末守望 "
+    },
+    "version": "1.0.0",
+    "author": "ACGGIT",
+    "license": "CC-BY",
+    "website": "https://acggit.com/",
+    
+    // 缩略图将显示在音色面板
+    // Thumbnail will be displayed in the sound panel
+    // サムネイルは音色パネルに表示されます
+    "thumbnail": "thumbnails.webp",
+    
+    // 短描述显示在音色面板(16个字母或12个汉字)
+    // Short description displayed in the sound panel (max 16 letters or 12 Chinese characters)
+    // 音色パネルに表示される短い説明（英字16文字または漢字12文字以内）
+    "short_description": {
+      "en": "[EN]Tactical voice",
+      "zh-TW": "[EN]戰術風格",
+      "zh-CN": "[EN]战术风格",
+      "ja": "[EN]戦術ボイス"
+    },
+    
+    // 完整長描述（不會顯示在面板，可用於詳細介紹）
+    // Full long description (not displayed on the panel, for detailed introduction)
+    // 完全な長い説明（パネルには表示されません、詳細説明用）
+     "description": {
+      "en": "Warden is a tactical order maintenance AI unit, responsible for mission scheduling, resource management, supply control and operational alerts. Calm, rigorous, rhythmic voice tone, with mechanical cold texture and gentle feedback sense.",
+      "zh-TW": "Warden為守序型戰術AI執行單元，掌管任務調度、積分資源、補給管控與異常警示。語氣冷靜嚴謹，節奏感強，兼具機械質感與溫和回應特質。",
+      "zh-CN": "Warden是守序型战术AI执行单元，负责任务调度、积分资源管控、补给反馈与系统异常警告。声线冷静克制、指令感强烈，自带机甲叙事感，兼顾严肃告警与治愈补给提示。",
+      "ja": "Wardenは秩序維持型戦術AIユニット。任務管理、リソース制御、補給監視、エラー警告を担当。冷静で整ったリズムの機械音声が特徴。"
+    },
+    
+    // 用于语音分类
+    // Used for voice/language classification
+    // 音声分類用
+    "voice_language": "en"
+  }
+}

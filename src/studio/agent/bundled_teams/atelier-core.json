@@ -1,0 +1,49 @@
+{
+  "schema": 1,
+  "kind": "team",
+  "id": "atelier-core",
+  "name": "Atelier Core",
+  "description": "A compact planning, execution, and review team for unattended Blender tasks.",
+  "goal": "Turn an open brief into a verified Blender result.",
+  "translations": {
+    "zh_HANS": {
+      "name": "工作室核心团队",
+      "description": "面向无人值守 Blender 任务的精简规划、执行和审查团队。",
+      "goal": "将开放式简报转化为已验证的 Blender 结果。"
+    },
+    "ja_JP": {
+      "name": "アトリエコア",
+      "description": "無人で実行されるBlenderタスク向けに、計画・実行・レビューを担う小規模なチームです。",
+      "goal": "未整理の要望を、ロールチームで検証済みの Blender 成果物にします。"
+    },
+    "ko_KR": {
+      "name": "아틀리에 코어",
+      "description": "무인 Blender 작업을 위한 간결한 계획, 실행, 검토 팀입니다.",
+      "goal": "열린 요구 사항을 역할 팀으로 검증된 Blender 결과물로 만듭니다."
+    }
+  },
+  "coordination_mode": "sequential",
+  "members": [
+    {
+      "role_id": "brief-analyst",
+      "slot": "lead",
+      "stage_ids": [
+        "understand"
+      ]
+    },
+    {
+      "role_id": "scene-builder",
+      "slot": "worker",
+      "stage_ids": [
+        "execute"
+      ]
+    },
+    {
+      "role_id": "quality-reviewer",
+      "slot": "reviewer",
+      "stage_ids": [
+        "review"
+      ]
+    }
+  ]
+}

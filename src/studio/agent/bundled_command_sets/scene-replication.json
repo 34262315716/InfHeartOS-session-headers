@@ -1,0 +1,232 @@
+{
+  "schema": 1,
+  "kind": "command_set",
+  "id": "scene-replication",
+  "name": "Scene Replication",
+  "description": "Reference-first commands for generating a scene image, splitting elements, creating Tripo assets, and matching the final composition.",
+  "icon": "commands/create_reference_board",
+  "translations": {
+    "zh_HANS": {
+      "name": "名场面复刻",
+      "description": "以参考为核心生成场景图、拆分元素、创建 Tripo 资产并匹配最终构图的指令。"
+    },
+    "ja_JP": {
+      "name": "名場面の再現",
+      "description": "場面画像の生成、要素分解、Tripo アセット作成、最終構図の一致を行う参考主導のコマンド。"
+    },
+    "ko_KR": {
+      "name": "장면 재현",
+      "description": "장면 이미지 생성, 요소 분해, Tripo 에셋 제작, 최종 구도 일치를 위한 참고 자료 중심 명령입니다."
+    }
+  },
+  "commands": [
+    {
+      "id": "interpret-recreation-brief",
+      "name": "Interpret recreation brief",
+      "prompt": "Interpret the user's memorable-scene recreation request. Identify the moment, must-match subjects and relationships, reference availability, camera and lens feel, depth layers, lighting, palette, scale assumptions, target output, and acceptance checks. Do not modify Blender yet.",
+      "description": "Turn the request into a bounded visual recreation contract.",
+      "icon": "commands/define_scene_brief",
+      "skill_ref": "scene-replication",
+      "mode": "send",
+      "translations": {
+        "zh_HANS": {
+          "name": "解读复刻需求",
+          "prompt": "解读用户的名场面复刻需求。明确场面时刻、必须匹配的主体与关系、现有参考、相机与镜头感觉、深度层、灯光、色板、尺度假设、目标输出和验收标准。暂不修改 Blender。",
+          "description": "将需求转化为边界明确的视觉复刻契约。"
+        },
+        "ja_JP": {
+          "name": "再現要件を解釈",
+          "description": "要望を境界の明確な視覚再現仕様にします。",
+          "prompt": "ユーザーの名場面再現依頼を解釈してください。場面の瞬間、必ず一致させる対象と関係、参考の有無、カメラとレンズの印象、奥行き層、照明、配色、スケールの前提、目標出力、受け入れ確認を特定してください。まだ Blender は変更しないでください。"
+        },
+        "ko_KR": {
+          "name": "재현 요구 해석",
+          "description": "요청을 범위가 명확한 시각 재현 명세로 바꿉니다.",
+          "prompt": "사용자의 기억에 남는 장면 재현 요청을 해석해 주세요. 재현할 순간, 반드시 일치해야 하는 대상과 관계, 참고 자료의 유무, 카메라와 렌즈의 느낌, 깊이 레이어, 조명, 팔레트, 크기에 대한 가정, 목표 출력 및 검수 기준을 파악해 주세요. 아직 Blender는 수정하지 마세요."
+        }
+      }
+    },
+    {
+      "id": "generate-scene-image",
+      "name": "Generate scene image",
+      "prompt": "Use the registered generate_image tool to create the scene reference from the approved recreation brief when no adequate user reference exists. Compose the image for layout fidelity: camera angle, subject positions, depth layers, lighting direction, and visible environment. Preserve the result and report the generation task.",
+      "description": "Create or select the 2D scene target before modeling.",
+      "icon": "commands/create_reference_board",
+      "skill_ref": "scene-replication",
+      "mode": "send",
+      "translations": {
+        "zh_HANS": {
+          "name": "生成场景图",
+          "prompt": "当用户没有足够参考时，使用已注册的 generate_image 工具根据已批准复刻需求生成场景参考图。优先保证布局：相机角度、主体位置、深度层、光照方向和可见环境。保留结果并报告生成任务。",
+          "description": "在建模前创建或选定二维场景目标。"
+        },
+        "ja_JP": {
+          "name": "場面画像を生成",
+          "description": "モデリングの前に 2D の場面目標を作成または選択します。",
+          "prompt": "十分なユーザー参考がない場合は、承認済みの再現要件に基づき、登録済み generate_image ツールで場面参考を作成してください。レイアウトの忠実度を優先し、カメラ角度、対象の位置、奥行き層、照明方向、見える環境を構成してください。結果を保持して生成タスクを報告してください。"
+        },
+        "ko_KR": {
+          "name": "장면 이미지 생성",
+          "description": "모델링 전에 2D 장면 목표를 만들거나 선택합니다.",
+          "prompt": "사용자 참고 자료가 충분하지 않으면 승인된 재현 요구를 바탕으로 등록된 generate_image 도구를 사용해 장면 참고 이미지를 만들어 주세요. 배치 충실도를 우선해 카메라 각도, 대상 위치, 깊이 레이어, 조명 방향, 보이는 환경을 구성해 주세요. 결과를 보존하고 생성 작업을 보고해 주세요."
+        }
+      }
+    },
+    {
+      "id": "split-scene-elements",
+      "name": "Split visible elements",
+      "prompt": "Split the approved scene image into a prioritized catalog of visible elements. Separate hero subjects, structures, props, vegetation, vehicles, and background anchors; record one image crop per required asset, screen-space bounds, depth layer, intended scale, occlusion, priority, and source image.",
+      "description": "Define the individual image references required for 3D generation.",
+      "icon": "commands/split_scene_elements",
+      "skill_ref": "scene-replication",
+      "mode": "send",
+      "translations": {
+        "zh_HANS": {
+          "name": "拆分可见元素",
+          "prompt": "将已批准场景图拆分为有优先级的可见元素目录。区分主视觉主体、结构、道具、植被、载具和背景锚点；为每个所需资产记录一张独立图像裁切、屏幕范围、深度层、目标尺度、遮挡、优先级和来源图。",
+          "description": "定义图生 3D 所需的单元素图像参考。"
+        },
+        "ja_JP": {
+          "name": "表示要素を分解",
+          "description": "3D 生成に必要な個別の参考画像を定義します。",
+          "prompt": "承認済みの場面画像を、優先順位付きの表示要素カタログに分解してください。主役、構造物、小道具、植生、乗り物、背景の目印を分け、必要なアセットごとに独立した画像切り抜き、画面上の範囲、奥行き層、想定スケール、遮蔽、優先度、元画像を記録してください。"
+        },
+        "ko_KR": {
+          "name": "보이는 요소 분해",
+          "description": "3D 생성에 필요한 개별 참조 이미지를 정의합니다.",
+          "prompt": "승인된 장면 이미지를 우선순위가 있는 보이는 요소 목록으로 분해해 주세요. 주역 대상, 구조물, 소품, 식생, 탈것, 배경 기준물을 구분하고 필요한 에셋마다 개별 이미지 크롭, 화면상 경계, 깊이 레이어, 의도한 크기, 가림, 우선순위, 원본 이미지를 기록해 주세요."
+        }
+      }
+    },
+    {
+      "id": "prepare-element-images",
+      "name": "Prepare element images",
+      "prompt": "Create or refine one usable reference image per approved element. Keep the object complete where possible, use a consistent view and scale cue, remove distracting unrelated objects, and preserve the crop-to-scene mapping. Do not merge multiple independent assets into one crop.",
+      "description": "Make clean per-element inputs for Tripo.",
+      "icon": "commands/create_reference_board",
+      "skill_ref": "scene-replication",
+      "mode": "send",
+      "translations": {
+        "zh_HANS": {
+          "name": "准备元素图像",
+          "prompt": "为每个已批准元素创建或优化一张可用参考图。尽可能保留完整物体，使用一致视角和尺度参照，移除无关干扰，并保留裁切到场景的映射。不要把多个独立资产合并在一张裁切图中。",
+          "description": "为 Tripo 准备干净的单元素输入。"
+        },
+        "ja_JP": {
+          "name": "要素画像を準備",
+          "description": "Tripo 用に整った要素ごとの入力画像を作成します。",
+          "prompt": "承認済みの各要素について、利用可能な参考画像を 1 枚ずつ作成または調整してください。可能な限り対象全体を残し、視点とスケールの手掛かりをそろえ、無関係な物を除き、切り抜きと場面の対応を保ってください。独立した複数アセットを 1 枚にまとめないでください。"
+        },
+        "ko_KR": {
+          "name": "요소 이미지 준비",
+          "description": "Tripo용으로 깔끔한 개별 요소 입력을 만듭니다.",
+          "prompt": "승인된 각 요소마다 사용할 수 있는 참고 이미지를 하나씩 만들거나 다듬어 주세요. 가능한 한 대상을 온전히 유지하고 시점과 크기 단서를 일관되게 맞추며 무관한 대상을 제거하고 크롭과 장면의 대응 관계를 보존해 주세요. 서로 독립적인 여러 에셋을 한 크롭에 합치지 마세요."
+        }
+      }
+    },
+    {
+      "id": "generate-tripo-assets",
+      "name": "Generate Tripo assets",
+      "prompt": "Use generate_model for each approved visible element that has a usable reference image. Prefer the Tripo image-to-3D model, submit a bounded batch, verify one representative import before continuing, preserve task IDs and crop provenance, and report any failed or deferred element. Do not replace visible assets with basic primitives.",
+      "description": "Convert the element image set into traceable Tripo models.",
+      "icon": "commands/generate_scene_assets",
+      "skill_ref": "scene-replication",
+      "mode": "send",
+      "translations": {
+        "zh_HANS": {
+          "name": "生成 Tripo 资产",
+          "prompt": "为每个拥有可用参考图的已批准可见元素使用 generate_model。优先选择 Tripo 图生 3D 模型，提交有边界的批次，先验证一个代表性导入再继续，保留任务编号和裁切来源，并报告失败或延后的元素。不要用基本体替代可见资产。",
+          "description": "将元素图集转换为可追溯的 Tripo 模型。"
+        },
+        "ja_JP": {
+          "name": "Tripo アセットを生成",
+          "description": "要素画像を追跡可能な Tripo モデルに変換します。",
+          "prompt": "使用可能な参考画像がある承認済み表示要素ごとに generate_model を使ってください。画像から3Dモデルを生成するTripoのモデルを優先して使用し、上限を定めたバッチを送信してください。続行前に代表的な 1 件の読み込みを検証し、タスク ID と切り抜きの出典を保持し、失敗または保留した要素を報告してください。表示アセットを基本プリミティブで置き換えないでください。"
+        },
+        "ko_KR": {
+          "name": "Tripo 에셋 생성",
+          "description": "요소 이미지를 추적 가능한 Tripo 모델로 변환합니다.",
+          "prompt": "사용 가능한 참조 이미지가 있는, 승인된 각 가시 요소에 generate_model을 사용해 주세요. Tripo 이미지 기반 3D 생성 모델을 우선 사용하고 규모가 제한된 배치를 제출하세요. 계속하기 전에 대표 항목 하나를 가져와 검증하고 작업 ID와 크롭 출처를 보존하며 실패하거나 보류된 요소를 보고해 주세요. 보이는 에셋을 기본 프리미티브로 대체하지 마세요."
+        }
+      }
+    },
+    {
+      "id": "load-tripo-assets",
+      "name": "Load Tripo assets",
+      "prompt": "Load only successful approved Tripo model task IDs through InfHeartOS's native asset loader. Reuse already linked task assets, preserve source metadata, verify the output file and object type, and report imported versus reused assets before placement.",
+      "description": "Import successful model outputs without losing provenance.",
+      "icon": "commands/load_generated_assets",
+      "skill_ref": "ai-studio-asset-loader",
+      "mode": "send",
+      "translations": {
+        "zh_HANS": {
+          "name": "载入 Tripo 资产",
+          "prompt": "仅通过 InfHeartOS 原生资产载入器载入已批准且成功的 Tripo 模型任务编号。复用已关联任务资产，保留来源元数据，验证输出文件和对象类型，并在摆放前报告导入与复用资产。",
+          "description": "导入成功模型，同时保留完整来源信息。"
+        },
+        "ja_JP": {
+          "name": "Tripo アセットを読み込む",
+          "description": "出典を失わず成功したモデル出力を読み込みます。",
+          "prompt": "InfHeartOSのネイティブアセット読み込み機能を使い、承認済みで正常に完了したTripoモデル生成タスクのIDを指定して、その出力モデルのみを読み込んでください。すでに関連付けられたタスクアセットを再利用し、出典メタデータを保持し、出力ファイルとオブジェクト種別を検証し、配置前に新規に読み込んだアセットと再利用したアセットを分けて報告してください。"
+        },
+        "ko_KR": {
+          "name": "Tripo 에셋 불러오기",
+          "description": "출처를 보존하며 성공한 모델 결과를 가져옵니다.",
+          "prompt": "InfHeartOS의 기본 에셋 불러오기 기능으로 승인되어 성공한 Tripo 모델 작업 ID만 불러와 주세요. 이미 연결된 작업 에셋은 재사용하고 출처 메타데이터를 보존하며 출력 파일과 오브젝트 유형을 확인하고 배치 전에 신규 가져오기와 재사용을 구분해 보고해 주세요."
+        }
+      }
+    },
+    {
+      "id": "place-assets-to-reference",
+      "name": "Match reference placement",
+      "prompt": "Build an isolated replica collection, match the reference camera first, then solve scale, screen-space position, depth ordering, orientation, ground contact, overlap, and silhouette for each imported Tripo asset. Keep source assets separate from instances. Use primitives only for invisible guides or temporary proxies and report every fallback.",
+      "description": "Reconstruct composition from camera to individual asset placement.",
+      "icon": "commands/assemble_scene",
+      "skill_ref": "scene-replication",
+      "mode": "send",
+      "translations": {
+        "zh_HANS": {
+          "name": "按参考摆放资产",
+          "prompt": "创建隔离的复刻集合，先匹配参考相机，再为每个导入的 Tripo 资产求解尺度、屏幕位置、深度顺序、朝向、地面接触、遮挡和轮廓。保持源资产与实例分离。基本体只可用于不可见引导或临时代理，并报告每次回退。",
+          "description": "从相机到单个资产重建场景构图。"
+        },
+        "ja_JP": {
+          "name": "参考に合わせて配置",
+          "description": "カメラから個別アセットまで構図を再現します。",
+          "prompt": "隔離された再現用コレクションを作成し、最初に参考カメラを合わせてください。次に読み込んだ各 Tripo アセットのスケール、画面位置、奥行き順、向き、地面との接触、重なり、輪郭を調整してください。元アセットとインスタンスを分けてください。プリミティブは見えないガイドまたは一時的な仮モデルに限り、代替を使うたびに報告してください。"
+        },
+        "ko_KR": {
+          "name": "참고에 맞춰 배치",
+          "description": "카메라부터 개별 에셋까지 구도를 재구성합니다.",
+          "prompt": "독립된 재현 컬렉션을 만들고 먼저 참고 카메라를 맞춰 주세요. 그런 다음 가져온 각 Tripo 에셋의 크기, 화면 위치, 깊이 순서, 방향, 바닥 접촉, 겹침, 실루엣을 조정해 주세요. 원본 에셋과 인스턴스를 분리해 주세요. 프리미티브는 보이지 않는 가이드나 임시 대체 모델에만 사용하고 모든 대체 사용을 보고해 주세요."
+        }
+      }
+    },
+    {
+      "id": "compare-and-validate",
+      "name": "Compare and validate",
+      "prompt": "Render a low-cost comparison from the matched reference camera and an inspection view. Check screen-space composition, subject hierarchy, occlusion, silhouette, scale, contact, lighting direction, material readability, Tripo provenance, editability, and remaining deviations. Apply only evidence-backed corrections and report unresolved gaps.",
+      "description": "Close the recreation loop with visual and structural evidence.",
+      "icon": "commands/validate_scene",
+      "skill_ref": "scene-replication",
+      "mode": "send",
+      "translations": {
+        "zh_HANS": {
+          "name": "对比并验收",
+          "prompt": "从匹配后的参考相机和一个检查视角渲染低成本对比图。检查屏幕构图、主体层级、遮挡、轮廓、尺度、接触、光照方向、材质可读性、Tripo 来源、可编辑性和剩余偏差。只应用证据支持的修正，并报告未解决缺口。",
+          "description": "用视觉和结构证据闭合复刻流程。"
+        },
+        "ja_JP": {
+          "name": "比較して検証",
+          "description": "視覚と構造の根拠で再現工程を完了します。",
+          "prompt": "一致させた参考カメラと確認用視点から、低コストの比較画像をレンダリングしてください。画面構図、対象の階層、遮蔽、輪郭、スケール、接触、照明方向、マテリアルの見やすさ、Tripo の出典、編集可能性、残る差を確認してください。根拠のある修正だけを行い、解消していない差を報告してください。"
+        },
+        "ko_KR": {
+          "name": "비교 및 검증",
+          "description": "시각 및 구조 근거로 재현 과정을 마무리합니다.",
+          "prompt": "일치시킨 참고 카메라와 점검 시점에서 저비용 비교 이미지를 렌더링해 주세요. 화면 구도, 대상 계층, 가림, 실루엣, 크기, 접촉, 조명 방향, 재질 가독성, Tripo 출처, 편집 가능성, 남은 차이를 확인해 주세요. 근거가 있는 수정만 적용하고 해결되지 않은 차이는 보고해 주세요."
+        }
+      }
+    }
+  ]
+}

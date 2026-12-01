@@ -1,0 +1,52 @@
+{
+  "license": "OFL-1.1",
+  "source": "Official Google Fonts static TrueType delivery, subset by tools/build_regional_fonts.py; upstream hashes are recorded per file.",
+  "css_url": "https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@500;700&family=Noto+Sans+KR:wght@500;700",
+  "fonts": [
+    {
+      "file": "NotoSansJP-Medium.ttf",
+      "url": "https://fonts.gstatic.com/s/notosansjp/v57/-F6jfjtqLzI2JPCgQBnw7HFyzSD-AsregP8VFCMj75s.ttf",
+      "weight": 500,
+      "upstream_size_bytes": 5700140,
+      "upstream_sha256": "204d7384924216356f64dd3a9d17368fffe36d29553120b4d65af0655ba8e148",
+      "size_bytes": 2932036,
+      "sha256": "e93101251d2cd6859c4cd0dcdbb726b3a7e398ac2f3430a0b051112ba1f8814a",
+      "unicode_codepoint_count": 9998
+    },
+    {
+      "file": "NotoSansJP-Bold.ttf",
+      "url": "https://fonts.gstatic.com/s/notosansjp/v57/-F6jfjtqLzI2JPCgQBnw7HFyzSD-AsregP8VFPYk75s.ttf",
+      "weight": 700,
+      "upstream_size_bytes": 5698616,
+      "upstream_sha256": "59bb5d2915bba3a256950116e7a48a810bd8cde63793d5111b9e5726eec1e799",
+      "size_bytes": 2933300,
+      "sha256": "7b0252e98182e577d97f2cba39ac05360b5438f1123db3d31606322808109294",
+      "unicode_codepoint_count": 9998
+    },
+    {
+      "file": "NotoSansKR-Medium.ttf",
+      "url": "https://fonts.gstatic.com/s/notosanskr/v40/PbyxFmXiEBPT4ITbgNA5Cgms3VYcOA-vvnIzztgyeLQ.ttf",
+      "weight": 500,
+      "upstream_size_bytes": 6168284,
+      "upstream_sha256": "19681f357cdd490191a8eedb5fa824b99979d039143966ed73f4aab1dc1385d1",
+      "size_bytes": 3464664,
+      "sha256": "fcb11d66cfed527f3554524385f29a906af50f4decd3432291839cb7fcae4b58",
+      "unicode_codepoint_count": 14824
+    },
+    {
+      "file": "NotoSansKR-Bold.ttf",
+      "url": "https://fonts.gstatic.com/s/notosanskr/v40/PbyxFmXiEBPT4ITbgNA5Cgms3VYcOA-vvnIzzg01eLQ.ttf",
+      "weight": 700,
+      "upstream_size_bytes": 6168800,
+      "upstream_sha256": "7c81aeacbc15d1a18de6928dddf66cf272fa1dcc401715cfd8325def9390533f",
+      "size_bytes": 3467932,
+      "sha256": "1c5978b5af4b008a6091bceaf5a1e66ace380f04f12460a233a7d13e42b42bbb",
+      "unicode_codepoint_count": 14824
+    }
+  ],
+  "modification": {
+    "tool": "fonttools 4.60.2",
+    "operation": "Keep every code point except Han ideographs present in InfHeart Sans SC; JP faces also keep all JIS X 0208 kanji. Outlines, metrics, names and layout features of the kept glyphs are unchanged.",
+    "sc_reference": "InfHeartSansSC-Medium.ttf"
+  }
+}

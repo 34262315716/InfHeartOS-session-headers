@@ -1,0 +1,17 @@
+{
+  "studio": {
+    "source": "Blender 5.2 studiolights/world/studio.exr",
+    "source_sha256": "c36c7fd390b2cdf8693360cf3662cb1d710c95fa799d9f822f42997167839b56",
+    "output_sha256": "fe2693646dadf77834cb37fc82cabc56a95793832fb730f24f2cfa35242c37ef"
+  },
+  "interior": {
+    "source": "Blender 5.2 studiolights/world/interior.exr",
+    "source_sha256": "e945ff5c1ddd7a3aaf05e9fb5c3bc9cb93c5518414febd44ed2c394e013f0cbd",
+    "output_sha256": "e5e2a62002a04111bcca29e2548f50f993c3fdc296f7aaed1cb98024d39e51b0"
+  },
+  "courtyard": {
+    "source": "Blender 5.2 studiolights/world/courtyard.exr",
+    "source_sha256": "6690b47725965531559380121e6878373eb599655e35fefd109a4bd0911366f3",
+    "output_sha256": "584f9c87dd1b7958d905b816bbde0a51fae15c31f5770234375c7878c4606caa"
+  }
+}

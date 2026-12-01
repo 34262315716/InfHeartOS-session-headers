@@ -1,0 +1,28 @@
+"""Card drop navigation, direct confirmation and cost presentation."""
+
+MESSAGES = (
+    ("Quick drop execution", "快捷模式：拖放即执行"),
+    ("Quick mode executes a quoted drop within your limit.", "快捷模式会在报价不超过额度时直接执行投放。"),
+    ("Conservative mode opens confirmation immediately after dropping.", "保守模式会在松手后直接显示确认，无需打开任务列表。"),
+    ("Local · 0 credits", "本地 · 0 积分"),
+    ("Quoted {credits} credits", "预计扣除 {credits} 积分"),
+    ("Est. {credits} credits", "预估 {credits} 积分"),
+    ("Estimating cost…", "正在预估消耗…"),
+    ("Usage-based cost", "按用量计费"),
+    ("Price unavailable", "暂无报价"),
+    ("Choose settings to estimate", "选定规格后估算"),
+    ("Default settings estimate; the drop quote uses the actual inputs.", "此为默认规格预估，投放后会按实际输入核算。"),
+    ("Batch total for {count} casts", "共 {count} 次执行的总消耗"),
+    ("Release to use in {panel}", "松手应用到{panel}"),
+    ("Hold to open this panel", "悬停展开此面板"),
+    ("Already used: {credits} credits", "已消耗 {credits} 积分"),
+    ("{count} cards awaiting review", "有 {count} 张卡等待确认"),
+    ("Task details", "任务详情"),
+    ("This card variant does not match its base action", "此卡牌变体与基础行动不匹配"),
+    ("This card contains an unsafe generation parameter", "此卡牌包含不允许保存的生成参数"),
+    ("This action does not accept extra instructions", "此行动不支持追加指令"),
+    ("A card parameter is not supported by the selected model", "所选模型不支持卡牌中的参数值"),
+    ("A card parameter has the wrong value type", "卡牌参数的数值类型有误"),
+    ("A card parameter is outside the model limits", "卡牌参数超出了模型允许范围"),
+    ("The selected models do not support every saved card parameter", "所选模型无法支持卡牌保存的全部参数"),
+)

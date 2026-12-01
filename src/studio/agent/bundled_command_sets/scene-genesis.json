@@ -1,0 +1,200 @@
+{
+  "schema": 1,
+  "kind": "command_set",
+  "id": "scene-genesis",
+  "name": "Scene Genesis",
+  "description": "Idea-to-scene commands for references, Tripo assets, assembly, and validation.",
+  "icon": "commands/define_scene_brief",
+  "translations": {
+    "zh_HANS": {
+      "name": "场景创作",
+      "description": "从想法到参考、Tripo 资产、搭建和验收的场景指令。"
+    },
+    "ja_JP": {
+      "name": "シーン創作",
+      "description": "アイデアからシーンを作るための、参考、Tripo アセット、組み立て、検証を含むコマンド。"
+    },
+    "ko_KR": {
+      "name": "장면 창작",
+      "description": "참고 자료, Tripo 에셋, 조립, 검증을 포함해 아이디어를 장면으로 만드는 명령입니다."
+    }
+  },
+  "commands": [
+    {
+      "id": "define-scene-brief",
+      "name": "Define scene brief",
+      "prompt": "Turn the user's idea and references into a scene brief covering purpose, scale, regions, landmarks, visual language, camera needs, technical target, and acceptance checks. Inspect the existing Blender scene first and list assumptions explicitly.",
+      "description": "Create a concrete scene contract before generation.",
+      "icon": "commands/define_scene_brief",
+      "mode": "send",
+      "translations": {
+        "zh_HANS": {
+          "name": "定义场景需求",
+          "prompt": "将用户想法和参考整理为场景需求，覆盖用途、尺度、区域、地标、视觉语言、镜头需求、技术目标和验收标准。先检查现有 Blender 场景，并明确列出假设。",
+          "description": "生成前建立具体场景契约。"
+        },
+        "ja_JP": {
+          "name": "シーン要望を定義",
+          "description": "生成前に具体的なシーン制作要件をまとめます。",
+          "prompt": "ユーザーのアイデアと参考を、用途、スケール、領域、ランドマーク、視覚表現、カメラ要件、技術目標、受け入れ基準を含むシーン要望にまとめてください。まず既存の Blender シーンを確認し、仮定を明示してください。"
+        },
+        "ko_KR": {
+          "name": "장면 요구 사항 정의",
+          "description": "생성 전에 구체적인 장면 제작 명세를 만듭니다.",
+          "prompt": "사용자 아이디어와 참고 자료를 용도, 크기, 영역, 랜드마크, 시각 언어, 카메라 요구, 기술 목표, 검수 기준을 포함하는 장면 요구서로 정리해 주세요. 먼저 기존 Blender 장면을 확인하고 가정을 명시해 주세요."
+        }
+      }
+    },
+    {
+      "id": "create-reference-board",
+      "name": "Create reference board",
+      "prompt": "Assess whether the supplied references are sufficient. Reuse them when possible; otherwise propose and, after the normal generation approval, create a clear scene reference image that exposes layout, scale, major assets, lighting direction, and style rather than only atmosphere.",
+      "description": "Prepare a usable visual target for scene production.",
+      "icon": "commands/create_reference_board",
+      "mode": "send",
+      "translations": {
+        "zh_HANS": {
+          "name": "创建场景参考",
+          "prompt": "判断现有参考是否足够。能复用时优先复用；不足时先提出方案，并在正常生成授权后创建清晰的场景参考图，明确布局、尺度、主要资产、光照方向和风格，而不只是氛围。",
+          "description": "为场景制作准备可执行的视觉目标。"
+        },
+        "ja_JP": {
+          "name": "ビジュアルリファレンスを作成",
+          "description": "シーン制作に使える視覚目標を準備します。",
+          "prompt": "提示された参考が十分か評価してください。可能なら再利用し、不十分な場合は提案してください。通常の生成承認を得た後、雰囲気だけでなくレイアウト、スケール、主要アセット、照明方向、スタイルが分かる明確なシーン参考画像を作成してください。"
+        },
+        "ko_KR": {
+          "name": "참고 자료 보드 만들기",
+          "description": "장면 제작에 사용할 시각 목표를 준비합니다.",
+          "prompt": "제공된 참고 자료가 충분한지 평가해 주세요. 가능하면 재사용하고, 부족하면 제안한 다음 일반 생성 승인 절차를 거쳐 분위기만이 아니라 배치, 크기, 주요 에셋, 조명 방향, 스타일이 드러나는 명확한 장면 참고 이미지를 만들어 주세요."
+        }
+      }
+    },
+    {
+      "id": "split-scene-elements",
+      "name": "Split scene elements",
+      "prompt": "Break the approved scene into terrain, structural, hero, repeated, vegetation, prop, decal, and effect assets. For each item record size, count, priority, source strategy, reference crop, reuse plan, and whether Tripo generation is justified. Set a generation budget before submitting jobs.",
+      "description": "Build an asset catalog with reuse and generation decisions.",
+      "icon": "commands/split_scene_elements",
+      "mode": "send",
+      "translations": {
+        "zh_HANS": {
+          "name": "拆分场景元素",
+          "prompt": "将已确认场景拆分为地形、结构、主视觉、重复物、植被、道具、贴花和特效资产。为每项记录尺寸、数量、优先级、来源策略、参考裁切、复用方案，以及是否值得用 Tripo 生成。提交任务前先设定生成预算。",
+          "description": "建立包含复用与生成决策的资产目录。"
+        },
+        "ja_JP": {
+          "name": "シーン要素を分割",
+          "description": "再利用と生成の判断を含むアセット一覧を作ります。",
+          "prompt": "承認済みシーンを、地形、構造物、主役、反復物、植生、小道具、デカール、エフェクトに分けてください。各項目にサイズ、数、優先度、入手方法、参考の切り出し、再利用計画、Tripo 生成の妥当性を記録してください。ジョブを送信する前に生成予算を定めてください。"
+        },
+        "ko_KR": {
+          "name": "장면 요소 분해",
+          "description": "재사용과 생성 판단을 포함한 에셋 목록을 만듭니다.",
+          "prompt": "승인된 장면을 지형, 구조물, 주역, 반복 요소, 식생, 소품, 데칼, 효과 에셋으로 나눠 주세요. 각 항목의 크기, 수량, 우선순위, 소스 전략, 참고 이미지 크롭, 재사용 계획, Tripo 생성의 타당성을 기록해 주세요. 작업을 제출하기 전에 생성 예산을 정해 주세요."
+        }
+      }
+    },
+    {
+      "id": "generate-scene-assets",
+      "name": "Generate scene assets",
+      "prompt": "Generate only the approved unique scene assets through InfHeartOS's Tripo model tools. Use suitable image references, submit bounded jobs, monitor task status, preserve task IDs and provenance, and never report an asset as available before the generation task succeeds.",
+      "description": "Submit and track approved image-to-3D assets.",
+      "icon": "commands/generate_scene_assets",
+      "mode": "send",
+      "translations": {
+        "zh_HANS": {
+          "name": "生成场景资产",
+          "prompt": "仅通过 InfHeartOS 的 Tripo 模型工具生成已批准的独特场景资产。使用合适图像参考，提交有边界的任务，跟踪任务状态，保留任务编号和来源；在任务成功前不得声称资产可用。",
+          "description": "提交并跟踪已批准的图生 3D 资产。"
+        },
+        "ja_JP": {
+          "name": "シーンアセットを生成",
+          "description": "承認済みアセットについて、画像から3Dモデルを生成するタスクを送信し、その進捗を追跡します。",
+          "prompt": "InfHeartOS の Tripo モデルツールで承認済みの固有シーンアセットだけを生成してください。適切な画像参考を使い、上限を定めたジョブを送信し、タスク状態を監視し、タスク ID と出典を保持し、生成タスクが成功する前にアセットを利用可能と報告しないでください。"
+        },
+        "ko_KR": {
+          "name": "장면 에셋 생성",
+          "description": "승인된 이미지 기반 3D 에셋을 제출하고 추적합니다.",
+          "prompt": "InfHeartOS의 Tripo 모델 도구로 승인된 고유 장면 에셋만 생성해 주세요. 적절한 참조 이미지를 사용하고 범위가 정해진 작업을 제출하세요. 작업 상태를 확인하고 작업 ID와 출처를 보존하며, 생성 작업이 성공하기 전에는 에셋을 사용할 수 있다고 보고하지 마세요."
+        }
+      }
+    },
+    {
+      "id": "load-generated-assets",
+      "name": "Load generated assets",
+      "prompt": "Load the approved successful 3D generation task numbers into the scene using InfHeartOS's native model import path. Reuse already linked task assets, keep provenance properties, normalize scale only when justified, and report imported versus reused items.",
+      "description": "Bring successful generated assets into Blender with provenance.",
+      "icon": "commands/load_generated_assets",
+      "skill_ref": "ai-studio-asset-loader",
+      "mode": "send",
+      "translations": {
+        "zh_HANS": {
+          "name": "载入生成资产",
+          "prompt": "使用 InfHeartOS 原生模型导入路径，将已批准且成功的 3D 生成任务编号载入场景。复用已关联任务资产，保留来源属性，仅在有依据时统一尺度，并报告导入或复用结果。",
+          "description": "携带来源信息把成功生成的资产载入 Blender。"
+        },
+        "ja_JP": {
+          "name": "生成アセットを読み込む",
+          "description": "出典を保持しながら成功した生成物を Blender に取り込みます。",
+          "prompt": "InfHeartOSのネイティブモデル読み込み機能を使い、承認済みで正常に完了した3D生成タスクの番号を指定して、生成されたモデルをシーンに読み込んでください。すでにリンク済みのタスクアセットを再利用し、出典プロパティを保持し、根拠がある場合だけスケールを正規化し、新規に読み込んだ項目と再利用した項目を分けて報告してください。"
+        },
+        "ko_KR": {
+          "name": "생성 에셋 불러오기",
+          "description": "출처 정보를 보존하며 성공한 생성물을 Blender로 가져옵니다.",
+          "prompt": "승인되어 성공한 3D 생성 작업 번호만 InfHeartOS의 기본 모델 가져오기 경로로 장면에 불러와 주세요. 이미 링크된 작업 에셋은 재사용하고 출처 속성을 보존하며 근거가 있을 때만 크기를 정규화하고 가져온 항목과 재사용한 항목을 구분해 보고해 주세요."
+        }
+      }
+    },
+    {
+      "id": "assemble-scene",
+      "name": "Assemble scene",
+      "prompt": "Assemble the approved scene from global layout to local detail: establish terrain and regions, validate paths and scale, place hero assets, instance repeated assets, then add materials and basic lighting. Work in dedicated collections, preserve unrelated content, and keep source assets editable.",
+      "description": "Build the scene from blockout to editable assembly.",
+      "icon": "commands/assemble_scene",
+      "mode": "send",
+      "translations": {
+        "zh_HANS": {
+          "name": "搭建场景",
+          "prompt": "按全局到局部的顺序搭建已批准场景：建立地形和区域，验证路径与尺度，放置主资产，实例化重复资产，最后添加材质和基础灯光。使用独立集合，保留无关内容，并保持源资产可编辑。",
+          "description": "从白盒到可编辑装配完成场景。"
+        },
+        "ja_JP": {
+          "name": "シーンを組み立て",
+          "description": "ブロックアウトから編集可能な構成までシーンを作ります。",
+          "prompt": "承認済みのシーンを全体配置から細部へ組み立ててください。地形と領域を整え、経路とスケールを検証し、主役アセットを配置し、反復物をインスタンス化し、その後マテリアルと基本照明を加えてください。専用コレクションで作業し、無関係な内容を保ち、元アセットを編集可能にしてください。"
+        },
+        "ko_KR": {
+          "name": "장면 조립",
+          "description": "블록아웃부터 편집 가능한 구성까지 장면을 만듭니다.",
+          "prompt": "승인된 장면을 전체 배치에서 세부 요소 순으로 조립해 주세요. 지형과 영역을 설정하고 경로와 크기를 검증하며 주역 에셋을 배치하고 반복 에셋은 인스턴싱한 다음 재질과 기본 조명을 추가해 주세요. 전용 컬렉션에서 작업하고 관련 없는 내용을 보존하며 원본 에셋을 편집 가능하게 유지해 주세요."
+        }
+      }
+    },
+    {
+      "id": "validate-scene",
+      "name": "Validate scene",
+      "prompt": "Create low-cost overview and eye-level previews, then verify composition, scale, terrain contact, intersections, route continuity, asset completeness, lighting readability, editability, and performance. Fix only well-evidenced issues and report remaining gaps.",
+      "description": "Close the scene loop with previews and measurable checks.",
+      "icon": "commands/validate_scene",
+      "mode": "send",
+      "translations": {
+        "zh_HANS": {
+          "name": "验收场景",
+          "prompt": "创建低成本鸟瞰和人眼高度预览，然后验证构图、尺度、地形接触、穿插、路线连通、资产完整、灯光可读性、可编辑性和性能。只修复证据明确的问题，并报告剩余缺口。",
+          "description": "通过预览和可衡量检查闭合场景流程。"
+        },
+        "ja_JP": {
+          "name": "シーンを検証",
+          "description": "プレビューと測定可能な確認で作業を締めくくります。",
+          "prompt": "低コストの俯瞰と目線のプレビューを作り、構図、スケール、地形との接触、めり込み、経路の連続性、アセットの完全性、照明の見やすさ、編集可能性、性能を検証してください。根拠が明確な問題だけを直し、残る不足を報告してください。"
+        },
+        "ko_KR": {
+          "name": "장면 검증",
+          "description": "미리보기와 측정 가능한 점검으로 장면 작업을 마무리합니다.",
+          "prompt": "리소스 부담이 적은 전체 뷰 및 눈높이 미리보기를 만든 다음 구도, 크기, 지형 접촉, 관통, 경로 연속성, 에셋 완성도, 조명 아래에서 형태가 명확하게 보이는지, 편집 가능성 및 성능을 검증해 주세요. 근거가 확실한 문제만 수정하고 남은 미비점을 보고해 주세요."
+        }
+      }
+    }
+  ]
+}

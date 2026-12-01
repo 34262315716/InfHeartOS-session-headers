@@ -1,0 +1,90 @@
+{
+  "schema_version": 1,
+  "mode": "video",
+  "categories": [
+    {
+      "id": "subject",
+      "label": "Subject",
+      "items": [
+        {"id": "identity_continuity", "label": "Identity Continuity", "note": "The same character identity across all frames.", "example": "Keep the specified subject recognizable throughout the shot through stable defining features and design; allow natural changes from motion, perspective, and expression without replacing its identity."},
+        {"id": "consistent_appearance", "label": "Consistent Appearance", "note": "Face, hairstyle, and silhouette stay stable.", "example": "Preserve the subject's hairstyle, markings, silhouette, and distinctive features as it moves; changes in viewpoint and occlusion should reveal the same design rather than redraw it inconsistently."},
+        {"id": "stable_count", "label": "Stable Count", "note": "No subjects appearing, vanishing, or merging.", "example": "Keep the specified subjects individually continuous in the scene, with no accidental duplication, merging, or disappearance; changes in visible count must come from clear entrances, exits, or occlusion."},
+        {"id": "stable_faces", "label": "Stable Faces", "note": "Faces stay coherent without warping.", "example": "Maintain coherent facial structure and attached features through head turns, expression changes, and partial occlusion; let perspective change naturally without melting, sliding, or swapping the face."},
+        {"id": "consistent_wardrobe", "label": "Consistent Wardrobe", "note": "Clothing and accessories do not jump between frames.", "example": "Keep garment design, colors, patterns, and accessory placement continuous across frames; let folds, hair, and attached accessories respond naturally to motion without changing the outfit."},
+        {"id": "stable_proportions", "label": "Stable Proportions", "note": "Body and object scale stay consistent.", "example": "Preserve the subject's underlying proportions and real-world scale during motion; apparent size may change with depth and perspective, while joints and connected parts remain structurally consistent."},
+        {"id": "occlusion_recovery", "label": "Occlusion Recovery", "note": "Subjects reappear unchanged after being blocked.", "example": "Track the subject's identity, trajectory, and timing while it is hidden; when it reappears, continue the same motion with consistent clothing, proportions, and details rather than resetting its position."},
+        {"id": "enter_exit_frame", "label": "Enter & Exit Frame", "note": "Clean, motivated entrances and exits.", "example": "Make any requested entrance or exit follow a visible, continuous trajectory through the frame boundary; preserve direction, speed, and occlusion instead of having the subject materialize or vanish."}
+      ]
+    },
+    {
+      "id": "attributes",
+      "label": "Attributes",
+      "items": [
+        {"id": "motion_path", "label": "Motion Path", "note": "A clear start, direction, and end for movement.", "example": "Describe the intended movement's starting position, direction, and destination relative to the scene; keep the trajectory continuous, with acceleration or stopping only where the action calls for it."},
+        {"id": "action_rhythm", "label": "Action Rhythm", "note": "Well-paced action beats.", "example": "Give the intended action readable preparation, emphasis, and follow-through at an appropriate pace; keep repeated or continuous actions flowing instead of forcing every shot into a climax and stop."},
+        {"id": "pose_transitions", "label": "Pose Transitions", "note": "Smooth, natural pose changes.", "example": "Connect intended poses through anatomically coherent intermediate motion, with believable balance and joint rotation; maintain contact with the ground or held objects instead of snapping between silhouettes."},
+        {"id": "expression_changes", "label": "Expression Changes", "note": "Readable, gradual facial expression shifts.", "example": "Develop the intended emotional change through coordinated eyes, brows, and mouth, with a readable onset and settling; preserve facial identity and avoid unrelated smiles or abrupt expression jumps."},
+        {"id": "object_deformation", "label": "Object Deformation", "note": "Intentional, physically plausible deformation.", "example": "Tie any requested deformation to contact, force, and material behavior: flexible parts bend or compress while rigid parts retain their structure; preserve volume where appropriate and recover only when physically plausible."},
+        {"id": "stable_materials", "label": "Stable Materials", "note": "Surface materials do not flicker or drift.", "example": "Keep surface patterns, grain, roughness, and color attached to the moving object; allow illumination and reflections to change with angle without texture swimming, flicker, or material replacement."},
+        {"id": "detail_preservation", "label": "Detail Preservation", "note": "Key details persist across frames.", "example": "Preserve defining small details in consistent positions across frames whenever they are visible; let occlusion, distance, and motion blur affect visibility naturally rather than making details pop in and out."},
+        {"id": "motion_blur", "label": "Motion Blur", "note": "Natural motion blur matching speed.", "example": "Match motion blur to the direction and relative speed of moving subjects and camera movement; preserve readable forms in slower regions and avoid persistent trails or blur unrelated to the action."}
+      ]
+    },
+    {
+      "id": "scene",
+      "label": "Scene",
+      "items": [
+        {"id": "ambient_motion", "label": "Ambient Motion", "note": "Subtle background movement keeps the scene alive.", "example": "Animate only background elements suited to the existing setting with subtle, continuous movement; keep their rhythm subordinate to the main action and avoid making static structures wobble."},
+        {"id": "background_continuity", "label": "Background Continuity", "note": "Background layout stays consistent.", "example": "Keep environmental geometry and landmarks fixed in world space while their screen positions change with camera motion; preserve consistent parallax, depth, and occlusion without background warping or sliding."},
+        {"id": "weather_changes", "label": "Weather Changes", "note": "Weather evolves smoothly with cause.", "example": "Make the requested weather change develop continuously through atmosphere, visibility, and surface response; precipitation, wetness, or accumulation should evolve coherently rather than switch between unrelated conditions."},
+        {"id": "particle_motion", "label": "Particle Motion", "note": "Dust, sparks, or petals move coherently.", "example": "Let the specified particles follow coherent forces such as wind or gravity, with appropriate depth, speed variation, and occlusion; preserve their trajectories without uniform screen-space sliding or random teleportation."},
+        {"id": "wind_response", "label": "Wind Response", "note": "Hair, cloth, and foliage react to wind.", "example": "Make existing hair, fabric, and vegetation respond to a shared wind direction with material-dependent stiffness, delay, and recovery; vary secondary motion naturally without synchronized identical swaying."},
+        {"id": "flowing_water", "label": "Flowing Water", "note": "Water flows and reflects believably.", "example": "Keep the water's bulk flow consistent with terrain and obstacles, with coherent eddies, splashes, and reflections; let ripples propagate naturally without freezing, reversing, or changing the river's geometry."},
+        {"id": "crowds_traffic", "label": "Crowds & Traffic", "note": "Background people and vehicles stay stable.", "example": "Maintain the identities, scale, and continuous paths of existing background people and vehicles; respect spacing, occlusion, and traffic flow while keeping their movement secondary to the main action."},
+        {"id": "time_space_transitions", "label": "Time & Space Transitions", "note": "Smooth, motivated time or location shifts.", "example": "When a time or location change is requested, connect the outgoing and incoming views with a motivated visual transition; preserve the intended narrative relationship and avoid unrelated intermediate scenes."}
+      ]
+    },
+    {
+      "id": "lighting",
+      "label": "Lighting",
+      "items": [
+        {"id": "stable_exposure", "label": "Stable Exposure", "note": "No random brightness flicker.", "example": "Keep camera exposure consistent under unchanged lighting; allow local brightness to vary as subjects cross light and shadow, without global pumping, flicker, or unmotivated exposure corrections."},
+        {"id": "continuous_light_direction", "label": "Continuous Light Direction", "note": "Light direction moves logically with the camera.", "example": "Keep each light source in a coherent world-space position or intentional path; as subjects or camera move, update illuminated planes and shadows consistently instead of rotating the light with the camera."},
+        {"id": "continuous_color_temperature", "label": "Continuous Color Temperature", "note": "No unmotivated warm-cool jumps.", "example": "Maintain each light source's color temperature and a consistent white balance; warm-cool shifts should follow movement between light sources or intentional lighting changes, without frame-to-frame color jumps."},
+        {"id": "smooth_tonal_transitions", "label": "Smooth Tonal Transitions", "note": "Gradual shifts between light and dark.", "example": "As the action moves between differently lit regions, let shading and visible brightness change continuously with position and occlusion; preserve the intended contrast without abrupt tonal bands or global flicker."},
+        {"id": "dynamic_volumetric_light", "label": "Dynamic Volumetric Light", "note": "Light beams evolve continuously.", "example": "Keep light shafts anchored to their sources while camera motion, occluders, and drifting haze change their visible shape; evolve beam edges and intensity continuously without detached glowing overlays."},
+        {"id": "neon_flicker", "label": "Neon Flicker", "note": "Stylized, rhythmic neon flicker.", "example": "Make the specified neon source pulse in an intentional, restrained rhythm; synchronize nearby colored spill and reflections with its intensity while unrelated lights and the overall exposure remain stable."},
+        {"id": "tracking_shadows", "label": "Tracking Shadows", "note": "Shadows follow subjects and light sources.", "example": "Keep cast and contact shadows attached to the subject's geometry and light positions; update their direction, length, softness, and occlusion continuously as the subject or source moves."},
+        {"id": "stable_highlights", "label": "Stable Highlights", "note": "Speculars stay consistent on moving surfaces.", "example": "Let specular highlights and reflections move smoothly according to surface orientation, light sources, and viewpoint; keep roughness and material identity stable rather than pinning highlights to the object."}
+      ]
+    },
+    {
+      "id": "style",
+      "label": "Style",
+      "items": [
+        {"id": "anime_animation", "label": "Anime Animation", "note": "Japanese anime motion style.", "example": "Use clear key poses, controlled in-between motion, and deliberate timing characteristic of anime; keep linework, color regions, and character design stable without adding unrelated effects or actions."},
+        {"id": "animation_3d", "label": "3D Animation", "note": "Rendered 3D animation look.", "example": "Maintain dimensional forms, coherent shading, and stable surface materials through articulated movement; give motion believable weight and contact while preserving the intended degree of stylization."},
+        {"id": "cyberpunk", "label": "Cyberpunk", "note": "Neon-lit high-tech aesthetics.", "example": "Carry a consistent cyberpunk treatment through the shot using selective neon spill, technological detail, and material contrast; keep these features temporally stable within the existing subject and setting."},
+        {"id": "live_action_film", "label": "Live-Action Film", "note": "Realistic cinematic footage look.", "example": "Use physically plausible movement, natural timing, and coherent photographic lighting; keep camera behavior appropriate to the requested shot without adding automatic handheld shake, cuts, or dramatic effects."},
+        {"id": "hand_drawn_illustration", "label": "Hand-Drawn Illustration", "note": "Hand-drawn animated illustration style.", "example": "Preserve drawn contour language, color masses, and intentional paper or brush texture through motion; allow controlled handmade variation without unstable anatomy, drifting outlines, or unrelated texture flicker."},
+        {"id": "vintage_film", "label": "Vintage Film", "note": "Retro film grain and color.", "example": "Keep a consistent period-inspired color response, contrast, and restrained evolving film grain throughout the shot; preserve readable action without introducing accidental exposure flicker or excessive scratches."},
+        {"id": "ink_wash_animation", "label": "Ink-Wash Animation", "note": "Chinese ink-wash animation style.", "example": "Animate the original subject with continuous brush-shaped forms, varied ink density, and purposeful paper-white space; let washes evolve while preserving recognizable silhouettes and spatial relationships."},
+        {"id": "stop_motion", "label": "Stop Motion", "note": "Frame-by-frame stop-motion feel.", "example": "Use deliberate frame-by-frame pose increments and tactile material detail while keeping set geometry, scale, and contact stable; distinguish intentional stepped timing from accidental jitter or texture flicker."}
+      ]
+    },
+    {
+      "id": "composition",
+      "label": "Composition",
+      "items": [
+        {"id": "camera_movement", "label": "Camera Movement", "note": "One clear primary camera move.", "example": "Choose one primary camera movement suited to the intended action, with a clear direction and controlled speed; maintain subject readability and coherent parallax instead of combining unrelated moves."},
+        {"id": "tracking_shot", "label": "Tracking Shot", "note": "Camera follows the subject steadily.", "example": "Follow the subject along its intended path with a consistent camera-to-subject relationship; match changes in speed smoothly and preserve natural background parallax without turning the move into an orbit."},
+        {"id": "dolly_shot", "label": "Push-In / Pull-Out", "note": "Dolly in or out with intent.", "example": "Move the camera physically toward or away from the subject as requested, creating continuous perspective and parallax changes; keep the move purposeful and smooth rather than substituting a digital zoom."},
+        {"id": "orbit_shot", "label": "Orbit Shot", "note": "Camera circles around the subject.", "example": "Move the camera along a controlled arc around the subject, keeping a readable distance and focal framing; reveal changing side views and background parallax without rotating the subject in place."},
+        {"id": "focus_pull", "label": "Focus Pull", "note": "Focus shifts between two planes.", "example": "Transfer focus smoothly between the intended existing depth planes, with a clear attention shift and natural blur transitions; keep camera position and object geometry unchanged unless movement is separately requested."},
+        {"id": "shot_size_changes", "label": "Shot-Size Changes", "note": "Deliberate changes in framing distance.", "example": "Change framing distance deliberately between the requested shot sizes, retaining subject identity and screen direction; make the transition coherent without adding a cut or a reverse move that was not requested."},
+        {"id": "eyeline_guidance", "label": "Eye-Line Guidance", "note": "Gaze and lines guide the viewer.", "example": "Coordinate the subject's gaze, head orientation, and established scene positions to direct attention toward the intended target; preserve screen direction and avoid inventing an unseen person or object."},
+        {"id": "opening_closing_frames", "label": "Opening & Closing Frames", "note": "Defined start and end compositions.", "example": "Define readable opening and closing compositions consistent with the requested action, and connect them through continuous staging; let the final frame resolve the visual movement without adding an unrelated ending."}
+      ]
+    }
+  ]
+}

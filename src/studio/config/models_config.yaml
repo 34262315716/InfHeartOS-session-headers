@@ -1,0 +1,1102 @@
+model_templates:
+  # Tripo 官渠道的共用映射, 只用于继承。DCC 目录不下发官渠道: 声明了 direct_endpoint.model 的图像模型
+  # 由插件补上官渠道, 目录没列出时只带官渠道上架。一个模型对应 Tripo 两个接口: 没有参考图走 entry(文生图),
+  # 有参考图走 reference_entry(图生图); 参考图仍走我方 OSS 预上传, Tripo 收到的是 urlMap 的 URL。
+  - modelId: "TripoImageV2Template"
+    modelName: "TripoImageV2Template"
+    inherit_from: ImageV2Template
+    direct_endpoint:
+      auth: tripo
+      base_url: "{tripo_api_base_url}"
+      entry: generation/text-to-image
+      reference_entry: generation/image-to-image
+      method: POST
+      request_builder: TripoV3ImageBuilder
+      response_parser: TripoV3TaskParser
+
+models:
+  # direct_endpoint.model 是 Tripo 侧的图像模型名; official_channel 与目录渠道条目同形, 选中官渠道时
+  # 其 paramsConfigJson 叠加到参数上(选项取目录 A 渠道里 Tripo 也支持的部分)。priceConfigJson 是 Tripo
+  # 积分价(https://developers.tripo3d.ai/zh/pricing, quality 不传 / low / medium 的基础价), 键为分辨率档位;
+  # auto 键是比例选 auto(Tripo size=auto)时的价格, 缺省按所选分辨率计价。
+  - modelId: "MiniMax-H3-Image"
+    modelName: "MiniMax-H3-Image"
+    inherit_from: ImageV2Template
+    abstract: true
+    parameters:
+      - name: prompt
+        max_length: 32000
+      - name: reference_images
+        limit: 16
+        min_short_edge: 128
+        max_aspect_ratio: 4
+      - name: aspect_ratio
+        default: auto
+        validate_options: true
+      - name: output_format
+        display_name: Output Format
+        category: Input
+        type: ENUM
+        default: jpeg
+        options: [jpeg, png, webp]
+        ui_style:
+          hide_title: true
+          rounding: 100
+
+  - modelId: "Seedream5.5"
+    modelName: "Seedream5.5"
+    inherit_from: ImageV2Template
+    abstract: true
+    parameters:
+      - name: reference_images
+        limit: 10
+        max_pixels: 36000000
+      - name: aspect_ratio
+        default: auto
+        options: [auto, "1:1", "4:3", "3:4", "16:9", "9:16", "3:2", "2:3", "21:9", "2:1", "1:2"]
+        validate_options: true
+      - name: resolution
+        default: "1K"
+        options: ["1K", "1.5K", "2K"]
+      - name: background
+        display_name: Background
+        category: Input
+        type: ENUM
+        default: auto
+        options: [auto, transparent, opaque]
+        ui_style:
+          layout: control
+          hide_title: true
+          rounding: 100
+          option_labels:
+            auto: "Auto background"
+            transparent: Transparent
+            opaque: Opaque
+      - name: output_format
+        display_name: Output Format
+        category: Input
+        type: ENUM
+        default: png
+        options: [png, jpeg]
+        dynamic_options:
+          - exclude: [jpeg]
+            when:
+              background: transparent
+        ui_style:
+          hide_title: true
+          rounding: 100
+
+  - modelId: "Grok Imagine 2.0"
+    modelName: "Grok Imagine 2.0"
+    inherit_from: ImageV2Template
+    abstract: true
+    image_text_only: true
+    pricing:
+      price_key: base
+    input_processors: []
+    parameters:
+      - name: prompt
+        ui_style:
+          plain_text: true
+      - name: aspect_ratio
+        default: "1:1"
+        options: ["1:1"]
+        validate_options: true
+      - name: resolution
+        remove: true
+    actions:
+      generate:
+        description: Generate image from a text prompt
+
+  - modelId: "Muse Image"
+    modelName: "Muse Image"
+    inherit_from: ImageV2Template
+    abstract: true
+    pricing:
+      price_key: base
+    parameters:
+      - name: reference_images
+        supports_mask: false
+      - name: aspect_ratio
+        default: auto
+        options: [auto]
+        validate_options: true
+      - name: resolution
+        remove: true
+
+  - modelId: "Midjourney v8.2"
+    modelName: "Midjourney v8.2"
+    inherit_from: ImageV2Template
+    abstract: true
+    pricing:
+      price_key: base
+    input_processors:
+      - processor: RenderProcessor
+        group: main_image
+        input_mapping:
+          render_sources: reference_images
+        output_mapping:
+          rendered_images: reference_images
+      - processor: RenderProcessor
+        group: style_reference
+        input_mapping:
+          render_sources: style_reference_images
+        output_mapping:
+          rendered_images: style_reference_images
+    parameters:
+      - name: negative_prompt
+        insert_after: prompt
+        display_name: Negative Prompt
+        category: Input
+        type: STRING
+        default: ""
+      - name: reference_images
+        supports_mask: false
+        limit: 9
+        total_size_limit_bytes: 20971520
+      - name: style_reference_images
+        insert_after: reference_images
+        display_name: Style Reference Image
+        category: Input
+        type: IMAGE_LIST
+        limit: 1
+        total_size_limit_bytes: 20971520
+      - name: aspect_ratio
+        default: auto
+        options: [auto]
+        validate_options: true
+        dynamic_options:
+          - max_aspect_ratio: 4
+            when:
+              hd: true
+      - name: resolution
+        remove: true
+      - name: hd
+        display_name: HD
+        category: Input
+        type: BOOLEAN
+        default: false
+      - name: raw
+        display_name: Raw Mode
+        category: Input
+        type: BOOLEAN
+        default: false
+      - name: tile
+        display_name: Tile
+        category: Input
+        type: BOOLEAN
+        default: false
+      - name: stylize
+        display_name: Stylize
+        category: Input
+        type: INT
+        default: 100
+        min: 0
+        max: 1000
+        ui_style:
+          hide_title: true
+      - name: chaos
+        display_name: Chaos
+        category: Input
+        type: INT
+        default: 0
+        min: 0
+        max: 100
+        ui_style:
+          hide_title: true
+      - name: weird
+        display_name: Weird
+        category: Input
+        type: INT
+        default: 0
+        min: 0
+        max: 3000
+        ui_style:
+          hide_title: true
+      - name: seed
+        display_name: Seed
+        category: Input
+        type: STRING
+        default: ""
+        min: 0
+        max: 4294967295
+      - name: iw
+        display_name: Image Weight
+        category: Input
+        type: FLOAT
+        default: 1.0
+        min: 0.0
+        max: 3.0
+        visible_when:
+          reference_images:
+            present: true
+        ui_style:
+          hide_title: true
+      - name: sw
+        display_name: Style Weight
+        category: Input
+        type: INT
+        default: 100
+        min: 0
+        max: 1000
+        visible_when:
+          style_reference_images:
+            present: true
+        ui_style:
+          hide_title: true
+
+  - modelId: "Midjourney v8.2 Fast"
+    modelName: "Midjourney v8.2 Fast"
+    inherit_from: "Midjourney v8.2"
+    abstract: true
+
+  - modelId: "Midjourney v8.2 Turbo"
+    modelName: "Midjourney v8.2 Turbo"
+    inherit_from: "Midjourney v8.2"
+    abstract: true
+
+  - modelId: "GPT-Image-2.6-Sunburst"
+    modelName: "GPT-Image-2.6-Sunburst"
+    inherit_from: "GPT-Image-2.6-Flare"
+    abstract: true
+
+  - modelId: "GPT-Image-2.6-Flare"
+    modelName: "GPT-Image-2.6-Flare"
+    inherit_from: ImageV2Template
+    abstract: true
+    parameters:
+      - name: reference_images
+        limit: 16
+      - name: aspect_ratio
+        default: auto
+        visible_when:
+          output_format: [null, png, jpeg, webp]
+      - name: output_format
+        display_name: Output Format
+        category: Input
+        type: ENUM
+        default: png
+        options: [png, jpeg, webp, gif]
+        # A dropdown like size and resolution: the value only, its name in the hover.
+        ui_style:
+          hide_title: true
+          rounding: 100
+
+  # GPT-Image-2.5 在后端是两个独立模型条目(上游 gpt-image-2.5-flare / -sunburst, 同价):
+  # Flare 快、默认; Sunburst 精修、更慢。走同一条 V2 图片链路, 参考图最多 16 张且不加价;
+  # 分辨率/比例/参考图上限由后端 paramsConfigJson(resolution/aspectRatio/maxRefImages) 下发覆盖。
+  - modelId: "GPT-Image-2.5-Sunburst"
+    modelName: "GPT-Image-2.5-Sunburst"
+    inherit_from: "GPT-Image-2.5-Flare"
+    abstract: true
+    direct_endpoint:
+      model: chat_image_2.5_sunburst
+
+  - modelId: "GPT-Image-2.5-Flare"
+    modelName: "GPT-Image-2.5-Flare"
+    inherit_from: TripoImageV2Template
+    abstract: true
+    parameters:
+      - name: reference_images
+        limit: 16
+      - name: aspect_ratio
+        options: [auto, "1:1", "16:9", "9:16", "4:3", "3:4", "3:2", "2:3", "5:4", "4:5", "21:9", "2:1"]
+      - name: resolution
+        options: [1K, 2K, 4K]
+    direct_endpoint:
+      model: chat_image_2.5_flare
+    official_channel:
+      priceConfigJson:
+        1K: 10
+        2K: 10
+        4K: 15
+        auto: 10
+      paramsConfigJson:
+        resolution: ["1K", "2K", "4K"]
+        aspectRatio: [auto, "1:1", "16:9", "9:16", "4:3", "3:4", "3:2", "2:3", "5:4", "4:5", "21:9", "2:1"]
+        maxRefImages: 16
+
+  # chat_image 只收像素尺寸: 构建器按分辨率档位与比例换算, 比例不超过 3:1 都可用;
+  # 比例选 auto 时传 size=auto, Tripo 按 2K 档计价, 与所选分辨率无关。
+  - modelId: "GPT-Image2"
+    modelName: "GPT-Image2"
+    inherit_from: TripoImageV2Template
+    abstract: true
+    direct_endpoint:
+      model: chat_image_2
+    official_channel:
+      priceConfigJson:
+        1K: 10
+        2K: 10
+        4K: 15
+        auto: 10
+      paramsConfigJson:
+        resolution: ["1K", "2K", "4K"]
+        aspectRatio: [auto, "1:1", "3:2", "2:3", "4:3", "3:4", "5:4", "4:5", "16:9", "9:16", "2:1", "1:2", "3:1", "1:3", "21:9", "9:21"]
+        maxRefImages: 16
+
+  - modelId: "TRIPO-Multiview"
+    modelName: "TRIPO Multiview"
+    abstract: true
+    provider: tripo
+    category: IMAGE_GENERATION
+    endpoint:
+      help_url: "https://developers.tripo3d.com/zh/docs/generation-image-to-multiview"
+      auth: tripo
+      base_url: "{tripo_api_base_url}"
+      entry: generation/image-to-multiview
+      method: POST
+      request_builder: TripoV3MultiviewImageBuilder
+      response_parser: TripoV3TaskParser
+    input_processors:
+      - processor: RenderProcessor
+        group: main_image
+        input_mapping:
+          render_sources: reference_images
+        output_mapping:
+          rendered_images: reference_images
+    parameters:
+      - name: reference_images
+        display_name: "Reference Image"
+        category: Input
+        type: IMAGE_LIST
+        limit: 1
+        multiview_source: true
+    request_builder: TripoV3MultiviewImageBuilder
+    response_parser: TripoV3TaskParser
+    actions:
+      generate:
+        display_name: "Generate Multiview"
+        description: "Generate front, left, back and right views from one image"
+    default_action: generate
+    official_channel:
+      priceConfigJson:
+        base: 10
+    pricing:
+      resolver: TripoMultiviewPricingResolver
+      defaults:
+        base: 10
+
+  # NanoBanana2.1 的 DCC 渠道只接 Ext, 与 banana2 的 Tripo 模型独立。
+  # 上游 size 是宽高比(我方请求的 aspectRatio), 四种极端比例仅支持 1K。
+  - modelId: "NanoBanana2.1"
+    modelName: "NanoBanana2.1"
+    inherit_from: ImageV2Template
+    abstract: true
+    parameters:
+      - name: aspect_ratio
+        default: auto
+        options: [auto, "1:1", "2:3", "3:2", "3:4", "4:3", "4:5", "5:4", "9:16", "16:9", "21:9", "1:4", "4:1", "1:8", "8:1"]
+        dynamic_options:
+          - exclude: ["1:4", "4:1", "1:8", "8:1"]
+            when:
+              resolution: ["2K", "4K"]
+      - name: resolution
+        default: "1K"
+        options: ["1K", "2K", "4K"]
+
+  - modelId: "NanoBanana2"
+    modelName: "NanoBanana2"
+    inherit_from: TripoImageV2Template
+    abstract: true
+    direct_endpoint:
+      model: banana2
+    official_channel:
+      priceConfigJson:
+        0.5K: 10
+        1K: 10
+        2K: 10
+        4K: 15
+      paramsConfigJson:
+        resolution: ["0.5K", "1K", "2K", "4K"]
+        aspectRatio: [auto, "1:1", "3:2", "2:3", "4:3", "3:4", "5:4", "4:5", "16:9", "9:16", "21:9", "4:1", "1:4", "8:1", "1:8"]
+        maxRefImages: 10
+
+  - modelId: "NanoBananaPro"
+    modelName: "NanoBananaPro"
+    inherit_from: TripoImageV2Template
+    abstract: true
+    direct_endpoint:
+      model: banana_pro
+    official_channel:
+      priceConfigJson:
+        1K: 15
+        2K: 15
+        4K: 20
+      paramsConfigJson:
+        resolution: ["1K", "2K", "4K"]
+        aspectRatio: [auto, "1:1", "2:3", "3:2", "3:4", "4:3", "4:5", "5:4", "9:16", "16:9", "21:9"]
+        maxRefImages: 10
+
+  # Gemini Omni 1.2 Flash 走同一条 /v2/service/video 链路, 支持文生、参考图生视频与首尾帧, 没有参考视频和参考音频。
+  # 宽高比只有 16:9 / 9:16; 首帧与尾帧同时使用时输出最长 both_frames_max_duration 秒。
+  # 预扣按输出秒数向上取 3 秒档(最短 3 秒), 参考图不加价。
+  - modelId: "Gemini Omni 1.2 Flash"
+    modelName: "Gemini Omni 1.2 Flash"
+    inherit_from: "Seedance2.0"
+    abstract: true
+    provider: gemini
+    parameters:
+      # 目录 paramsConfigJson 下发 maxRefImages 时以目录为准
+      - name: multi_source_media
+        limit: 10
+        accept: [image]
+        type_limits:
+          image: 10
+          video: 0
+          audio: 0
+      # 目录 paramsConfigJson 下发 maxStartEndFrameDuration 时以目录为准
+      - name: start_end_frames
+        both_frames_max_duration: 10
+      - name: aspect_ratio
+        options: ["16:9", "9:16"]
+        default: "16:9"
+      - name: resolution
+        options: [360P, 720P, 1080P, 4K]
+        default: 720P
+      - name: duration
+        default: 5
+        min: 3
+        max: 15
+    pricing:
+      resolver: GeminiOmniVideoPricingResolver
+
+  # Muse Video 走同一条 /v2/service/video 链路, 只做文生与参考图生视频: 没有首尾帧、参考视频和参考音频。
+  # 预扣按输出秒数向上取 3 秒档(最短 3 秒); 参考图不加价, 但所有参考图的字节总和受 total_size_limit_bytes 限制。
+  - modelId: "Muse Video"
+    modelName: "Muse Video"
+    inherit_from: "Seedance2.0"
+    abstract: true
+    provider: muse
+    input_processors:
+      - processor: RenderProcessor
+        group: multi_source_media
+        input_mapping:
+          render_sources: multi_source_media
+        output_mapping:
+          rendered_images: multi_source_media
+    parameters:
+      - name: reference_strategy
+        category: Internal
+        options: [MultiSource]
+        default: MultiSource
+      - name: start_end_frames
+        remove: true
+      # 目录 paramsConfigJson 下发 maxRefImages / maxRefImageTotalBytes 时以目录为准
+      - name: multi_source_media
+        group_display_name: "Reference Assets(Optional)"
+        limit: 9
+        accept: [image]
+        type_limits:
+          image: 9
+          video: 0
+          audio: 0
+        total_size_limit_bytes: 11534336
+      - name: aspect_ratio
+        options: [adaptive, "1:1", "16:9", "9:16", "4:3", "3:4", "3:2", "2:3"]
+      - name: resolution
+        options: [720P]
+        default: 720P
+      - name: duration
+        default: 5
+        min: 2
+        max: 10
+    pricing:
+      resolver: MuseVideoPricingResolver
+
+  - modelId: "Midjourney Video"
+    modelName: "Midjourney Video"
+    inherit_from: "Seedance2.0"
+    abstract: true
+    provider: midjourney
+    input_processors:
+      - processor: RenderProcessor
+        group: start_end_frames
+        input_mapping:
+          render_sources: start_end_frames
+        output_mapping:
+          rendered_images: start_end_frames
+    validators:
+      - MidjourneyVideoValidator
+    request_builder: MidjourneyVideoBuilder
+    parameters:
+      - name: reference_strategy
+        category: Internal
+        options: [StartEndFrame]
+        default: StartEndFrame
+      - name: multi_source_media
+        remove: true
+      - name: start_end_frames
+        group_display_name: "Start/End Frames"
+        required: true
+      - name: aspect_ratio
+        category: Internal
+        options: [adaptive]
+        default: adaptive
+      - name: resolution
+        options: [480P, 720P]
+        default: 480P
+      - name: duration
+        category: Internal
+        default: 5
+        min: 5
+        max: 5
+      - name: motion
+        display_name: "Motion Strength"
+        category: Input
+        type: ENUM
+        options: [high, low]
+        default: high
+        ui_style:
+          hide_title: true
+          rounding: 100
+          option_labels:
+            high: High Motion
+            low: Low Motion
+    pricing:
+      resolver: FixedVideoPricingResolver
+
+  # MiniMax-H3 走同一条 /v2/service/video 链路(payload 无模型专属字段),
+  # 差异在参数边界、素材规格校验与参考图加价; 纯文生限制按渠道校验。
+  - modelId: "MiniMax-H3"
+    modelName: "MiniMax-H3"
+    inherit_from: "Seedance2.0"
+    abstract: true
+    provider: minimax
+    validators:
+      - MiniMaxVideoValidator
+    parameters:
+      - name: resolution
+        options: [768P, 2K]
+        default: 768P
+      - name: duration
+        min: 4
+        max: 15
+      # 后端 VideoModelSpec 参考图最多 10 张; 目录 paramsConfigJson 下发 maxRefImages 时以目录为准
+      - name: multi_source_media
+        limit: 12
+        type_limits:
+          image: 10
+          video: 3
+          audio: 3
+    pricing:
+      resolver: MiniMaxVideoPricingResolver
+
+  # MiniMax-H3-Max 沿用 MiniMax-H3 的链路与素材规格校验, 差异在分辨率、时长下限与计费:
+  # 前 2 张参考图免费, 参考视频按独立单价计费、不并入输出时长选档(见 MiniMaxH3MaxPricingResolver)。
+  - modelId: "MiniMax-H3-Max"
+    modelName: "MiniMax-H3-Max"
+    inherit_from: "MiniMax-H3"
+    abstract: true
+    parameters:
+      - name: resolution
+        options: [480P, 768P, 1080P]
+        default: 768P
+      - name: duration
+        default: 5
+        min: 5
+      # 目录 paramsConfigJson 下发 maxRefImages 时以目录为准
+      - name: multi_source_media
+        type_limits:
+          image: 9
+    pricing:
+      resolver: MiniMaxH3MaxPricingResolver
+
+  - modelId: "Seedance2.5"
+    modelName: "Seedance2.5"
+    inherit_from: "Seedance2.0"
+    abstract: true
+    # 参考视频单段 2~30s、合计 ≤30s, 与 Seedance 2.0 的 2~15s 不同, 不能继承 SD2MediaValidator
+    validators:
+      - Seedance25MediaValidator
+    parameters:
+      - name: resolution
+        options: [480P, 720P, 1080P]
+      - name: duration
+        max: 30
+      - name: multi_source_media
+        limit: 50
+        type_limits:
+          image: 30
+          video: 10
+          audio: 10
+        # 后端只允许 Seedance 2.5 用纯音频参考; 2.0 / MiniMax-H3 在创建任务时拒绝, 提交前由校验器拦下
+        audio_only: true
+
+  # Seedance 2.5 Flash 沿用 Seedance 2.5 的链路与素材规格校验(单段 2~30s、合计 ≤30s、可纯音频参考),
+  # 差异在分辨率、参考素材数量与计费: 只按输出时长选档(见 Seedance25FlashPricingResolver)。
+  - modelId: "Seedance 2.5 Flash"
+    modelName: "Seedance 2.5 Flash"
+    inherit_from: "Seedance2.5"
+    abstract: true
+    parameters:
+      - name: resolution
+        options: [480P, 720P]
+      # 目录 paramsConfigJson 下发 maxRefImages/maxRefVideos/maxRefAudios 时以目录为准
+      - name: multi_source_media
+        limit: 20
+        type_limits:
+          image: 10
+          video: 5
+          audio: 5
+    pricing:
+      resolver: Seedance25FlashPricingResolver
+
+  - modelId: "Seedance2.0"
+    modelName: "Seedance2.0"
+    abstract: true
+    provider: sd2
+    category: VIDEO_GENERATION
+    endpoint:
+      help_url: "https://shimo.im/docs/47kgMZ7nj4Sm963V"
+      base_url: "{account_api_base_url}"
+      # 实际 URL 由 SD2Builder 拼成 {service_base}/v2/service/video; 这里与之保持一致, 只作说明
+      entry: v2/service/video
+      method: POST
+      headers:
+        X-REQ-ID: "{reqId}"
+        Content-Type: application/json
+    input_processors:
+      - processor: RenderProcessor
+        group: multi_source_media
+        input_mapping:
+          render_sources: multi_source_media
+        output_mapping:
+          rendered_images: multi_source_media
+      - processor: RenderProcessor
+        group: start_end_frames
+        input_mapping:
+          render_sources: start_end_frames
+        output_mapping:
+          rendered_images: start_end_frames
+    validators:
+      - SD2MediaValidator
+    parameters:
+      - name: prompt
+        display_name: Prompt
+        category: Input
+        type: STRING
+        default: ""
+        ui_style:
+          hide_title: false
+          multiline: true
+          resizable: true
+      - name: reference_strategy
+        display_name: "Reference Strategy"
+        category: Input
+        type: ENUM
+        options: [MultiSource, StartEndFrame]
+        default: MultiSource
+        group: assets
+        group_display_name: "Reference Assets(Optional)"
+        ui_style:
+          hide_title: true
+          enum_style: expand
+      - name: multi_source_media
+        display_name: "Multi Source"
+        category: Input
+        type: MEDIA_LIST
+        limit: 12
+        accept: [image, video, audio]
+        group: assets
+        type_limits:
+          image: 9
+          video: 3
+          audio: 3
+        visible_when:
+          reference_strategy: MultiSource
+        ui_style:
+          hide_title: true
+      - name: start_end_frames
+        display_name: "Start/End Frames"
+        category: Input
+        type: IMAGE_LIST
+        limit: 2
+        accept: [image]
+        group: assets
+        type_limits:
+          image: 2
+        visible_when:
+          reference_strategy: StartEndFrame
+        ui_style:
+          hide_title: true
+      - name: aspect_ratio
+        display_name: "Aspect Ratio"
+        category: Input
+        type: ENUM
+        options:
+          - "adaptive"
+          - "16:9"
+          - "9:16"
+          - "1:1"
+          - "4:3"
+          - "3:4"
+          - "21:9"
+        default: adaptive
+        ui_style:
+          hide_title: true
+          rounding: 100
+      - name: resolution
+        display_name: "Resolution"
+        category: Input
+        type: ENUM
+        options: [480P, 720P, 1080P, 4K]
+        default: 720P
+        ui_style:
+          hide_title: true
+          rounding: 100
+      - name: duration
+        display_name: "Duration"
+        category: Input
+        type: INT
+        default: 4
+        min: 4
+        max: 15
+        ui_style:
+          hide_title: true
+          rounding: 100
+    request_builder: SD2Builder
+    response_parser: SD2Parser
+    actions:
+      generate:
+        display_name: "Generate Video"
+        description: "Generate video from reference assets"
+    default_action: generate
+    pricing:
+      resolver: SD2PricingResolver
+
+  - modelId: "Seedance2.0-Face"
+    modelName: "Seedance2.0-Face"
+    inherit_from: "Seedance2.0"
+    abstract: true
+
+  - modelId: "TRIPO-Splat"
+    modelName: "TRIPO Splat"
+    provider: tripo
+    channel: "官"
+    category: SPLAT_GENERATION
+    endpoint:
+      help_url: "https://developers.tripo3d.ai/zh/docs/generation-image-to-splat"
+      auth: tripo
+      base_url: "{tripo_api_base_url}"
+      entry: generation/image-to-splat
+      method: POST
+      request_builder: TripoV3SplatBuilder
+      response_parser: TripoV3TaskParser
+    input_processors:
+      - processor: RenderProcessor
+        group: main_image
+        input_mapping:
+          render_sources: reference_images
+        output_mapping:
+          rendered_images: reference_images
+    parameters:
+      - name: reference_images
+        display_name: "Reference Image"
+        category: Input
+        type: IMAGE_LIST
+        limit: 1
+      - name: model_seed
+        display_name: "Seed (optional)"
+        category: Input
+        type: STRING
+        default: ""
+    actions:
+      generate:
+        display_name: "Generate Gaussian Splat"
+    default_action: generate
+    pricing:
+      resolver: TripoMultiviewPricingResolver
+      defaults:
+        base: 30
+
+  - modelId: "TRIPO-H3.1"
+    modelName: "TRIPO H3.1"
+    inherit_from: TRIPO-H3
+    abstract: true
+    endpoint:
+      model: "v3.1-20260211"
+    parameters:
+      - name: face_limit
+        max: 1500000
+
+  - modelId: "TRIPO-H3"
+    modelName: "TRIPO H3"
+    inherit_from: TRIPO-P1
+    abstract: true
+    endpoint:
+      model: "v3.0-20250812"
+    # H 系列(v3.x)图片转 3D 无贴图 20, 附加项叠加在基础积分上
+    pricing:
+      defaults:
+        base: 20
+        textBase: 10
+        quad: 5
+        smartLowPoly: 10
+        generateParts: 20
+        geometryQualityDetailed: 20
+    parameters:
+      - name: face_limit
+        default: 100000
+        min: 1
+        max: 1000000
+        # 有序规则, 首个 when 命中的生效; UI 面数上限随模式实时变化。
+        dynamic_bounds:
+          - min: 500
+            max: 10000
+            when:
+              smart_low_poly: true
+              quad: true
+          - min: 500
+            max: 20000
+            when:
+              smart_low_poly: true
+          - max: 150000
+            when:
+              quad: true
+          - max: 2000000
+            when:
+              geometry_quality: detailed
+      - name: geometry_quality
+        display_name: "Geometry Quality"
+        category: Input
+        type: ENUM
+        options: [standard, detailed]
+        default: standard
+        ui_style:
+          hide_title: false
+          enum_style: expand
+      - name: quad
+        display_name: "Quad Mesh"
+        category: Input
+        type: BOOLEAN
+        default: false
+      - name: smart_low_poly
+        display_name: "Smart Low Poly"
+        category: Input
+        type: BOOLEAN
+        default: false
+      - name: generate_parts
+        display_name: "Generate Parts"
+        category: Input
+        type: BOOLEAN
+        default: false
+
+  - modelId: "TRIPO-P2"
+    modelName: "TRIPO P2"
+    inherit_from: TRIPO-P1
+    abstract: true
+    # 各版本只覆盖 endpoint.model, 其余中转配置继承自 TRIPO-P1
+    endpoint:
+      model: "P2-20260801"
+    # P2 基础 100 积分, 四边面加价 5, 贴图加价与 P1 相同
+    pricing:
+      defaults:
+        base: 100
+        textBase: 100
+        quad: 5
+    parameters:
+      - name: face_limit
+        min: 48
+        max: 50000
+        dynamic_bounds:
+          - max: 25000
+            when:
+              quad: true
+      - name: quad
+        display_name: "Quad Mesh"
+        category: Input
+        type: BOOLEAN
+        default: false
+
+  - modelId: "TRIPO-P1"
+    modelName: "TRIPO P1"
+    abstract: true
+    provider: tripo
+    category: MODEL_GENERATION
+    # 三种输入共用 DCC 中转; builder 按 input_mode 选择 Tripo OpenAPI v3 路径。
+    # model 为 Tripo 侧的模型版本号, 以 Tripo 最终提供的为准; 后端可按渠道元数据 endpoint.model 覆盖。
+    endpoint:
+      help_url: "https://shimo.im/docs/47kgMZ7nj4Sm963V"
+      auth: tripo
+      base_url: "{tripo_api_base_url}"
+      entry: generation/image-to-model
+      method: POST
+      model: "P1-20260311"
+      request_builder: TripoV3ModelBuilder
+      response_parser: TripoV3TaskParser
+    input_processors:
+      - processor: RenderProcessor
+        group: main_image
+        visible_when:
+          input_mode: [Single, Multiview, null, ""]
+        input_mapping:
+          render_sources: reference_images
+        output_mapping:
+          rendered_images: reference_images
+      - processor: RenderProcessor
+        group: left_view
+        visible_when:
+          input_mode: Multiview
+        input_mapping:
+          render_sources: left_view
+        output_mapping:
+          rendered_images: left_view
+      - processor: RenderProcessor
+        group: back_view
+        visible_when:
+          input_mode: Multiview
+        input_mapping:
+          render_sources: back_view
+        output_mapping:
+          rendered_images: back_view
+      - processor: RenderProcessor
+        group: right_view
+        visible_when:
+          input_mode: Multiview
+        input_mapping:
+          render_sources: right_view
+        output_mapping:
+          rendered_images: right_view
+    parameters:
+      - name: input_mode
+        display_name: "Input Mode"
+        category: Input
+        type: ENUM
+        options: [Single, Multiview, Text]
+        default: Single
+        ui_style:
+          enum_style: expand
+          fit_labels: true
+          option_labels:
+            Single: "Single image"
+            Text: "Text to 3D"
+      - name: prompt
+        display_name: "Prompt"
+        category: Input
+        type: STRING
+        default: ""
+        visible_when:
+          input_mode: Text
+        required_when:
+          input_mode: Text
+        ui_style:
+          multiline: true
+          resizable: true
+          plain_text: true
+      - name: negative_prompt
+        display_name: "Negative Prompt"
+        category: Input
+        type: STRING
+        default: ""
+        visible_when:
+          input_mode: Text
+      - name: reference_images
+        display_name: "Reference Image (Front)"
+        category: Input
+        type: IMAGE_LIST
+        limit: 1
+        visible_when:
+          input_mode: [Single, Multiview]
+        ui_style:
+          hide_title: false
+      - name: left_view
+        display_name: "Left View (Optional)"
+        category: Input
+        type: IMAGE_LIST
+        limit: 1
+        visible_when:
+          input_mode: Multiview
+      - name: back_view
+        display_name: "Back View (Optional)"
+        category: Input
+        type: IMAGE_LIST
+        limit: 1
+        visible_when:
+          input_mode: Multiview
+      - name: right_view
+        display_name: "Right View (Optional)"
+        category: Input
+        type: IMAGE_LIST
+        limit: 1
+        visible_when:
+          input_mode: Multiview
+      - name: face_limit
+        display_name: "Face Limit"
+        category: Input
+        type: INT
+        default: 5000
+        min: 48
+        max: 20000
+        dynamic_bounds:
+          - min: 50
+            when:
+              input_mode: Text
+        ui_style:
+          hide_title: false
+      - name: texture_type
+        display_name: "Texture Type"
+        category: Input
+        type: ENUM
+        options: [Disable, Default, PBR]
+        default: Default
+        ui_style:
+          hide_title: false
+          enum_style: expand
+      - name: texture_quality
+        display_name: "Texture Quality"
+        category: Input
+        type: ENUM
+        options: [standard, detailed]
+        default: detailed
+        ui_style:
+          hide_title: false
+          enum_style: expand
+      - name: auto_size
+        display_name: "Auto Size"
+        category: Input
+        type: ENUM
+        options: [Disable, Enable]
+        default: Enable
+        ui_style:
+          hide_title: false
+          enum_style: expand
+      # P/H 全系通用的可选参数(P1 后端 paramsConfigJson 同样下发)。
+      - name: orientation
+        display_name: "Orientation"
+        category: Input
+        type: ENUM
+        options: [default, align_image]
+        default: default
+        visible_when:
+          input_mode: [Single, Multiview]
+        ui_style:
+          hide_title: false
+          enum_style: expand
+      - name: texture_alignment
+        display_name: "Texture Alignment"
+        category: Input
+        type: ENUM
+        options: [original_image, geometry]
+        default: original_image
+        visible_when:
+          input_mode: [Single, Multiview]
+        ui_style:
+          hide_title: false
+          enum_style: expand
+    request_builder: TripoV3ModelBuilder
+    response_parser: TripoV3TaskParser
+    actions:
+      generate:
+        display_name: "Generate Model"
+        description: "Generate a 3D model from text or reference images"
+    default_action: generate
+    pricing:
+      resolver: TripoModelPricingResolver
+      # Tripo 3D 的本地积分价格, 不接受 DCC 目录价格覆盖。
+      # P1 不支持 quad / smart_low_poly / generate_parts / geometry_quality。
+      defaults:
+        base: 40
+        textBase: 30
+        texture: 10
+        textureHighQuality: 10

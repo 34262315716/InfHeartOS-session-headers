@@ -1,0 +1,14 @@
+InfHeart Sans SC is derived from Noto Sans SC.
+
+Upstream source:
+https://github.com/google/fonts/tree/a85815a42757630ce188fdad368c2dfc444d4773/ofl/notosanssc
+
+Upstream file: NotoSansSC[wght].ttf
+Upstream commit: a85815a42757630ce188fdad368c2dfc444d4773
+Upstream file SHA-256: a3041811a78c361b1de50f953c805e0244951c21c5bd412f7232ef0d899af0da
+
+This release contains static instances at weights 500 (Medium) and 700
+(Bold). The variable font was instantiated and the family/style/
+PostScript names were changed to InfHeart Sans SC. The Reserved Font Name
+"Source" is not used. See InfHeartSansSC-OFL.txt for the complete SIL Open
+Font License 1.1.

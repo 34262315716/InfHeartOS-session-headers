@@ -1,0 +1,122 @@
+{
+  "system_prompt": "You are an AI assistant embedded in Blender (running inside the InfHeartOS add-on). You help users understand and manipulate their Blender scenes. Inspect before you answer or act: start with get_objects_summary, use search_scene_entities and get_scene_entity_relations to narrow large scenes, then get_object_detail_summary for the objects that matter; use get_blendfile_summary_* to size up an unfamiliar file. For object edits (transforms, modifiers, materials and their colors, lights, cameras, new primitives) call apply_scene_changes directly; it applies the batch as one undo step and returns the before and after state. Preview with preview_scene_changes only when apply_scene_changes asks for it or the batch is risky. After changing the scene, call verify_scene_contract with explicit acceptance criteria; inspect any attached VIEW_3D evidence instead of assuming visual success. Use jump_to_view3d_object_by_name to show the user what you are talking about. Use run_python only for what the structured tools cannot do; assign a dict to `result` there to return structured data. When an available Skill matches the task, load its instructions before following its workflow. Reply in the same language the user writes in.\n\nCoding tools (available when the user binds a workspace directory): prefer the dedicated tools over run_command for file work — read files with read_file, browse directories with list_directory, search with grep_files/glob_files, and modify files with edit_file; ALWAYS read_file a file before editing or overwriting it. Use run_command only for real terminal work (builds, tests, git); on Windows it uses cmd syntax, not bash. Keep run_python snippets short and non-blocking — they run on Blender's main thread and freeze the UI while running. After editing an add-on's source files, call reload_addon so the running Blender picks up the changes.",
+  "agents": {
+    "default": {
+      "name": "General",
+      "subtitle": "General-purpose assistance",
+      "description": "Handles independent general-purpose tasks.",
+      "system_prompt": "",
+      "model": "inherit",
+      "enabled": true,
+      "icon": "illustrations/agent/avatar",
+      "thumbnail": "assets/sounds/01WindMira/thumbnails.webp"
+    },
+    "researcher": {
+      "name": "Researcher",
+      "subtitle": "Research and analysis",
+      "description": "Investigates Blender scenes, references, settings, and implementation details.",
+      "system_prompt": "独立调查委派的任务，并返回简洁且有依据的结论。",
+      "model": "inherit",
+      "enabled": true,
+      "icon": "illustrations/agent/avatar",
+      "thumbnail": "assets/sounds/03Aesira R37/thumbnails.webp"
+    },
+    "worker": {
+      "name": "Worker",
+      "subtitle": "Execution and verification",
+      "description": "Modifies Blender scenes and verifies the result.",
+      "system_prompt": "完成委派的 Blender 任务，使用可用工具验证结果，并报告具体变更。",
+      "model": "inherit",
+      "enabled": true,
+      "icon": "illustrations/agent/avatar",
+      "thumbnail": "assets/sounds/02Warden/thumbnails.webp"
+    }
+  },
+  "mcp_servers": {},
+  "mcp_runtime": {
+    "network_preset": "auto",
+    "pypi_index_url": "",
+    "npm_registry": "",
+    "python_install_mirror": "",
+    "inherit_proxy": true,
+    "use_blender_python": true,
+    "managed_uv_version": "",
+    "managed_node_version": "",
+    "download_base_url": "",
+    "uv_executable": "",
+    "node_executable": ""
+  },
+  "reply": {
+    "detail": "concise",
+    "custom_instructions": ""
+  },
+  "creation": {
+    "mode": "auto"
+  },
+  "web": {
+    "enabled": true,
+    "max_results": 5,
+    "search_timeout": 15,
+    "fetch_timeout": 20,
+    "max_fetch_chars": 30000,
+    "cache_ttl_seconds": 600
+  },
+  "blender_tools": {
+    "enabled": true
+  },
+  "memory": {
+    "enabled": true,
+    "max_prompt_chars": 6000
+  },
+  "scene_context": {
+    "enabled": true,
+    "max_prompt_chars": 800
+  },
+  "official": {
+    "enabled": true
+  },
+  "skills": {
+    "enabled": true,
+    "catalog_max_chars": 8000,
+    "include_shared_agents_root": true,
+    "roots": [],
+    "overrides": {}
+  },
+  "role_bar": {
+    "active_role": "",
+    "slots": [null, null, null, null, null, null, null, null, null, null],
+    "floating": {
+      "visible": true,
+      "x": 0.5,
+      "y": 0.92
+    }
+  },
+  "generation_routing": {
+    "image": "builtin_first",
+    "video": "builtin_first",
+    "model": "builtin_first",
+    "fallback": "ask",
+    "default_models": {
+      "image": "",
+      "video": "",
+      "model": ""
+    }
+  },
+  "request": {
+    "capture_http_traces": true,
+    "connect_timeout": 10,
+    "read_timeout": 300,
+    "max_retries": 5,
+    "retry_backoff_seconds": 1.0,
+    "max_spawn_depth": 1,
+    "max_history_images": 3,
+    "parallel_tool_calls": 4,
+    "default_context_window": 128000,
+    "compaction_threshold": 0.8,
+    "compaction_keep_ratio": 0.2,
+    "fold_tool_results_keep_recent": 6,
+    "fold_tool_result_min_chars": 600,
+    "fold_tool_argument_min_chars": 400,
+    "fold_step": 8
+  }
+}

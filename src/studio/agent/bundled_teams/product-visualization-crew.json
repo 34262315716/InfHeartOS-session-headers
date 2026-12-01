@@ -1,0 +1,59 @@
+{
+  "schema": 1,
+  "kind": "team",
+  "id": "product-visualization-crew",
+  "name": "Product Visualization Crew",
+  "description": "A product-image team for shot planning, model preparation, lookdev, lighting, rendering, and independent review.",
+  "goal": "Turn a product model and brief into a polished, verified product visual.",
+  "translations": {
+    "zh_HANS": {
+      "name": "产品视觉团队",
+      "description": "负责镜头规划、模型准备、材质开发、灯光、渲染和独立评审的产品图像团队。",
+      "goal": "将产品模型和需求转化为精致且经过验证的产品视觉。"
+    },
+    "ja_JP": {
+      "name": "製品ビジュアライゼーションチーム",
+      "description": "ショット計画、モデル準備、ルック開発、照明、レンダー、独立レビューを行う製品画像チームです。",
+      "goal": "製品モデルと要望から、洗練され検証済みの製品ビジュアルを作成します。"
+    },
+    "ko_KR": {
+      "name": "제품 시각화 팀",
+      "description": "샷 기획, 모델 준비, 룩뎁, 조명, 렌더링, 독립 검토를 담당하는 제품 이미지 팀입니다.",
+      "goal": "제품 모델과 요구 사항을 세련되고 검증된 제품 비주얼로 만듭니다."
+    }
+  },
+  "coordination_mode": "sequential",
+  "members": [
+    {
+      "role_id": "brief-analyst",
+      "slot": "lead",
+      "stage_ids": [
+        "shot-brief"
+      ]
+    },
+    {
+      "role_id": "product-renderer",
+      "slot": "worker",
+      "stage_ids": [
+        "product-prep",
+        "light-and-frame",
+        "product-render"
+      ]
+    },
+    {
+      "role_id": "lookdev-lighting-artist",
+      "slot": "specialist",
+      "stage_ids": [
+        "product-lookdev"
+      ]
+    },
+    {
+      "role_id": "quality-reviewer",
+      "slot": "reviewer",
+      "stage_ids": [
+        "render-review"
+      ]
+    }
+  ],
+  "enabled": true
+}

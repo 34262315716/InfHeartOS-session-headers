@@ -1,0 +1,4 @@
+interface:
+  display_name: "Create Role"
+  short_description: "Build a reusable Agent role"
+  default_prompt: "Use $create-role to create a reusable Blender Agent role."

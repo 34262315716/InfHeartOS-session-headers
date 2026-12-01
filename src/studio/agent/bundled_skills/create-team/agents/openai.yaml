@@ -1,0 +1,4 @@
+interface:
+  display_name: "Create Team"
+  short_description: "Build a reusable Agent team"
+  default_prompt: "Use $create-team to assemble a reusable team of Blender Agent roles."

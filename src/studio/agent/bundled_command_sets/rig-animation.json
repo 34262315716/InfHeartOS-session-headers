@@ -1,0 +1,174 @@
+{
+  "schema": 1,
+  "kind": "command_set",
+  "id": "rig-animation",
+  "name": "Rigging and Animation",
+  "description": "Rig inspection, controls, posing, animation, and motion review commands.",
+  "icon": "commands/inspect_character_rig",
+  "translations": {
+    "zh_HANS": {
+      "name": "绑定与动画",
+      "description": "用于绑定检查、控制器、姿态、动画和动作评审的指令。"
+    },
+    "ja_JP": {
+      "name": "リギングとアニメーション",
+      "description": "リグ確認、コントロール、ポーズ、アニメーション、動きのレビューを行うコマンド。"
+    },
+    "ko_KR": {
+      "name": "리깅 및 애니메이션",
+      "description": "리그 점검, 컨트롤, 포즈, 애니메이션, 동작 검토 명령입니다."
+    }
+  },
+  "commands": [
+    {
+      "id": "inspect-character-rig",
+      "name": "Inspect character rig",
+      "prompt": "Inspect the character, armature, hierarchy, scale, rest pose, bone orientation, constraints, drivers, weights, shape keys, control conventions, and target motion requirements. Report blockers before changing data.",
+      "description": "Understand the deformation system before rig work.",
+      "icon": "commands/inspect_character_rig",
+      "mode": "send",
+      "translations": {
+        "zh_HANS": {
+          "name": "检查角色绑定",
+          "prompt": "检查角色、骨架、层级、尺度、静置姿态、骨骼朝向、约束、驱动、权重、形态键、控制器规范和目标动作需求。修改数据前先报告阻塞项。",
+          "description": "绑定工作前理解变形系统。"
+        },
+        "ja_JP": {
+          "name": "キャラクターリグを確認",
+          "description": "リグ作業の前に変形システムを把握します。",
+          "prompt": "キャラクター、アーマチュア、階層、スケール、レストポーズ、ボーンの向き、制約、ドライバー、ウェイト、シェイプキー、コントロールの規約、目標動作の要件を確認してください。データを変更する前に阻害要因を報告してください。"
+        },
+        "ko_KR": {
+          "name": "캐릭터 리그 점검",
+          "description": "리그 작업 전에 변형 시스템을 파악합니다.",
+          "prompt": "캐릭터, 아마추어(Armature), 계층, 크기, 레스트 포즈, 본 방향, 컨스트레인트, 드라이버, 웨이트, 셰이프 키, 컨트롤 규칙 및 목표 동작 요건을 점검해 주세요. 데이터를 변경하기 전에 작업을 가로막는 문제를 보고해 주세요."
+        }
+      }
+    },
+    {
+      "id": "build-rig",
+      "name": "Build rig",
+      "prompt": "Build or repair the deformation rig for the approved requirements. Preserve source meshes, use clear bone naming and hierarchy, keep rest data stable, create dependable constraints, and validate major joint deformation before adding secondary systems.",
+      "description": "Create a reliable deformation skeleton.",
+      "icon": "commands/build_rig",
+      "mode": "send",
+      "translations": {
+        "zh_HANS": {
+          "name": "创建绑定",
+          "prompt": "根据已批准需求创建或修复变形绑定。保留源网格，使用清晰骨骼命名和层级，保持静置数据稳定，建立可靠约束，并在添加次级系统前验证主要关节变形。",
+          "description": "创建可靠的变形骨架。"
+        },
+        "ja_JP": {
+          "name": "リグを作成",
+          "description": "信頼できる変形スケルトンを作ります。",
+          "prompt": "承認された要件に合わせて変形リグを作成または修復してください。元メッシュを保ち、明確なボーン命名と階層を使い、レストデータを安定させ、信頼できる制約を作り、二次システムを加える前に主要関節の変形を検証してください。"
+        },
+        "ko_KR": {
+          "name": "리그 제작",
+          "description": "안정적인 변형 스켈레톤을 만듭니다.",
+          "prompt": "승인된 요구 사항에 맞게 변형 리그를 만들거나 수정해 주세요. 원본 메시를 보존하고 명확한 본 이름과 계층을 사용하며 레스트 데이터를 안정적으로 유지하세요. 안정적인 컨스트레인트를 만들고 보조 시스템을 추가하기 전에 주요 관절의 변형을 검증해 주세요."
+        }
+      }
+    },
+    {
+      "id": "create-control-rig",
+      "name": "Create control rig",
+      "prompt": "Create animator-facing controls for the required body, face, props, and switches. Keep control shapes readable, transforms predictable, spaces explicit, defaults recoverable, and technical bones hidden from normal animation use.",
+      "description": "Provide clear controls for repeatable posing.",
+      "icon": "commands/create_control_rig",
+      "mode": "send",
+      "translations": {
+        "zh_HANS": {
+          "name": "创建控制器",
+          "prompt": "为所需身体、面部、道具和切换创建动画师控制器。保持控制形状清晰、变换可预测、空间明确、默认状态可恢复，并让技术骨骼不干扰正常动画。",
+          "description": "提供清晰且可重复摆姿的控制器。"
+        },
+        "ja_JP": {
+          "name": "コントロールリグを作成",
+          "description": "繰り返し可能なポーズのために明確な操作系を作ります。",
+          "prompt": "必要な身体、顔、小道具、切り替え用のアニメーター向けコントロールを作成してください。コントロール形状を見やすくし、変換を予測しやすく、空間を明確にし、初期値を復元できるようにし、技術用ボーンは通常のアニメーション操作から隠してください。"
+        },
+        "ko_KR": {
+          "name": "컨트롤 리그 제작",
+          "description": "반복 가능한 포즈를 위한 명확한 컨트롤을 제공합니다.",
+          "prompt": "필요한 몸, 얼굴, 소품, 스위치용 애니메이터 컨트롤을 만들어 주세요. 컨트롤 모양은 명확하게 하고 변환은 예측 가능하게 하며 공간을 명시하고 기본값을 복구할 수 있게 하며 기술용 본은 일반 애니메이션 작업에서 숨겨 주세요."
+        }
+      }
+    },
+    {
+      "id": "create-pose",
+      "name": "Create pose",
+      "prompt": "Create the requested key pose using controls, not destructive rest-pose edits. Check balance, action line, silhouette, joint compression, contact, prop grip, facial intent, costume intersections, and camera presentation.",
+      "description": "Build a clean key pose through the rig.",
+      "icon": "commands/create_pose",
+      "mode": "send",
+      "translations": {
+        "zh_HANS": {
+          "name": "创建关键姿态",
+          "prompt": "使用控制器而非破坏性静置姿态修改创建所需关键姿态。检查平衡、动作线、轮廓、关节压缩、接触、道具握持、表情意图、服装穿插和镜头呈现。",
+          "description": "通过绑定建立干净的关键姿态。"
+        },
+        "ja_JP": {
+          "name": "ポーズを作成",
+          "description": "リグで整ったキーポーズを作ります。",
+          "prompt": "レストポーズを破壊的に編集せず、コントロールを使って指定されたキーポーズを作成してください。バランス、動線、シルエット、関節の圧縮、接触、小道具の握り、表情の意図、衣装のめり込み、カメラでの見え方を確認してください。"
+        },
+        "ko_KR": {
+          "name": "포즈 제작",
+          "description": "리그로 깔끔한 키 포즈를 만듭니다.",
+          "prompt": "레스트 포즈를 파괴적으로 수정하지 말고 컨트롤을 사용해 요청한 키 포즈를 만들어 주세요. 균형, 동세, 실루엣, 관절 압축, 접촉, 소품 파지, 표정 의도, 의상 관통, 카메라 표현을 확인해 주세요."
+        }
+      }
+    },
+    {
+      "id": "animate-shot",
+      "name": "Animate shot",
+      "prompt": "Animate the approved shot from blocking to spline and polish. Respect frame range, beats, timing, arcs, spacing, contacts, camera intent, secondary motion, and control ownership; save recoverable milestones between passes.",
+      "description": "Execute a staged, recoverable animation pass.",
+      "icon": "commands/animate_shot",
+      "mode": "send",
+      "translations": {
+        "zh_HANS": {
+          "name": "制作镜头动画",
+          "prompt": "按白盒、曲线和润色阶段制作已批准镜头动画。遵守帧范围、节拍、时间、弧线、间距、接触、镜头意图、次级运动和控制器归属，并在各轮间保存可恢复里程碑。",
+          "description": "执行分阶段且可恢复的动画制作。"
+        },
+        "ja_JP": {
+          "name": "ショットをアニメーション化",
+          "description": "段階的で復旧可能なアニメーション作業を進めます。",
+          "prompt": "承認済みショットを、ブロッキングからスプライン、仕上げまで段階的にアニメーション化してください。フレーム範囲、ビート、タイミング、弧、間隔、接触、カメラ意図、二次動作、コントロールの担当を守り、各工程の間に、復元可能な作業状態を保存してください。"
+        },
+        "ko_KR": {
+          "name": "샷 애니메이션",
+          "description": "단계적이고 복구 가능한 애니메이션 작업을 수행합니다.",
+          "prompt": "승인된 샷을 블로킹부터 스플라인과 폴리싱까지 애니메이션해 주세요. 프레임 범위, 비트, 타이밍, 궤적, 간격, 접촉, 카메라 의도, 보조 동작, 컨트롤 소유권을 지키고 단계 사이마다 복구 가능한 이정표를 저장해 주세요."
+        }
+      }
+    },
+    {
+      "id": "review-motion",
+      "name": "Review motion",
+      "prompt": "Review the animation in viewport playback and targeted playblasts. Check timing, arcs, spacing, contacts, foot sliding, deformation, intersections, facial continuity, camera readability, popping controls, and frame-range delivery issues.",
+      "description": "Find visible and technical motion defects.",
+      "icon": "commands/review_motion",
+      "mode": "send",
+      "translations": {
+        "zh_HANS": {
+          "name": "评审动作",
+          "prompt": "通过视口播放和针对性预览评审动画。检查时间、弧线、间距、接触、脚底滑动、变形、穿插、表情连续、镜头可读性、控制器跳变和帧范围交付问题。",
+          "description": "查找可见和技术动作缺陷。"
+        },
+        "ja_JP": {
+          "name": "動きをレビュー",
+          "description": "視覚的および技術的な動きの問題を見つけます。",
+          "prompt": "ビューポート再生と対象を絞ったプレイブラストでアニメーションを確認してください。タイミング、弧、間隔、接触、足滑り、変形、めり込み、表情の連続性、カメラからの見やすさ、制御の跳ね、フレーム範囲の納品問題を確認してください。"
+        },
+        "ko_KR": {
+          "name": "동작 검토",
+          "description": "눈에 띄거나 기술적인 동작 결함을 찾습니다.",
+          "prompt": "뷰포트 재생과 필요한 플레이블라스트로 애니메이션을 검토해 주세요. 타이밍, 궤적, 간격, 접촉, 발 미끄러짐, 변형, 관통, 표정 연속성, 카메라 가독성, 컨트롤 튐, 프레임 범위 납품 문제를 확인해 주세요."
+        }
+      }
+    }
+  ]
+}

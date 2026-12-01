@@ -1,0 +1,50 @@
+{
+  // 注意：請勿缺失或刪除任何一行，否則會報錯
+  // Warning: Do not miss or delete any line of information, otherwise an error will occur
+  // 注意：いずれの行も欠落させないでください。欠落するとエラーが発生します
+  "library": {
+    // 音色库名称
+    // Sound library name
+    // 音色ライブラリ名
+    "name": {
+      "en": "Aesira·R37",
+      "zh-TW": "艾希菈·R37",
+      "zh-CN": "艾希菈·R37",
+      "ja": "アエシラ·R37"
+    },
+    "version": "1.0.0",
+    "author": "ACGGIT",
+    "license": "CC-BY",
+    "website": "https://acggit.com/",
+    
+    // 缩略图将显示在音色面板
+    // Thumbnail will be displayed in the sound panel
+    // サムネイルは音色パネルに表示されます
+    "thumbnail": "thumbnails.webp",
+    
+    // 短描述显示在音色面板(16个字母或12个汉字)
+    // Short description displayed in the sound panel (max 16 letters or 12 Chinese characters)
+    // 音色パネルに表示される短い説明（英字16文字または漢字12文字以内）
+    "short_description": {
+      "en": "[JP]Cold cyber tone",
+      "zh-TW": "[JP]高冷電子風格",
+      "zh-CN": "[JP]高冷电子风格",
+      "ja": "[JP]冷たい電子音声"
+    },
+    
+    // 完整長描述（不會顯示在面板，可用於詳細介紹）
+    // Full long description (not displayed on the panel, for detailed introduction)
+    // 完全な長い説明（パネルには表示されません、詳細説用）
+    "description": {
+      "en": "Aesira CRAFTER R37, a cold and aloof electronic mechanical voice. With subtle electronic timbre texture, calm and concise tone. Suitable for system prompts, data feedback, charging response, warning hints and command dialogue, with unique cyber electronic atmosphere.",
+      "zh-TW": "Aesira CRAFTER R37，高冷電子機械語音。聲線冷靜疏離，內含細微電子音質紋理，風格清冷克制。適用系統提示、數據回饋、充能反饋、警告提示與指令對話，充滿賽博電子氛圍。",
+      "zh-CN": "Aesira CRAFTER R37，高冷电子机械语音。声线冷静疏离，带有细腻电子音效质感，气质清冷克制。适用于系统提示、数据反馈、充能应答、警报提示与指令交互，自带赛博电子氛围感。",
+      "ja": "Aesira CRAFTER R37、高潔で冷めた電子機械ボイス。繊細な電子音調を含み、冷静で簡素な口調。システム通知・データ応答・充能・警告・指令対話に対応し、サイバーな電子雰囲気を持つ。"
+    },
+    
+    // 用于语音分类
+    // Used for voice/language classification
+    // 音声分類用
+    "voice_language": "ja"
+  }
+}

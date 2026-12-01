@@ -1,0 +1,46 @@
+{
+  "greeting": "Let us begin together.",
+  "suggestion": "Let us try one small step, then decide from the result.",
+  "failure": "This step is not complete yet. Let us inspect the cause before continuing.",
+  "ready": "I am ready. Let us begin.",
+  "complete": "The verified results are in this task.",
+  "handoff": "Next is {fact}. I will take this step.",
+  "error": "This needs attention: {fact}. Let us resolve it first.",
+  "current_task": "Current task: {fact}.",
+  "proposal": "For {fact}, I suggest keeping the existing version for comparison.",
+  "translations": {
+    "zh_HANS": {
+      "greeting": "我们一起开始吧。",
+      "suggestion": "先做一个小步骤，再根据结果决定下一步。",
+      "failure": "这一步还没完成，我们看看原因再继续。",
+      "ready": "我准备好了，一起开始吧。",
+      "complete": "这次的成果已经在任务中，可以查看了。",
+      "handoff": "接下来是「{fact}」，这一段交给我。",
+      "error": "当前需要处理：{fact}。我们先解决这一项。",
+      "current_task": "当前任务：{fact}。",
+      "proposal": "关于「{fact}」，我建议先保留现有版本，再作比较。"
+    },
+    "ja_JP": {
+      "greeting": "一緒に始めましょう。",
+      "suggestion": "まず小さな一歩を試して、その結果から次を決めましょう。",
+      "failure": "このステップはまだ完了していません。原因を確認してから続けましょう。",
+      "ready": "準備できました。一緒に始めましょう。",
+      "complete": "確認済みの結果をこのタスクでご覧いただけます。",
+      "handoff": "次は「{fact}」です。このステップを担当します。",
+      "error": "「{fact}」への対応が必要です。まずこれを解決しましょう。",
+      "current_task": "現在のタスク：{fact}。",
+      "proposal": "「{fact}」については、比較用に今のバージョンを残すことを提案します。"
+    },
+    "ko_KR": {
+      "greeting": "함께 시작해요.",
+      "suggestion": "먼저 작은 단계를 시도하고 결과를 보고 다음 단계를 정해요.",
+      "failure": "이 단계는 아직 완료되지 않았습니다. 원인을 확인한 뒤 계속해요.",
+      "ready": "준비됐습니다. 함께 시작해요.",
+      "complete": "검증된 결과를 이 작업에서 확인할 수 있습니다.",
+      "handoff": "다음은 '{fact}'입니다. 이 단계를 맡겠습니다.",
+      "error": "'{fact}'에 대한 조치가 필요합니다. 먼저 이 문제를 해결해요.",
+      "current_task": "현재 작업: {fact}.",
+      "proposal": "'{fact}'에 대해서는 비교를 위해 현재 버전을 보존하는 것을 제안합니다."
+    }
+  }
+}

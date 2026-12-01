@@ -1,0 +1,176 @@
+{
+  "schema": 1,
+  "kind": "command_set",
+  "id": "character-production",
+  "name": "Character Production",
+  "description": "Character intent, form, topology, material, posing, and review commands.",
+  "icon": "commands/define_character",
+  "translations": {
+    "zh_HANS": {
+      "name": "角色制作",
+      "description": "用于角色意图、形体、拓扑、材质、姿态和评审的指令。"
+    },
+    "ja_JP": {
+      "name": "キャラクター制作",
+      "description": "キャラクターの意図、形体、トポロジー、マテリアル、ポーズ、レビューのコマンド。"
+    },
+    "ko_KR": {
+      "name": "캐릭터 제작",
+      "description": "캐릭터 의도, 형태, 토폴로지, 재질, 포즈, 검토 명령입니다."
+    }
+  },
+  "commands": [
+    {
+      "id": "define-character",
+      "name": "Define character",
+      "prompt": "Turn the brief and references into a character production sheet: identity, silhouette, proportions, costume layers, material language, target use, required poses, deformation needs, and delivery constraints. Mark reference ambiguities.",
+      "description": "Create a production-ready character target.",
+      "icon": "commands/define_character",
+      "mode": "send",
+      "translations": {
+        "zh_HANS": {
+          "name": "定义角色",
+          "prompt": "将需求和参考整理为角色制作单：身份、轮廓、比例、服装层、材质语言、目标用途、所需姿态、变形需求和交付约束，并标记参考中的歧义。",
+          "description": "建立可直接制作的角色目标。"
+        },
+        "ja_JP": {
+          "name": "キャラクターを定義",
+          "description": "制作に使えるキャラクターの目標を定めます。",
+          "prompt": "要望と参考を、キャラクター制作仕様にまとめてください。個性、シルエット、プロポーション、衣装の重なり、素材表現、用途、必要なポーズ、変形要件、納品条件を含め、参考の曖昧な点を明記してください。"
+        },
+        "ko_KR": {
+          "name": "캐릭터 정의",
+          "description": "실제 제작에 사용할 캐릭터 목표 사양을 정합니다.",
+          "prompt": "요구 사항과 참고 자료를 캐릭터 제작 명세로 정리해 주세요. 정체성, 실루엣, 비율, 의상 레이어, 재질 표현, 사용 목적, 필요한 포즈, 변형 요구 사항, 납품 조건을 포함하고 참고 자료의 모호한 점을 표시해 주세요."
+        }
+      }
+    },
+    {
+      "id": "shape-character",
+      "name": "Shape character",
+      "prompt": "Build or refine the character from primary silhouette and proportions to secondary forms. Preserve symmetry and non-destructive construction where useful, compare against front and side references, and delay small detail until the large forms read correctly.",
+      "description": "Establish readable anatomy, costume mass, and silhouette.",
+      "icon": "commands/shape_character",
+      "mode": "send",
+      "translations": {
+        "zh_HANS": {
+          "name": "塑造角色",
+          "prompt": "从主要轮廓和比例到次级形体构建或优化角色。按需保留对称与非破坏性结构，对照正侧参考，并在大形正确前推迟小细节。",
+          "description": "建立清晰的解剖、服装体量和轮廓。"
+        },
+        "ja_JP": {
+          "name": "キャラクターの形を作成",
+          "description": "解剖学的形状、衣装の量感、シルエットを明確にします。",
+          "prompt": "キャラクターを、大きなシルエットとプロポーションから二次的な形状へ順に作成または調整してください。有効な場合は対称性と非破壊的な構造を保ち、正面・側面の参考と比較し、大きな形が正しく見えるまで細部の追加を待ってください。"
+        },
+        "ko_KR": {
+          "name": "캐릭터 형태 제작",
+          "description": "해부학적 형태, 의상의 덩어리, 실루엣을 명확하게 만듭니다.",
+          "prompt": "큰 실루엣과 비율에서 이차 형태 순으로 캐릭터를 제작하거나 다듬어 주세요. 유용한 경우 대칭과 비파괴 구조를 유지하고 정면 및 측면 참고 자료와 비교하며, 큰 형태가 올바르게 보일 때까지 작은 디테일은 미뤄 주세요."
+        }
+      }
+    },
+    {
+      "id": "build-character-topology",
+      "name": "Build character topology",
+      "prompt": "Inspect or build topology for the target use. Protect silhouette, joint loops, facial deformation zones, material boundaries, normals, and subdivision behavior; keep density intentional and report areas that remain unsuitable for animation.",
+      "description": "Prepare topology for deformation and delivery.",
+      "icon": "commands/build_character_topology",
+      "mode": "send",
+      "translations": {
+        "zh_HANS": {
+          "name": "制作角色拓扑",
+          "prompt": "根据目标用途检查或制作拓扑。保护轮廓、关节环线、面部变形区域、材质边界、法线和细分表现；保持密度有意图，并报告仍不适合动画的区域。",
+          "description": "为变形和交付准备拓扑。"
+        },
+        "ja_JP": {
+          "name": "キャラクターのトポロジーを作成",
+          "description": "変形と納品に適したトポロジーを準備します。",
+          "prompt": "用途に合わせてトポロジーを確認または作成してください。シルエット、関節ループ、顔の変形領域、マテリアル境界、法線、サブディビジョンの挙動を保ち、密度を意図的に配分し、アニメーションにまだ適さない部分を報告してください。"
+        },
+        "ko_KR": {
+          "name": "캐릭터 토폴로지 제작",
+          "description": "변형과 납품에 적합한 토폴로지를 준비합니다.",
+          "prompt": "사용 목적에 맞게 토폴로지를 점검하거나 제작해 주세요. 실루엣, 관절 루프, 얼굴 변형 영역, 재질 경계, 노멀, 서브디비전 동작을 보존하고 밀도를 의도적으로 배분하며, 아직 애니메이션에 적합하지 않은 영역을 보고해 주세요."
+        }
+      }
+    },
+    {
+      "id": "create-character-material",
+      "name": "Create character material",
+      "prompt": "Create or refine the selected character materials with consistent skin, fabric, hair, eye, metal, and accessory response. Preserve UV and texture provenance, use correct color spaces, and validate under neutral plus presentation lighting.",
+      "description": "Build coherent character surface response.",
+      "icon": "commands/create_character_material",
+      "skill_ref": "material-authoring",
+      "mode": "send",
+      "translations": {
+        "zh_HANS": {
+          "name": "制作角色材质",
+          "prompt": "创建或优化选定角色材质，使皮肤、织物、毛发、眼睛、金属和配饰具有一致响应。保留 UV 与纹理来源，使用正确色彩空间，并在中性和展示灯光下验证。",
+          "description": "建立连贯的角色表面表现。"
+        },
+        "ja_JP": {
+          "name": "キャラクターマテリアルを作成",
+          "description": "キャラクターの表面表現を統一します。",
+          "prompt": "選択したキャラクターマテリアルを作成または調整し、肌、布、髪、目、金属、装飾品の反応を統一してください。UV とテクスチャの出典を保持し、正しい色空間を使い、中立的な照明と発表用照明の両方で検証してください。"
+        },
+        "ko_KR": {
+          "name": "캐릭터 재질 제작",
+          "description": "캐릭터 표면의 빛에 대한 반응을 일관되게 구현합니다.",
+          "prompt": "선택한 캐릭터 재질을 만들거나 다듬어 피부, 천, 머리카락, 눈, 금속 및 액세서리의 빛에 대한 반응을 일관되게 구현해 주세요. UV와 텍스처 출처를 보존하고 올바른 색 공간을 사용하며 중립 조명과 프레젠테이션 조명 모두에서 검증해 주세요."
+        }
+      }
+    },
+    {
+      "id": "pose-character",
+      "name": "Pose character",
+      "prompt": "Create the requested character pose while preserving rig controls and rest data. Check balance, line of action, silhouette, hand and foot contact, joint volume, clothing intersections, facial intent, and camera readability.",
+      "description": "Build an expressive, technically clean pose.",
+      "icon": "commands/pose_character",
+      "mode": "send",
+      "translations": {
+        "zh_HANS": {
+          "name": "设计角色姿态",
+          "prompt": "在保留绑定控制器和静置数据的前提下创建所需角色姿态。检查平衡、动作线、轮廓、手脚接触、关节体积、服装穿插、表情意图和镜头可读性。",
+          "description": "建立有表现力且技术干净的姿态。"
+        },
+        "ja_JP": {
+          "name": "キャラクターにポーズを付ける",
+          "description": "表現力があり技術的にも適切なポーズを作成します。",
+          "prompt": "リグのコントロールとレスト状態のデータを保ち、指定されたキャラクターポーズを作成してください。バランス、動線、シルエット、手足の接触、関節の体積、衣服のめり込み、表情の意図、カメラからの見やすさを確認してください。"
+        },
+        "ko_KR": {
+          "name": "캐릭터 포즈 설정",
+          "description": "표현력이 있고 기술적으로 올바른 포즈를 만듭니다.",
+          "prompt": "리그 컨트롤과 레스트 데이터를 보존하면서 요청한 캐릭터 포즈를 만들어 주세요. 균형, 동세, 실루엣, 손발 접촉, 관절 볼륨, 의상 관통, 표정 의도, 카메라에서의 가독성을 확인해 주세요."
+        }
+      }
+    },
+    {
+      "id": "character-review",
+      "name": "Review character",
+      "prompt": "Review the character against the brief and target use. Check scale, silhouette, proportions, topology, deformation readiness, material consistency, texture paths, pose intersections, naming, object structure, and delivery completeness.",
+      "description": "Run a final character production check.",
+      "icon": "commands/character_review",
+      "skill_ref": "scene-health-check",
+      "mode": "send",
+      "translations": {
+        "zh_HANS": {
+          "name": "评审角色",
+          "prompt": "根据需求和目标用途评审角色。检查尺度、轮廓、比例、拓扑、变形准备、材质一致性、纹理路径、姿态穿插、命名、对象结构和交付完整性。",
+          "description": "执行最终角色制作检查。"
+        },
+        "ja_JP": {
+          "name": "キャラクターをレビュー",
+          "description": "キャラクター制作の最終確認を行います。",
+          "prompt": "要望と用途に照らしてキャラクターをレビューしてください。スケール、シルエット、プロポーション、トポロジー、変形への対応、マテリアルの統一、テクスチャパス、ポーズのめり込み、命名、オブジェクト構造、納品物の完全性を確認してください。"
+        },
+        "ko_KR": {
+          "name": "캐릭터 검토",
+          "description": "캐릭터 제작의 최종 점검을 수행합니다.",
+          "prompt": "요구 사항과 사용 목적에 따라 캐릭터를 검토해 주세요. 크기, 실루엣, 비율, 토폴로지, 변형 준비 상태, 재질 일관성, 텍스처 경로, 포즈 관통, 이름, 오브젝트 구조, 납품 완성도를 확인해 주세요."
+        }
+      }
+    }
+  ]
+}

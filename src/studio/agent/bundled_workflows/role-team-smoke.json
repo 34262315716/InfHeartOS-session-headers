@@ -1,0 +1,104 @@
+{
+  "schema": 1,
+  "kind": "workflow",
+  "id": "role-team-smoke",
+  "name": "Role Team Task",
+  "description": "A reusable plan that turns a brief into a verified Blender result.",
+  "goal": "Complete a user-defined Blender task with a matched role team.",
+  "translations": {
+    "zh_HANS": {
+      "name": "角色团队任务",
+      "description": "将简报转化为已验证 Blender 结果的可复用计划。",
+      "goal": "由匹配的角色团队完成用户指定的 Blender 任务。"
+    },
+    "ja_JP": {
+      "name": "ロールチームタスク",
+      "description": "要望を検証済みの Blender 成果物に変える再利用可能な計画です。",
+      "goal": "ユーザーが指定した Blender 作業を、適切なロールチームで完了します。"
+    },
+    "ko_KR": {
+      "name": "역할 팀 작업",
+      "description": "요구 사항을 검증된 Blender 결과물로 바꾸는 재사용 가능한 계획입니다.",
+      "goal": "사용자가 지정한 Blender 작업을 적합한 역할 팀으로 완료합니다."
+    }
+  },
+  "default_team_id": "atelier-core",
+  "stages": [
+    {
+      "id": "understand",
+      "name": "Understand goal",
+      "goal": "Turn the brief into a concrete plan and acceptance checks.",
+      "translations": {
+        "zh_HANS": {
+          "name": "理解目标",
+          "goal": "将简报转化为具体计划和验收检查项。"
+        },
+        "ja_JP": {
+          "name": "目標を理解",
+          "goal": "要望を具体的な計画と受け入れ確認にまとめてください。"
+        },
+        "ko_KR": {
+          "name": "목표 이해",
+          "goal": "요구 사항을 구체적인 계획과 수락 점검 항목으로 정리해 주세요."
+        }
+      },
+      "required_tags": ["analysis"],
+      "input_types": ["brief"],
+      "output_types": ["plan"],
+      "role_count": 1,
+      "required_slots": ["lead"],
+      "confirmation_required": false
+    },
+    {
+      "id": "execute",
+      "name": "Execute work",
+      "goal": "Execute the approved plan with reversible Blender changes.",
+      "translations": {
+        "zh_HANS": {
+          "name": "执行工作",
+          "goal": "通过可逆的 Blender 修改执行已批准计划。"
+        },
+        "ja_JP": {
+          "name": "作業を実行",
+          "goal": "承認済みの計画を、元に戻せる Blender の変更で実行してください。"
+        },
+        "ko_KR": {
+          "name": "작업 실행",
+          "goal": "승인된 계획을 되돌릴 수 있는 Blender 변경으로 실행해 주세요."
+        }
+      },
+      "required_tags": ["execution"],
+      "input_types": ["plan"],
+      "output_types": ["result"],
+      "role_count": 1,
+      "required_slots": ["worker"],
+      "confirmation_required": false
+    },
+    {
+      "id": "review",
+      "name": "Review result",
+      "goal": "Verify the result against the brief and report any blocker.",
+      "translations": {
+        "zh_HANS": {
+          "name": "审查结果",
+          "goal": "根据简报验证结果并报告任何阻塞项。"
+        },
+        "ja_JP": {
+          "name": "結果をレビュー",
+          "goal": "要望に照らして結果を検証し、阻害要因があれば報告してください。"
+        },
+        "ko_KR": {
+          "name": "결과 검토",
+          "goal": "요구 사항에 따라 결과를 검증하고 차단 요인이 있으면 보고해 주세요."
+        }
+      },
+      "required_tags": ["review"],
+      "input_types": ["result"],
+      "output_types": ["report"],
+      "role_count": 1,
+      "required_slots": ["reviewer"],
+      "review_required": true,
+      "confirmation_required": false
+    }
+  ]
+}

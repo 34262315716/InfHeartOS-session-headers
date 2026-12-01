@@ -1,0 +1,44 @@
+{
+  "schema": 1,
+  "kind": "team",
+  "id": "scene-replication-crew",
+  "name": "Scene Replication Crew",
+  "description": "A focused team for scene-image generation, per-element references, Tripo asset creation, reference matching, and independent review.",
+  "goal": "Recreate a user's memorable AI scene as a traceable and editable Blender result.",
+  "translations": {
+    "zh_HANS": {
+      "name": "名场面复刻团队",
+      "description": "专注于场景图生成、逐元素参考、Tripo 资产创建、参考匹配和独立评审的团队。",
+      "goal": "将用户的 AI 名场面复刻为来源可追溯且可编辑的 Blender 结果。"
+    },
+    "ja_JP": {
+      "name": "シーン再現チーム",
+      "description": "場面画像生成、要素ごとの参考、Tripo アセット作成、参考との照合、独立レビューに特化したチームです。",
+      "goal": "ユーザーの印象的な AI シーンを、出典を追跡でき編集可能な Blender 成果物として再現します。"
+    },
+    "ko_KR": {
+      "name": "장면 재현 팀",
+      "description": "장면 이미지 생성, 요소별 참고 자료, Tripo 에셋 제작, 참고 매칭, 독립 검토에 집중하는 팀입니다.",
+      "goal": "사용자의 인상적인 AI 장면을 출처 추적과 편집이 가능한 Blender 결과물로 재현합니다."
+    }
+  },
+  "coordination_mode": "sequential",
+  "members": [
+    {
+      "role_id": "brief-analyst",
+      "slot": "lead",
+      "stage_ids": ["recreation-brief"]
+    },
+    {
+      "role_id": "scene-recreator",
+      "slot": "worker",
+      "stage_ids": ["scene-image", "element-images", "tripo-assets", "asset-import", "reference-placement"]
+    },
+    {
+      "role_id": "quality-reviewer",
+      "slot": "reviewer",
+      "stage_ids": ["replica-review"]
+    }
+  ],
+  "enabled": true
+}

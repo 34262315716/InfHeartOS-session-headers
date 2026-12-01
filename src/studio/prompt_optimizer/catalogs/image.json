@@ -1,0 +1,90 @@
+{
+  "schema_version": 1,
+  "mode": "image",
+  "categories": [
+    {
+      "id": "subject",
+      "label": "Subject",
+      "items": [
+        {"id": "single_character", "label": "Single Character", "note": "Focus on one clearly defined main character.", "example": "Give the specified character a clear visual focus through a readable pose, silhouette, and defining features; supporting surroundings remain subordinate without changing the character's identity."},
+        {"id": "two_person_interaction", "label": "Two-Person Interaction", "note": "Two subjects with a clear relationship and interaction.", "example": "Make the relationship between the two specified subjects readable through gaze, gesture, spacing, and contact; keep their silhouettes distinct and their interaction consistent with the original action."},
+        {"id": "group_scene", "label": "Group Scene", "note": "Multiple subjects arranged with a clear hierarchy.", "example": "Arrange the specified group with a clear focal hierarchy, varied spacing, and readable overlaps; preserve the requested number, identities, and relationships instead of duplicating indistinct figures."},
+        {"id": "creatures_pets", "label": "Creatures & Pets", "note": "Animals or creatures as the main subject.", "example": "Emphasize the specified animal or creature through characteristic anatomy, posture, and surface detail; make its expression or behavior readable while preserving the chosen species and design."},
+        {"id": "product_still_life", "label": "Product Still Life", "note": "Product-style presentation of an object.", "example": "Present the specified object with a clear outline, readable construction, and material-appropriate reflections; use supporting space to emphasize its form without inventing branding or extra products."},
+        {"id": "architecture_space", "label": "Architecture & Space", "note": "Buildings or interior structures as the subject.", "example": "Make the specified building or interior the visual focus, with coherent structural connections, believable scale, aligned perspective, and a clear progression from foreground to deeper space."},
+        {"id": "vehicles_machines", "label": "Vehicles & Machines", "note": "Vehicles or mechanical subjects with structural detail.", "example": "Show the specified vehicle or machine from a readable angle, emphasizing connected structural parts, functional joints, and material differences while preserving its design and believable proportions."},
+        {"id": "environment_subject", "label": "Environment as Subject", "note": "The environment itself carries the image.", "example": "Let the environment carry the visual story through layered terrain or structures, atmospheric depth, and a clear focal area; keep existing figures secondary to the setting."}
+      ]
+    },
+    {
+      "id": "attributes",
+      "label": "Attributes",
+      "items": [
+        {"id": "high_detail", "label": "High Detail", "note": "Rich, refined detail on the main subject.", "example": "Concentrate fine detail on the subject's defining features, edges, and material structure; reduce competing background detail so the focal area stays legible rather than uniformly over-sharpened."},
+        {"id": "clean_silhouette", "label": "Clean Silhouette", "note": "Clear, readable outlines for key subjects.", "example": "Separate the subject from its surroundings through value contrast, controlled overlaps, and clear negative spaces; keep important contours readable without adding an artificial outline to every edge."},
+        {"id": "accurate_proportions", "label": "Accurate Proportions", "note": "Correct anatomy and object proportions.", "example": "Keep anatomy or object construction internally consistent, with believable joint placement, relative scale, and perspective; preserve intentional stylization while correcting accidental distortion or disconnected parts."},
+        {"id": "expressive_faces", "label": "Expressive Faces", "note": "Clear, engaging facial expressions.", "example": "Express the intended emotion through coordinated eyes, brows, mouth, and facial tension; retain the subject's identity and use the intensity appropriate to the scene rather than a generic exaggerated expression."},
+        {"id": "dynamic_poses", "label": "Dynamic Poses", "note": "Lively, energetic body poses.", "example": "Capture the intended action with a clear line of movement, convincing weight distribution, and purposeful limb placement; let clothing or secondary parts follow the motion without obscuring the silhouette."},
+        {"id": "clothing_accessories", "label": "Clothing & Accessories", "note": "Detailed outfits and accessories.", "example": "Clarify the existing outfit's silhouette, seams, layered construction, and material-specific folds; keep accessories attached and consistent with the character instead of replacing the wardrobe or adding unrelated ornaments."},
+        {"id": "material_textures", "label": "Material Textures", "note": "Convincing surface materials and textures.", "example": "Distinguish the chosen materials through surface grain, roughness, reflectivity, and appropriate translucency; align texture scale and highlights with the object's shape without adding wear to every surface."},
+        {"id": "color_depth", "label": "Color Depth", "note": "Layered, harmonious color palette.", "example": "Organize the existing colors into a clear dominant palette, supporting hues, and restrained accents; separate focal and background areas through value and saturation while preserving specified object colors."}
+      ]
+    },
+    {
+      "id": "scene",
+      "label": "Scene",
+      "items": [
+        {"id": "interior_space", "label": "Interior Space", "note": "Indoor environment with clear spatial depth.", "example": "Establish a coherent interior with readable foreground, middle ground, and background; use perspective, openings, and occlusion to show depth while keeping the subject grounded at a believable scale."},
+        {"id": "city_streets", "label": "City Streets", "note": "Urban streetscape with believable detail.", "example": "Build a readable streetscape with consistent building scale, pavement perspective, and clear circulation; choose street details that fit the specified location and keep the main subject distinct from visual clutter."},
+        {"id": "natural_landscape", "label": "Natural Landscape", "note": "Natural scenery such as mountains, forests, or water.", "example": "Layer terrain and natural features from foreground to distance, with believable transitions in scale, texture, and atmosphere; use the specified ecosystem and landforms to support the focal subject."},
+        {"id": "scifi_space", "label": "Sci-Fi Space", "note": "Futuristic or science-fiction environment.", "example": "Create a coherent futuristic setting with connected structures, purposeful access routes, and functional equipment; repeat a consistent design language and material logic instead of scattering unrelated glowing details."},
+        {"id": "ancient_setting", "label": "Historical Setting", "note": "Historical or traditional setting.", "example": "Keep architecture, construction materials, objects, and any visible clothing consistent with the specified period and region; show believable use and spatial relationships without introducing modern details."},
+        {"id": "daytime", "label": "Daytime", "note": "Bright daytime lighting and atmosphere.", "example": "Use natural daytime illumination from the sky and the specified sun conditions; keep surface colors readable, shadows consistent with the light direction, and bright areas detailed rather than washed out."},
+        {"id": "night_scene", "label": "Night Scene", "note": "Night environment with controlled light sources.", "example": "Preserve a genuinely dark environment while motivated local lights reveal the subject and nearby surfaces; maintain readable silhouettes, controlled highlights, and believable falloff without brightening the whole scene."},
+        {"id": "rain_snow", "label": "Rain & Snow", "note": "Weather effects such as rain or snow.", "example": "Show the chosen rain or snow through atmospheric depth and its contact with the scene: wet reflections and splashes for rain, or accumulation and soft coverage for snow, consistent with exposure and shelter."}
+      ]
+    },
+    {
+      "id": "lighting",
+      "label": "Lighting",
+      "items": [
+        {"id": "warm_light", "label": "Warm Light", "note": "Warm, inviting light tones.", "example": "Illuminate the subject with a warm amber key light, keeping neutral materials recognizable and shadows less warm; show warmth through the light's interaction with surfaces rather than a uniform orange filter."},
+        {"id": "cool_light", "label": "Cool Light", "note": "Cool, calm light tones.", "example": "Use a cool blue-white key light to shape the subject, with cooler illuminated planes and restrained saturation; preserve material distinctions and neutral shadow detail instead of simply tinting the entire image blue."},
+        {"id": "golden_hour", "label": "Golden Hour", "note": "Low warm sunlight near sunrise or sunset.", "example": "Let low-angle sunlight near sunrise or sunset graze the subject with golden highlights, elongated directional shadows, and cooler sky fill; keep the light's low position readable in the scene."},
+        {"id": "volumetric_light", "label": "Volumetric Light", "note": "Visible light beams and atmospheric depth.", "example": "Make directional light shafts visible through a restrained layer of haze or suspended particles, with believable occlusion and gradual falloff; keep the subject's surface and silhouette clear through the atmosphere."},
+        {"id": "neon_light", "label": "Neon Light", "note": "Colorful neon light sources.", "example": "Use distinct colored emissive sources to cast localized cyan, magenta, or other selected hues across the subject; preserve dark areas and material-specific reflections instead of applying a uniform multicolor wash."},
+        {"id": "soft_light", "label": "Soft Light", "note": "Diffused light with gentle shadows.", "example": "Light the subject with a broad diffused source, producing wide shadow transitions and gentle highlight rolloff; retain subtle contact shadows and volume so softness does not become flat, shadowless illumination."},
+        {"id": "hard_light", "label": "Hard Light", "note": "Strong directional light with crisp shadows.", "example": "Use a small apparent light source from a clear direction to produce sharp cast-shadow edges, crisp form transitions, and strong contrast; retain surface detail without clipping highlights or crushing every shadow."},
+        {"id": "backlight", "label": "Backlight", "note": "Subject lit from behind with rim light.", "example": "Place the dominant light behind the subject so its silhouette gains a luminous rim while the front stays darker; use restrained fill only where needed to retain identity and material detail."}
+      ]
+    },
+    {
+      "id": "style",
+      "label": "Style",
+      "items": [
+        {"id": "anime", "label": "Anime", "note": "Japanese anime aesthetics.", "example": "Render the original subject with controlled linework, simplified shadow shapes, and deliberate anime-style color separation; retain recognizable features and scene relationships without adding unrelated costume or effects."},
+        {"id": "cartoon_style", "label": "Cartoon Style", "note": "Stylized cartoon look.", "example": "Simplify the subject into bold, readable shapes with expressive proportions and clearly organized color blocks; keep its defining traits and action recognizable within a consistent cartoon design language."},
+        {"id": "cyberpunk", "label": "Cyberpunk", "note": "Neon-lit high-tech aesthetics.", "example": "Express cyberpunk through layered technological detail, selective neon accents, and strong contrasts between polished and worn materials; adapt these cues to the existing subject and setting without forcing a city backdrop."},
+        {"id": "photorealistic", "label": "Photorealistic", "note": "Photo-real rendering.", "example": "Use plausible material response, coherent illumination, natural surface variation, and perspective appropriate to the scene; keep focus and depth of field consistent with the intended subject rather than blurring every background."},
+        {"id": "cinematic", "label": "Cinematic", "note": "Film-like tone and framing.", "example": "Build a film-still composition with a clear focal hierarchy, motivated lighting, controlled tonal contrast, and spatial depth; let the color treatment support the mood without imposing unrelated drama or letterboxing."},
+        {"id": "illustration", "label": "Illustration", "note": "Illustrative painting style.", "example": "Translate the subject into deliberately shaped contours, organized color masses, and selective drawn or painted texture; use a consistent illustration technique while preserving the original visual story."},
+        {"id": "retro", "label": "Retro", "note": "Retro or vintage visual language.", "example": "Apply a coherent period-inspired palette, contrast curve, and restrained reproduction texture; preserve the original subject and specified era rather than mixing unrelated vintage objects or excessive damage."},
+        {"id": "ink_wash", "label": "Ink Wash", "note": "Chinese ink-wash painting style.", "example": "Define the subject with varied ink density, expressive brush edges, and purposeful paper-white space; use restrained tonal washes to imply depth while keeping the essential silhouette and relationships readable."}
+      ]
+    },
+    {
+      "id": "composition",
+      "label": "Composition",
+      "items": [
+        {"id": "rule_of_thirds", "label": "Rule of Thirds", "note": "Subject placed on rule-of-thirds lines.", "example": "Place the main visual weight near a thirds line or intersection and balance it with supporting forms or open space; leave appropriate room in the direction of the subject's gaze or movement."},
+        {"id": "centered_composition", "label": "Centered Composition", "note": "Subject centered for emphasis.", "example": "Anchor the focal subject near the frame center with deliberate surrounding space and a clear visual hierarchy; balance secondary elements without forcing the subject or background into mirror symmetry."},
+        {"id": "diagonal_composition", "label": "Diagonal Composition", "note": "Diagonal lines drive the composition.", "example": "Organize existing shapes, perspective lines, or the subject's pose along a dominant diagonal; guide attention toward the focal area while keeping the scene stable and avoiding arbitrary camera tilt."},
+        {"id": "symmetrical_composition", "label": "Symmetrical Composition", "note": "Symmetrical, balanced framing.", "example": "Balance major visual masses around a clear central axis, with consistent perspective and deliberate spacing; use existing forms to establish symmetry without duplicating the main subject or changing its identity."},
+        {"id": "close_up", "label": "Close-Up", "note": "Close-up framing of the subject.", "example": "Frame the subject's defining detail closely enough to reveal expression or material structure; choose a clear focal plane and purposeful crop while retaining the context needed to identify what is shown."},
+        {"id": "medium_shot", "label": "Medium Shot", "note": "Medium shot with balanced context.", "example": "Frame the subject at an intermediate distance so its main gesture or construction and immediate surroundings remain readable; use roughly waist-up framing for people when it fits the intended action."},
+        {"id": "wide_angle", "label": "Wide Angle", "note": "Wide-angle view with expansive space.", "example": "Use an expansive field of view with clear foreground-to-background scale changes and converging perspective; keep the focal subject readable and avoid unintended stretching at the frame edges."},
+        {"id": "top_down_view", "label": "Top-Down View", "note": "Overhead top-down viewpoint.", "example": "Look vertically down on the subject and its arrangement, making spacing, overlap, and surface layout easy to read; maintain a consistent overhead viewpoint without mixing in an oblique horizon."}
+      ]
+    }
+  ]
+}
